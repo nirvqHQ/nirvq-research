@@ -1,0 +1,196 @@
+=== STEP 1: build anchor manifest (tree merkle code, copies only) ===
+COMMAND: ~/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/python track30_build_anchor_manifest.py
+checkpoint: index=1 batch_index=0 signed=True valid_signers=5
+entry_hashes (1): ['d00ced0a6ffa28064dac8fbd8cdd77e0494d86b9a0fc03d0a0f1a77836384ceb0f23b25169098e608084768c304f4042']
+recomputed merkle_root (tree nirvq.passport.merkle.merkle_root): d00ced0a6ffa28064dac8fbd8cdd77e0494d86b9a0fc03d0a0f1a77836384ceb0f23b25169098e608084768c304f4042
+checkpoint payload merkle_root:                                d00ced0a6ffa28064dac8fbd8cdd77e0494d86b9a0fc03d0a0f1a77836384ceb0f23b25169098e608084768c304f4042
+[PASS] recomputed Merkle root == checkpoint merkle_root (single-leaf batch: root == entry_hash == passport_head)
+[PASS] the checkpoint's sole entry is the SEAL entry for object c90b265c07c94fd0e2f7f520d7cf0372d25469c43603aeabc7d0ebb22d0a78ac; entry_hash == passport_head == d00ced0a6ffa28064dac8fbd8cdd77e0494d86b9a0fc03d0a0f1a77836384ceb0f23b25169098e608084768c304f4042
+[PASS] head_attestation index=2 binds checkpoint log_hash=10d694f88a8095ce674a258a1292913a828a5462d560515430766c43f103ea8b089d9cb84e57e3e402742df96de6b4e7
+  track29_passport_log_bundle: sha256=b744fa513adfb771947bda23deeab763b09ec9347fb400dedb94458bdafea319 bytes=55005
+  track29_passport_log_store: sha256=b744fa513adfb771947bda23deeab763b09ec9347fb400dedb94458bdafea319 bytes=55005
+  track29_sealed_envelope: sha256=d8f7673e13f31621ac7a6bd95c317f521b9c2031f86557334847b8882169440a bytes=11701
+  track29_bundle_envelope: sha256=d8f7673e13f31621ac7a6bd95c317f521b9c2031f86557334847b8882169440a bytes=11701
+  track29_bundle_keys: sha256=8ae1799d0f8fca8321455873ec0acb0ce96852f1ddacf631e5db2bd593ceea37 bytes=47163
+  track29_bundle_registry: sha256=27d68f4454d34117200fc15572414366ae12fcc5b53206ae35130926c6985793 bytes=470
+  track29_synthetic_seed_backup_plaintext: sha256=7089d7d5e8870e89aa9b0c38bfed3ec565fbb7b0112f544f0a69d2e1da1cbc95 bytes=1206
+[PASS] envelope SHA-256 matches the Track 29 value; bundle log == store log
+manifest written: /home/hatch/workspace/nirvq-bitcoin-paper/track30/anchor/ANCHOR-MANIFEST.json (3396 B)
+manifest sha256 (THE HASH OPENTIMESTAMPS COMMITS): 4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a
+TRACK30 MANIFEST: PASS
+EXIT_CODE: 0
+=== STEP 2: tool versions ===
+which ots (system PATH): absent on PATH
+ots used: /home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/ots
+v0.8.0
+opentimestamps        0.5.0
+opentimestamps-client 0.8.0
+python-bitcoinlib     0.12.2
+Python 3.12.3
+
+=== STEP 3: ots stamp ANCHOR-MANIFEST.json ===
+2026-12-08T00:05:59Z
+Submitting to remote calendar https://a.pool.opentimestamps.org
+Submitting to remote calendar https://b.pool.opentimestamps.org
+Submitting to remote calendar https://a.pool.eternitywall.com
+Submitting to remote calendar https://ots.btc.catallaxy.com
+STAMP_EXIT_CODE: 0
+total 8
+drwxrws--- 1 root nogroup   88 Dec  8 00:06 .
+drwxrws--- 1 root nogroup  118 Dec  8 00:05 ..
+-rw-rw---- 1 root nogroup 3396 Dec  8 00:05 ANCHOR-MANIFEST.json
+-rw-rw---- 1 root nogroup  805 Dec  8 00:06 ANCHOR-MANIFEST.json.ots
+=== STEP 4: ots info ANCHOR-MANIFEST.json.ots ===
+File sha256 hash: 4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a
+Timestamp:
+append 7e8a93ceb8810b20b7e5b4420c21df6d
+sha256
+ -> append 5f3b00c2eacadedf
+    sha256
+    append deba264edd8036545ad45b9cdcc48611
+    sha256
+    prepend b95c273b5a4e23c1710d8e28047dbee8ef81e3f7885ebdc6f3b8bd05195b4a63
+    sha256
+    append 2507919a49d6b0b35cad3d0a2c1c8254cc556b842dc2bd4803abe0dc2cf517db
+    sha256
+    append a574b6b7ca8e15821b61fb2b3357bfa58276f1700ae245a4b6731a9a99423c68
+    sha256
+    prepend 6b1749eb
+    append 42c86d309fd4d366
+    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')
+ -> append 977f358ab3ff785b2009fbc8c0d77327
+    sha256
+    append 601f21bec8eb83f7fe15e86f470717f796a2991ef4d59b1be483573385698686
+    sha256
+    append 464910eb57822ecaf53ed75eba093f0c3d69e0b7db38109a83a6522e5e201dab
+    sha256
+    prepend 6b1749ea
+    append e0f2b5294a0d6e7d
+    verify PendingAttestation('https://btc.calendar.catallaxy.com')
+ -> append aeef9ae46e8c49f7
+    sha256
+    append cf09399ac8f73586131e636ce26330c74c2f6e77742d8aa864d7ab155ce787a8
+    sha256
+    append 335beeab8762c515f009fc92447592cf
+    sha256
+    prepend b91e4c6b2f58e7e8a785be55c364cacacd9517cd22688b274ae9cb265ac77e9a
+    sha256
+    prepend 6b1749ea
+    append 83bfc799f3a5325d
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+ -> append dc6d340979d7df075930808f6cd3e4e5
+    sha256
+    append 7b8e21b4bbbd5dec029eac3b4fccfc9d9d943cfdab927e55b73d939f89df3e41
+    sha256
+    append e9b751ff6fb577146751fd603bf55845ead50a7c8c6e3655601ac8925a89b8a2
+    sha256
+    append 7c9ece425c08be37ecbb155f7d0bfd3e47ea983203eeb87a759955e65c780c86
+    sha256
+    prepend 6b1749eb
+    append f6ee7b8ac1f78129
+    verify PendingAttestation('https://finney.calendar.eternitywall.com')
+
+INFO_EXIT_CODE: 0
+
+=== STEP 5: ots verify -f ANCHOR-MANIFEST.json ANCHOR-MANIFEST.json.ots (expected: pending / no Bitcoin attestation yet) ===
+Calendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
+Calendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain
+Calendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
+Calendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain
+VERIFY_EXIT_CODE: 1
+
+=== STEP 6: ots upgrade ANCHOR-MANIFEST.json.ots (attempt; expected: nothing to upgrade yet) ===
+Calendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
+Calendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain
+Calendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
+Calendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain
+Failed! Timestamp not complete
+UPGRADE_EXIT_CODE: 1
+total 8
+drwxrws--- 1 root nogroup   88 Dec  8 00:06 .
+drwxrws--- 1 root nogroup  118 Dec  8 00:05 ..
+-rw-rw---- 1 root nogroup 3396 Dec  8 00:05 ANCHOR-MANIFEST.json
+-rw-rw---- 1 root nogroup  805 Dec  8 00:06 ANCHOR-MANIFEST.json.ots
+
+=== STEP 7: hashes ===
+4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a  ANCHOR-MANIFEST.json
+d2a0e822f167418e92476d08508d8c8c5bcda5778233ea20a3d40d73b071f6d0  ANCHOR-MANIFEST.json.ots
+
+=== STEP 8: ots info after upgrade attempt ===
+File sha256 hash: 4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a
+Timestamp:
+append 7e8a93ceb8810b20b7e5b4420c21df6d
+sha256
+ -> append 5f3b00c2eacadedf
+    sha256
+    append deba264edd8036545ad45b9cdcc48611
+    sha256
+    prepend b95c273b5a4e23c1710d8e28047dbee8ef81e3f7885ebdc6f3b8bd05195b4a63
+    sha256
+    append 2507919a49d6b0b35cad3d0a2c1c8254cc556b842dc2bd4803abe0dc2cf517db
+    sha256
+    append a574b6b7ca8e15821b61fb2b3357bfa58276f1700ae245a4b6731a9a99423c68
+    sha256
+    prepend 6b1749eb
+    append 42c86d309fd4d366
+    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')
+ -> append 977f358ab3ff785b2009fbc8c0d77327
+    sha256
+    append 601f21bec8eb83f7fe15e86f470717f796a2991ef4d59b1be483573385698686
+    sha256
+    append 464910eb57822ecaf53ed75eba093f0c3d69e0b7db38109a83a6522e5e201dab
+    sha256
+    prepend 6b1749ea
+    append e0f2b5294a0d6e7d
+    verify PendingAttestation('https://btc.calendar.catallaxy.com')
+ -> append aeef9ae46e8c49f7
+    sha256
+    append cf09399ac8f73586131e636ce26330c74c2f6e77742d8aa864d7ab155ce787a8
+    sha256
+    append 335beeab8762c515f009fc92447592cf
+    sha256
+    prepend b91e4c6b2f58e7e8a785be55c364cacacd9517cd22688b274ae9cb265ac77e9a
+    sha256
+    prepend 6b1749ea
+    append 83bfc799f3a5325d
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+ -> append dc6d340979d7df075930808f6cd3e4e5
+    sha256
+    append 7b8e21b4bbbd5dec029eac3b4fccfc9d9d943cfdab927e55b73d939f89df3e41
+    sha256
+    append e9b751ff6fb577146751fd603bf55845ead50a7c8c6e3655601ac8925a89b8a2
+    sha256
+    append 7c9ece425c08be37ecbb155f7d0bfd3e47ea983203eeb87a759955e65c780c86
+    sha256
+    prepend 6b1749eb
+    append f6ee7b8ac1f78129
+    verify PendingAttestation('https://finney.calendar.eternitywall.com')
+
+INFO2_EXIT_CODE: 0
+=== STEP 9: track29 untouched check (hashes vs Track 29 REPORT.md values) ===
+d8f7673e13f31621ac7a6bd95c317f521b9c2031f86557334847b8882169440a  /home/hatch/workspace/nirvq-bitcoin-paper/track29/sealed_envelope.bin
+b744fa513adfb771947bda23deeab763b09ec9347fb400dedb94458bdafea319  /home/hatch/workspace/nirvq-bitcoin-paper/track29/bundle/log.jsonl
+8ae1799d0f8fca8321455873ec0acb0ce96852f1ddacf631e5db2bd593ceea37  /home/hatch/workspace/nirvq-bitcoin-paper/track29/bundle/keys.json
+27d68f4454d34117200fc15572414366ae12fcc5b53206ae35130926c6985793  /home/hatch/workspace/nirvq-bitcoin-paper/track29/bundle/registry.json
+d8f7673e13f31621ac7a6bd95c317f521b9c2031f86557334847b8882169440a  /home/hatch/workspace/nirvq-bitcoin-paper/track29/bundle/envelope-c90b265c07c94fd0.bin
+expected envelope d8f7673e13f31621ac7a6bd95c317f521b9c2031f86557334847b8882169440a / log b744fa513adfb771947bda23deeab763b09ec9347fb400dedb94458bdafea319 / keys 8ae1799d0f8fca8321455873ec0acb0ce96852f1ddacf631e5db2bd593ceea37 / registry 27d68f4454d34117200fc15572414366ae12fcc5b53206ae35130926c6985793
+=== STEP 10: final inventory ===
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/REPORT.md
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/anchor/ANCHOR-MANIFEST.json
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/anchor/ANCHOR-MANIFEST.json.ots
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/output.log
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/REPORT.md
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/bundle/envelope-c90b265c07c94fd0.bin
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/bundle/keys.json
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/bundle/log.jsonl
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/bundle/registry.json
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/output.log
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/sealed_envelope.bin
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/store/track29.log.jsonl
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/source-copy/synthetic_seed_backup.json
+/home/hatch/workspace/nirvq-bitcoin-paper/track30/track30_build_anchor_manifest.py
+
+4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a  /home/hatch/workspace/nirvq-bitcoin-paper/track30/anchor/ANCHOR-MANIFEST.json
+d2a0e822f167418e92476d08508d8c8c5bcda5778233ea20a3d40d73b071f6d0  /home/hatch/workspace/nirvq-bitcoin-paper/track30/anchor/ANCHOR-MANIFEST.json.ots
+18931cda461a6d74b03976fa4a663181a9f95c28781c20499bab6e75b94ffa44  /home/hatch/workspace/nirvq-bitcoin-paper/track30/track30_build_anchor_manifest.py
+915ca4d7c012811df8d6c7fae0a858d561f6bbe107107e56c8be04434440c3b3  /home/hatch/workspace/nirvq-bitcoin-paper/track30/REPORT.md

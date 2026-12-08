@@ -1,0 +1,272 @@
+COMMAND: .venv/bin/python ~/workspace/nirvq-bitcoin-paper/track31/track31_migration_rewrap_proof.py
+CWD: /home/hatch/workspace/nirvq-prod-verify/nirvq-system-main
+[PASS] 0-test-vector-checksum — SHA-256(16 zero bytes)[0]=0x37 (top nibble 0x3 -> last word index 3 = 'about'), 12 words
+plaintext document: /home/hatch/workspace/nirvq-bitcoin-paper/track31/synthetic_seed_backup.json (1206 B)
+plaintext sha256: 7089d7d5e8870e89aa9b0c38bfed3ec565fbb7b0112f544f0a69d2e1da1cbc95
+[PASS] 1-plaintext-matches-track29 — track31 plaintext sha256 == track29 plaintext sha256 (7089d7d5e8870e89…)
+liboqs-python faulthandler is disabled
+backend: REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+key backend: F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)
+store: /home/hatch/workspace/nirvq-bitcoin-paper/track31/store/track31.db
+passport log: /home/hatch/workspace/nirvq-bitcoin-paper/track31/store/track31.log.jsonl
+[PASS] 2-service-constructed-real-kem-threshold — backend_label='REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)'
+[PASS] 3-create-threshold-epochs-1-and-2 — epoch1 status=ACTIVE; epoch2 status=ACTIVE; each via F1 threshold DKG (vendor (7,4) + customer (5,3))
+[PASS] 4-beacon-heartbeat-accepted-may-seal — heartbeat accepted=True, may_seal=(True, OK)
+sealed object metadata: {
+  "object_id": "a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8",
+  "profile": "VAULT",
+  "epoch_id": 1,
+  "envelope_bytes": 11701,
+  "body_digest": "908432c8f3e151e06045c47d6016b19408f6a47816dc2033b487c5eb254061a94f2e9028fbfdc8b7b56ac57b823a1c8e",
+  "stub": "b93452d878486b50f12bb27178333d726d525c64d1469c8f767c239509e3efd0",
+  "label": "seed-backup-track31",
+  "chain": "bitcoin",
+  "status": "LIVE",
+  "passport_version": "NIRVQ-PASSPORT-v0.1-LOCAL",
+  "passport_head": "802812ad5144a1905ea2549d96b37221d1c3040e9f946438a1c3170a0910ace3affda8bccc8db79658ade72dde647cee",
+  "anchoring": "UNANCHORED \u2014 LOCAL LOG only; threshold PQ signatures + external anchoring Absent (F2 not landed); beacon staleness gate Absent (F3)",
+  "backend": "REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)",
+  "key_backend": "F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)"
+}
+envelope BEFORE re-wrap: /home/hatch/workspace/nirvq-bitcoin-paper/track31/envelope_before_rewrap.bin (11701 B)
+envelope-before sha256: 1f4dc1531c47c3dd0d1cef41b8b10f9c21f9ea1100812c3b925a2a707d1cd700
+envelope-before sha384: 43a02542c4b1290f3775cc6cffe7dce3fc92854c1e58724beedbdff613629df098830af61bee98bd254c2d073b970eae
+[PASS] 5-seal-seed-backup-vault-epoch-1 — object_id=a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8, envelope_bytes=11701, body_digest=908432c8f3e151e06045c47d6016b194…
+[PASS] 6-open-before-migration-byte-identical — opened sha256=7089d7d5e8870e89aa9b0c38bfed3ec565fbb7b0112f544f0a69d2e1da1cbc95 == plaintext sha256
+envelope BEFORE (parsed fields, hashes only):
+{
+  "profile": "VAULT",
+  "slot_map": 7,
+  "object_id": "a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8",
+  "epochs": {
+    "1": "00000001",
+    "2": "00000001",
+    "3": "00000001"
+  },
+  "params": {
+    "1": "4d4c2d4b454d2d373638",
+    "2": "4851432d313932"
+  },
+  "cts_sha256": {
+    "1": "68d7b6950974ededebb1b3731f6ec1559e72be5b6c58757ff2beb54556e87cff",
+    "2": "8d9e5b06cdb27e89cec61f76e23a027f9b26b29404d1bfbd8a70cee8c4bfa1b4"
+  },
+  "cts_len": {
+    "1": 1088,
+    "2": 8978
+  },
+  "anchor_commitment": "5b1fe9f298ed1cd45af0f68a5493d91c17e0d48c84da19bdeb20ef64c41cbd39c7c978c2db9f89f47e1c20aa6d2dac02",
+  "nonce_b_sha256": "468f66999860ce95587e04ee16d81f984f224355b1567d60ba897295026948d2",
+  "stub": "b93452d878486b50f12bb27178333d726d525c64d1469c8f767c239509e3efd0",
+  "wrapped_dek_sha256": "833453057c5f26cd039115130450c576565a6308588cd2ac21ddeb5c8e5f2dc7",
+  "wrapped_dek_len": 48,
+  "body_ciphertext_sha256": "622ea0197e54c1976bec2e15f01d543f11e4b44184196f2ec30d1c0ef3b85c2f",
+  "body_ciphertext_len": 1222,
+  "body_digest_sha384": "908432c8f3e151e06045c47d6016b19408f6a47816dc2033b487c5eb254061a94f2e9028fbfdc8b7b56ac57b823a1c8e",
+  "header_hash_sha384": "f2ee4f2ec9a43f152aeabe1db1a8bff0c39d78a47e4a5fab009ea4f3a20e2310dc9a239d0ac039e41ae57d705575c75f",
+  "tag_sha256": "7932749274573ef4865e36020a656394d0244e1a926294fcc7c63f36966d6427"
+}
+migrated object metadata: {
+  "object_id": "a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8",
+  "profile": "VAULT",
+  "epoch_id": 2,
+  "envelope_bytes": 11701,
+  "body_digest": "908432c8f3e151e06045c47d6016b19408f6a47816dc2033b487c5eb254061a94f2e9028fbfdc8b7b56ac57b823a1c8e",
+  "stub": "b93452d878486b50f12bb27178333d726d525c64d1469c8f767c239509e3efd0",
+  "label": "seed-backup-track31",
+  "chain": "bitcoin",
+  "status": "LIVE",
+  "passport_version": "NIRVQ-PASSPORT-v0.1-LOCAL",
+  "passport_head": "c2983a6ffa49d8f1fae1c8f6f0f8f43af028d42146191f1f6852e67e760fc5532ae9f90067160175c1f2a2ba86bddacb",
+  "anchoring": "UNANCHORED \u2014 LOCAL LOG only; threshold PQ signatures + external anchoring Absent (F2 not landed); beacon staleness gate Absent (F3)",
+  "backend": "REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)",
+  "key_backend": "F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)"
+}
+envelope AFTER re-wrap: /home/hatch/workspace/nirvq-bitcoin-paper/track31/envelope_after_rewrap.bin (11701 B)
+envelope-after sha256: a80585d8a9819dcae4b55f8430f8ca003b458905048ef99d3a9986d6328a7444
+envelope-after sha384: da92131dff6228664a743c036e274384ab9213b1d83bd291f5a0fda02018fd4a3c12643c550dc9b7403a793f8e4f64f3
+envelope AFTER (parsed fields, hashes only):
+{
+  "profile": "VAULT",
+  "slot_map": 7,
+  "object_id": "a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8",
+  "epochs": {
+    "1": "00000002",
+    "2": "00000002",
+    "3": "00000002"
+  },
+  "params": {
+    "1": "4d4c2d4b454d2d373638",
+    "2": "4851432d313932"
+  },
+  "cts_sha256": {
+    "1": "62360980a7d664fb7e52b34494899e755b19b83bf032b6787d629af75c9a230e",
+    "2": "f88073052dbebe3f2ce2e3749e9321cc34918d99cf2839982fcd8cfa080d0eb6"
+  },
+  "cts_len": {
+    "1": 1088,
+    "2": 8978
+  },
+  "anchor_commitment": "55503e18ac41bd255b108b17debfed89df787f665218c6811b898e6ddaf9f2247354fac52a8e24a824b8bea338935176",
+  "nonce_b_sha256": "468f66999860ce95587e04ee16d81f984f224355b1567d60ba897295026948d2",
+  "stub": "b93452d878486b50f12bb27178333d726d525c64d1469c8f767c239509e3efd0",
+  "wrapped_dek_sha256": "2cb174057c6e89ca2c5561cbb654204c5284321a0c99336ce5d02d128273e316",
+  "wrapped_dek_len": 48,
+  "body_ciphertext_sha256": "622ea0197e54c1976bec2e15f01d543f11e4b44184196f2ec30d1c0ef3b85c2f",
+  "body_ciphertext_len": 1222,
+  "body_digest_sha384": "908432c8f3e151e06045c47d6016b19408f6a47816dc2033b487c5eb254061a94f2e9028fbfdc8b7b56ac57b823a1c8e",
+  "header_hash_sha384": "cdb5bd455570e1a0cfa3249a0b98b2e949775e915c2608bf84706f95d03fd0f773cb24b1227b72ab3245cf597b5d92e3",
+  "tag_sha256": "dd0a1cf6d5b90eb3faa3bf6365182e0397874f31ad0e1ec1b3dc1991d7fc8749"
+}
+[PASS] 7-rewrap-object-to-epoch-2 — rewrap_object(object_id, 2) -> epoch_id=2, status=LIVE
+body_ciphertext bytes equal: True
+body_ciphertext sha256 before: 622ea0197e54c1976bec2e15f01d543f11e4b44184196f2ec30d1c0ef3b85c2f
+body_ciphertext sha256 after:  622ea0197e54c1976bec2e15f01d543f11e4b44184196f2ec30d1c0ef3b85c2f
+body_digest (SHA-384) equal: True
+full envelope bytes differ: True
+fields CHANGED across re-wrap: ['epochs', 'cts_sha256', 'anchor_commitment', 'wrapped_dek_sha256', 'header_hash_sha384', 'tag_sha256']
+fields UNCHANGED across re-wrap: ['profile', 'slot_map', 'object_id', 'params', 'cts_len', 'nonce_b_sha256', 'stub', 'wrapped_dek_len', 'body_ciphertext_sha256', 'body_ciphertext_len', 'body_digest_sha384']
+[PASS] 8-payload-body-ciphertext-byte-identical — body_ciphertext bytes + body_digest identical; full envelope differs; changed fields are header/wrapping only: ['epochs', 'cts_sha256', 'anchor_commitment', 'wrapped_dek_sha256', 'header_hash_sha384', 'tag_sha256']
+passport entries for object (from log file):
+{
+  "seq": 0,
+  "event": "seal",
+  "epoch": 1,
+  "entry_hash": "802812ad5144a1905ea2549d96b37221d1c3040e9f946438a1c3170a0910ace3affda8bccc8db79658ade72dde647cee",
+  "prev_hash": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "header_hash": "f2ee4f2ec9a43f152aeabe1db1a8bff0c39d78a47e4a5fab009ea4f3a20e2310dc9a239d0ac039e41ae57d705575c75f"
+}
+  extra: []
+{
+  "seq": 1,
+  "event": "rewrap",
+  "epoch": 2,
+  "entry_hash": "c2983a6ffa49d8f1fae1c8f6f0f8f43af028d42146191f1f6852e67e760fc5532ae9f90067160175c1f2a2ba86bddacb",
+  "prev_hash": "802812ad5144a1905ea2549d96b37221d1c3040e9f946438a1c3170a0910ace3affda8bccc8db79658ade72dde647cee",
+  "header_hash": "f2ee4f2ec9a43f152aeabe1db1a8bff0c39d78a47e4a5fab009ea4f3a20e2310dc9a239d0ac039e41ae57d705575c75f"
+}
+  extra: ['da92131dff6228664a743c036e274384ab9213b1d83bd291f5a0fda02018fd4a3c12643c550dc9b7403a793f8e4f64f3', '000000164e495256512d5245575241502d4154544553542d76310000000b637573746f6469616e2d3000000ced1efc6a61eaaa8b664b0691024a614edde37ff8411687e679b9bc39b1c0853d3024b3289dea88ab151c3b5631324dfd9c90da37705847a5e9687d3eb466497984084b48bd097e89ab821816277d25c91a7ad2b369d4095c37d3b4b9e5e67f905eff7fb6da80cc18c0fa342a574af7b2f0cb1387a2883b4cb9b8c6b0a17ff90d923f27a9452e9dc89784cde2ce65142867dc1c9abdce70ed0b07219aff4e6c8028b28fddb44fdaa36be0374c1dda488102184bfb11a0c9e084a0a67e57e4e4e5ca4b3bdb68362264c667a9426c9d94242db286381402b1791f81b5aa1c1116629d40c0146d505c09f66b0d161d8b6ccf20f685732842cf08d9fe726f8e0ac18a4d1c97fa28f5f0f974b6a325a2ffa0dd065766c4e05de3f77284d17a8c417b712da6d665bbc63e59110af8ed17a26bc74a0844458ca40b0e3d05f8aef4958343f740cbbebf81c8fc360b4bc415412b62006567ce6bf3ba0b9f7af38030dbc431db81938ed691d0664a66de6913b89e8449419057ba181bb2b1b5cd60d800c5fa3db7e9883609aa47917afab0b754bc848d813aee3a407c67040841f9802cafd6802f7648b3afbaab56173660cb73a7b8db4320d1453ec52fd7f19b39d46fd3edc4d45bb45c6586ae3318d4a433cead7a2aa49245ff0da121bd219b2e439d3f0c422f2a5cf2fe55a8042aed06512d741b44b33d77a1044414ffcc362c02f16efafe95c9309b4f54564a99395dc67368e893b5c4f45cb9b77451a1def8dedb24999a8d35419a04c2b5aeabafdae12e1ed5254bef3823266f57d073b3e1a6916f8f1a1e3c2444f56ac923436c6bce7af7bea085ccfb09972fbfc4dfa7983234d444cb1945288e8099bf53d4c4326f8a6f12d4b7f68b928b4712da5add7cd5314796b7e63eff095a5caf91619bffef8585ff0d142d08a4fc5d33b0007878b91d4d9a1e6349a3cbb7efd575ef13751392716abbdd0f3701ff3e5661c8804dca7e3e90587ecb337995be00aa3bb8972c365fdd4f4cfbd3bad7d944f65b772c909d2a099d9000de4d33efae60bb86468fdec037e171294abd91a3e18c3a679153cffaf1dab1bb9db95d53299e76d4f66068641af24209b90cdf7fb142511c265997861ae7cb2f5ede91ff3fedfb69b659f7ceaf43dead68339d1c41a203f738c9a918c8f5d9d6e8e3e849f0535bfc9440a3f951c0abcd8ffa9b04c69b0a33c033541ac1f8aae43b1a1f45d0bc39cf1ce2113360b97baba6f950a16bb10a5311194c3f39350bb416a979c8f7e1ab197fdc996645f77f9a30b785df53f459424f9e2d4fa00c84f07ae6f16175712e0c6d3256e0e01c83db674e4ace1e8faa2dc97e1352d072787047340fa2e62d920749385ced880d8853ac38f2429735628c2d3973b5de78b0dac96ce7e72c4c7ee2bdeeeaedf0b5fa94e9230be58cce5dd152ab3680935f13cefe5d8671a9cd908a7f0b5fb8b4a41aa59c3ebc651c5d64a46b4efea20d735175eb150c9f866f4ca466fd9f945e3fbddf59e7604e1a4a5ab0e10571ad986c58ef1ff696e417a829688649cc65b7ff19bdbc37a68f2ae7500b1f9cb69befbea52abeae0802d1a146215f7aa4ff30832aca6867616bdcb3eb7e73a444f2ea2df2969b1de887c14673cc211b4187c48db9ad749951be39f02e6e88d9b29a066136a715eb5b62273b0a1a6d0db7389107a9afdbe86a67680c75d3a979e764ad91edb4df43ad71aeb8864698a4d975594001417ea58ea10ade63456bf5431c7e59d3eb024f8d358ec116305fcefe912c96d22bb1d988816198d2d7c9e8b4a4a1695d4a90c24152f920de63d05c80497d03085ecfe27201a3fcb0f8450e4f4c6ef33141a3990cb1884ffe9b366bae21030f11449ca0c7839620be6b8760d3d9f22531861edcd8df178e2b8178ec608716accec01302478af608063adc563ddb52b1055cf591601ba1bada9ca65bf0b64fea31dfb3487980949bb2644dbcc92f87a8a81fb288c0278f5734276ba1bf4174e8c29ddf948ac6006b97dc2d99cc1999cb081cece51099b0bf7882f27dfeec34dfd7312d0ba994f6ce779d2e2fcb71e5b7df34f773be61d378af562bad62e8953a48057ff1b35fa403c9453ecc832973bd5e785b4090788349ac9bb5fe0d4b1a712cc0ba7fc92003036cfd88d42a152c8d2da1025a731d3b52c5402f8842f05206f8e4f3474f0d15792d99a4d97c24edce47aaabeeb5d5ba1bff2a5a3161a5b68fed8363fe945fe0003d05995c9c3f83c6ede3fae96f1e247479c0008df1fde4637fd2765f6793a10ccce969ec9487f36d433badc104a9b413c788f6572d10728545c717a8598303d75ccd8d18862d313868184cdb3f8ab1b18ea0d525a21a477e2b248e53f093c4417516d4b4aaf688fb6f789612d9f0a94c096a0ccbb753dfb98cceb97ff82a43a1cdc176dc4ac98ee6eac0218ae224f5606ee9c35a69235f13f1b1be66a5ace591191d98c87158c0b6124133a52aa960f014e54b0f5de7e72dd1e023929e5a51640c9e420e8752e29999250f7e3c482eca9f9b1ca046ac41dc5f08eb455f521aa121637a36e0504790d11bacd835fb4386a44dab358daef7d7c45f25fa787cbc15c588bdc81918cff40f3ac400df2d3aca4dfe807bc59757a709bc2b7d7b9f8ef75409359af9756f540363b47407c6f5790634e7f1f47c418de80eb479e09ede08df7d8525074bb9702dde7a1be579b914c0b5e421e63ce179db31f0f1060240032f82d545a47bead95593d3725d0918b0a0b1a9341118431f1532124fbe42d337674decdf8dbf121ff64c9070cbd541f0eb94ead6d9658ab36c62b45f6744d94865eba5d22474f14937569417a05ad1034a8689755993eceb46480e89ec3cd978a2e8bc25cc33c16289816f20f607aa7f50da5bc18e2b04b9357f9df9bf30ab36bc13904dd8192d047390f18100d2c9a60fe8ec6c76c3378d28f7200f384aa77f5ad1fcb9cf330640391b43fd86b112108022abd4fa1de87b9236e2155e14fccf2fa966f7fbeca0ffc3719d1561f81c2a78186d54fe5782353b28d0e4594005655040a889eab9b1f590348c24c3cadc14bb0d20a8791b4f71316c0890df75a2553fc5f3d1da59dc29ca5f3ce7b79f8b85d0a940d6709b04bce3af72e349c035e9dd6b21f62a6d9829ce83279105c12af0380aaeee50bc7df686043e6190a5cfb12275a786c75fbdb4584c831df222a97106dcbd373d8ec009e914f19f9a13c314c91e3816afc71575d364135fd4949ad2c8f0df5ab6b1cfe245a064e0eee2d7614bbc71a5aab139b47bacce1ff785c309cbc199e7783703a528ea3310c52fde386ece57433cdcf5c9018801f55df3649ca880d43b6c70b01f40113e234fcccb5ed0d567a164de54d13938eadf963062639cb4970e3841a517da3657e8783423c24103666201f845d99ab5f46652a87aa71809f58b8490d3251d6a7e05a011fc0aefe7efd74da64fad132a5d9186aedc852532c3a24ae6719f7269af6d89a7d35acb1b5871f19398e1485246c43ab92f1fd9f9d3278957f3e958d3f276d4b89e95afbc926e431ca4dab5b6b956d1240aa13eda3198c68494bb6820ce9b1bf3fcfa2a4ae0d2cf477652417cd9db9685673aee9aa537837b95e47d77e27d70d835fcdc64ce2ab1544a0ce3d4f12637427f5b74c8e497499589581963ed8fbd5c1ad979b64e55b581e564609791b1cfed8648e9946f9b43d96ae539916955e2ebcc43d24de11429138e4c1050257c677155cba804eec5aebbe7b020636095e5506718b48b3b552c35739f62f52e464ce8e423427bce043d4934611563acd167e16e7bf8ee25546bed0e1278f2ac5f22692b28374ceaf1fad589f779f59c864bf446351cc1ffb034af5cec50cae50b7480411873577d061e5abf082abef944cc80da56439ac54acbdb54b69fc1ea7d03f7a2c0eb0f09dc792f64614953bb7b891db9b8fda85606c750aee8e92dae21393f64de355c6a94f4d7284c9a6b380ad328db46d0c33417931120d20ff10526c125240dba7f8eab0e413585f118e0048f9e86f289f94b14045d6f320ccc96417e4f581fe00341a6fcf32239c7d14baa146f74d57a7b0a2969947bcf29e498eee8fec531edee2173fd2cf3b27686d402385dd4da685e614cfa9ecc5c60a9c1d4db635f2186cce0d425f17f4b48da21c5a6df07f5a26ad3499ed9b238ca2e80142b03c649b4f5e3d0104da909e30f4f072f3a632e80b481b96efa9249a5caa4a354ae05b5ce5382eba1e9908c6e71d7473c8527bde32bdd4f2163afba63421593ab03a04b078cea573d1d7626a980ade0c84945e9af1a787f33a3d79ed5d5ada89871e8abe49ebcfde9d69c1b9f7a6a1e71c59f3481cac87708a74b0878bbbe40c9c131e7c3663da3df0757052520b04c38fa38e86c01b453f30f2e60bff536c75bd2dbfeca4b40f0927ff81f42db6a816ebc0e55114fe600e9e2e257db60624a75b1d1996bae44daf678fc532b5e7e3e9bde93424d56ef229dc77eb01c0341387f1e88074dbd72e29e6d0a480c98b93dd4f1a85ba0b5a0bffcb50711f75742ba685b83fb6cdca224add2de8b111232457a8186a6afde0b1e7987dce9eafb011a454a8c92426990a6195b69a725b2cbd9e5ea00000000000000000000000000000000000a12181c2026']
+[PASS] 9-passport-rewrap-event-binds-predecessor-successor — seal seq=0 entry_hash=802812ad5144a1905ea2549d…; rewrap seq=1 epoch=2 prev_hash==seal entry_hash: True; rewrap header_hash==predecessor header_hash: True; extra[0]==SHA-384(successor envelope): True
+[PASS] 10-open-after-migration-byte-identical — opened 1206 B, opened sha256=7089d7d5e8870e89aa9b0c38bfed3ec565fbb7b0112f544f0a69d2e1da1cbc95 == plaintext sha256; matches track29 expected: True
+verify_from_log verdict (migrated object):
+{
+  "object_id": "a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8",
+  "verdict": "VERIFIED-LOCAL",
+  "labels": [
+    "UNANCHORED",
+    "LOCAL LOG"
+  ],
+  "steps": {
+    "V-1": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "PASS",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "SUCCESSOR-BINDING": "PASS",
+    "LIVE-EPOCH-NOT-BURNED": "PASS"
+  },
+  "failed_step": null,
+  "failure": null,
+  "note": "Phase 2 verification via F2 ThirdPartyVerifier (V-1\u2013V-15): log + public keys alone. Threshold PQ signatures are the F2 simulated 5-of-9 ML-DSA-65 multisignature; external anchoring Absent \u2014 the log is LOCAL (OP-07 OPEN). V-11 NOT-EVALUATED (no BLS evidence, F3). This is NOT a bare VERIFIED Passport verdict."
+}
+[PASS] 11-verify-from-log-after-rewrap — verdict=VERIFIED-LOCAL, SUCCESSOR-BINDING=PASS, labels=['UNANCHORED', 'LOCAL LOG']
+[PASS] 12-feed-act-revocation-blocks-then-clear-restores — R1 ML-KEM family-wide ACT revocation refused a VAULT seal in epoch 2; after clearing, a probe seal succeeded
+burn audit: {"epoch": 1, "vendor": {"epoch": 1, "old_epoch_open_failures": 1, "old_epoch_population": 1, "new_epoch_open_successes": 1, "new_epoch_population": 1, "burned": true, "backup_restores_refused": 1, "unaccounted_shares": 0, "declared": "BURNED"}, "customer": {"epoch": 1, "old_epoch_open_failures": 1, "old_epoch_population": 1, "new_epoch_open_successes": 1, "new_epoch_population": 1, "burned": true, "backup_restores_refused": 0, "unaccounted_shares": 0, "declared": "BURNED"}, "declared": "BURNED", "burned": true, "evidence_grade": "PROCEDURE-ONLY"}
+[PASS] 13-burn-epoch-1-predecessor-dead-successor-opens — declared=BURNED, epoch1 status=BURNED, predecessor open ERR-OPEN-FAILED=True, successor opens byte-identical=True, vendor audit old-fail=1, new-ok=1
+verify_from_log verdict (after burn):
+{
+  "object_id": "a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8",
+  "verdict": "VERIFIED-LOCAL",
+  "labels": [
+    "UNANCHORED",
+    "LOCAL LOG"
+  ],
+  "steps": {
+    "V-1": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "PASS",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "SUCCESSOR-BINDING": "PASS",
+    "LIVE-EPOCH-NOT-BURNED": "PASS"
+  },
+  "failed_step": null,
+  "failure": null,
+  "note": "Phase 2 verification via F2 ThirdPartyVerifier (V-1\u2013V-15): log + public keys alone. Threshold PQ signatures are the F2 simulated 5-of-9 ML-DSA-65 multisignature; external anchoring Absent \u2014 the log is LOCAL (OP-07 OPEN). V-11 NOT-EVALUATED (no BLS evidence, F3). This is NOT a bare VERIFIED Passport verdict."
+}
+[PASS] 14-verify-from-log-after-burn — verdict=VERIFIED-LOCAL after epoch-1 burn
+bundle: {
+  "log": "/home/hatch/workspace/nirvq-bitcoin-paper/track31/bundle/log.jsonl",
+  "keys": "/home/hatch/workspace/nirvq-bitcoin-paper/track31/bundle/keys.json",
+  "registry": "/home/hatch/workspace/nirvq-bitcoin-paper/track31/bundle/registry.json",
+  "envelopes": {
+    "a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8": "/home/hatch/workspace/nirvq-bitcoin-paper/track31/bundle/envelope-a0d8dfab5806055d.bin"
+  }
+}
+standalone verifier stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": null,
+  "labels": [
+    "UNANCHORED",
+    "V-6-NOT-EVALUATED-NO-KNOWN-GOOD-SET",
+    "V-8-V-9-REST-ON-CALLER-SUPPLIED-VIEW",
+    "OPERATOR-ASSERTED-TIMESTAMPS"
+  ],
+  "object_id": "a0d8dfab5806055d06b3a52ea6ad477ae99142c16d9f8004aac133e076592fb8",
+  "profile": "VAULT",
+  "reason": "all evaluated steps pass",
+  "steps": {
+    "V-1": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS"
+  },
+  "verdict": "VERIFIED"
+}
+
+standalone verifier stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+standalone verifier exit code: 0
+standalone verifier verdict field: 'VERIFIED'
+[PASS] 15-standalone-bundle-verify-verified — separate process, bundle files only: exit 0, verdict 'VERIFIED'
+
+16/16 steps PASS
+TRACK31 RESULT: ALL STEPS PASS
+EXIT_CODE: 0

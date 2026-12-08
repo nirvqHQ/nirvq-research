@@ -15,7 +15,7 @@ source repository is private; everything here is designed to be checked
 | Paper | Status | Location |
 |---|---|---|
 | *Sealing Ethereum's Long-Lived Secrets* — post-quantum archive protection for validator, staking and custody infrastructure, without a protocol change | Published here | [`ethereum/`](ethereum/) |
-| *Sealing Bitcoin's Long-Lived Secrets* | Forthcoming | — |
+| *Sealing Bitcoin's Long-Lived Secrets* — post-quantum archive protection for Bitcoin operators' seed backups, signing keys and recovery material, without a protocol change | Published here | [`bitcoin/`](bitcoin/) |
 
 ## Status — read this first
 
@@ -47,6 +47,24 @@ reproducibility limits are stated in the paper and its Proof Annex.
 the Proof-B database) and the paper's PDF are added by a separate upload
 step. Until they land, their manifest lines cannot yet verify.
 
+**Bitcoin paper:** its bundle ships no single manifest file — every
+artefact's SHA-256 is printed in
+[`bitcoin/PROOF-ANNEX.md`](bitcoin/PROOF-ANNEX.md), and
+[`bitcoin/evidence/README.md`](bitcoin/evidence/README.md) gives worked
+`sha256sum` examples with expected values. Recompute any artefact's hash
+and compare it with the annex, e.g.:
+
+```sh
+cd bitcoin/evidence
+sha256sum p29-seal/synthetic_seed_backup.json
+# expect 7089d7d5e8870e89aa9b0c38bfed3ec565fbb7b0112f544f0a69d2e1da1cbc95
+```
+
+*Publication note:* the Bitcoin bundle's binary artefacts (the sealed
+envelopes, the two `.ots` proofs) and the paper's PDF are added by a
+separate upload step. Until they land, those hashes cannot yet be
+recomputed from this repository.
+
 ### (b) Timestamp anchoring
 
 **Ethereum paper:** the anchoring demonstration (Proof E) was executed on a
@@ -60,16 +78,45 @@ The recorded transaction, receipt and block JSON in
 [`ethereum/evidence/proof-e/`](ethereum/evidence/proof-e/) can be re-checked
 against the scripts in the same directory.
 
-**Bitcoin paper (forthcoming):** its evidence bundle includes
-OpenTimestamps proofs anchored in **Bitcoin block 979115**. Once published,
-verify them with the [OpenTimestamps client](https://opentimestamps.org):
+**Bitcoin paper:** its anchoring proof (Annex P-30) has two parts, which
+must not be conflated.
+
+The paper's own anchor is **PENDING**. The manifest stamped for this
+paper, [`bitcoin/evidence/p30-anchor/ANCHOR-MANIFEST.json`](bitcoin/evidence/p30-anchor/ANCHOR-MANIFEST.json),
+carries an [OpenTimestamps](https://opentimestamps.org) proof
+(`ANCHOR-MANIFEST.json.ots`, submitted 2026-12-08) with four calendar
+`PendingAttestation`s and **no Bitcoin block attestation yet — no block
+is claimed for it**. With the OpenTimestamps client (`ots`,
+opentimestamps-client) installed, complete and check it once the
+calendars return a block attestation:
 
 ```sh
-ots verify <artefact>.ots
+cd bitcoin/evidence/p30-anchor
+ots upgrade ANCHOR-MANIFEST.json.ots
+ots verify -f ANCHOR-MANIFEST.json ANCHOR-MANIFEST.json.ots
+ots info ANCHOR-MANIFEST.json.ots
+```
+
+Until `ots verify` succeeds, the correct label for this anchor is
+**calendar-attested / Bitcoin-pending**.
+
+The **precedent** anchor is verifiable now. An earlier, different
+manifest — shipped as
+[`bitcoin/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json`](bitcoin/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json)
+with its proof `PRECEDENT-979115-ANCHOR-MANIFEST.json.ots` — is confirmed
+in **Bitcoin block 979115**:
+
+```sh
+ots verify -f PRECEDENT-979115-ANCHOR-MANIFEST.json PRECEDENT-979115-ANCHOR-MANIFEST.json.ots
 ```
 
 which checks the proof's Bitcoin block-header attestation against the
-Bitcoin blockchain.
+Bitcoin blockchain. This precedent belongs to that earlier manifest only;
+it does not confirm the PENDING P-30 anchor above.
+
+*Publication note:* the two `.ots` proofs are binary artefacts added by
+a separate upload step; until they land, the `ots` commands above cannot
+yet be run from this repository.
 
 ### (c) What the labels mean
 
@@ -93,6 +140,10 @@ ethereum/
   NIRVQ-ETHEREUM-PAPER.md     — the paper (PDF added by separate upload)
   PROOF-ANNEX.md              — claim → script → artefacts → hashes → result
   evidence/                   — the Proof A–E evidence bundle (57 hashed artefacts)
+bitcoin/
+  NIRVQ-BITCOIN-PAPER.md      — the paper (PDF added by separate upload)
+  PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (P-29 – P-33)
+  evidence/                   — the P-29 – P-33 evidence bundle (31 artefacts; hashes in the annex)
 ```
 
 © 2026 NIRVQ

@@ -1,0 +1,15 @@
+{
+  "account_xpub_testnet": "tpubDC8msFGeGuwnKG9Upg7DM2b4DaRqg3CUZa5g8v2SRQ6K4NSkxUgd7HsL2R8NfHCTZH4fj15rPCxSw8os9bUaSzLv3ZB7TwyrUcu1qMTxSgN",
+  "derivation_path": "m/84'/1'/0'",
+  "descriptor_note": "TEST VECTOR descriptor template \u2014 receive branch /0/* only; no private keys are stored in this document beyond the published test mnemonic above.",
+  "descriptor_template": "wpkh([73c5da0a/84h/1h/0h]tpubDC8msFGeGuwnKG9Upg7DM2b4DaRqg3CUZa5g8v2SRQ6K4NSkxUgd7HsL2R8NfHCTZH4fj15rPCxSw8os9bUaSzLv3ZB7TwyrUcu1qMTxSgN/0/*)",
+  "document_type": "SYNTHETIC SEED-BACKUP RECORD \u2014 TEST VECTOR ONLY",
+  "master_fingerprint": "73c5da0a",
+  "mnemonic_12": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "mnemonic_source": "Published BIP-39 test vector, 128-bit all-zero entropy (abandon x11 + about)",
+  "network": "testnet",
+  "passphrase": "",
+  "purpose": "NIRVQ Bitcoin paper, Track 29: executed seal/open proof over a realistic descriptor-backup record.",
+  "synthetic": true,
+  "warning": "Built ONLY from the published BIP-39 test vector for 128-bit all-zero entropy. Never a real seed. No real key material, no real funds, testnet descriptor only."
+}

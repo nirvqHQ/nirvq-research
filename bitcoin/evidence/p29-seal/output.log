@@ -1,0 +1,123 @@
+COMMAND: ~/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/python ~/workspace/nirvq-bitcoin-paper/track29/track29_seed_backup_seal_proof.py
+CWD: /home/hatch/workspace/nirvq-prod-verify/nirvq-system-main
+[PASS] 0-test-vector-checksum — SHA-256(16 zero bytes)[0]=0x37 (top nibble 0x3 -> last word index 3 = 'about'), 12 words
+BIP-39 seed (published test vector): 5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4
+master fingerprint (test vector): 73c5da0a
+testnet account xpub m/84'/1'/0' (test vector): tpubDC8msFGeGuwnKG9Upg7DM2b4DaRqg3CUZa5g8v2SRQ6K4NSkxUgd7HsL2R8NfHCTZH4fj15rPCxSw8os9bUaSzLv3ZB7TwyrUcu1qMTxSgN
+plaintext document: /home/hatch/workspace/nirvq-bitcoin-paper/track29/synthetic_seed_backup.json (1206 B)
+plaintext sha256: 7089d7d5e8870e89aa9b0c38bfed3ec565fbb7b0112f544f0a69d2e1da1cbc95
+liboqs-python faulthandler is disabled
+backend: REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+key backend: F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)
+store: /home/hatch/workspace/nirvq-bitcoin-paper/track29/store/track29.db
+passport log: /home/hatch/workspace/nirvq-bitcoin-paper/track29/store/track29.log.jsonl
+[PASS] 1-service-constructed-real-kem-threshold — backend_label='REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)'
+[PASS] 2-create-threshold-epoch-1 — status=ACTIVE; detail=threshold DKG: vendor (7,4) + customer ((5,3)); anchor secret DKG-defined
+[PASS] 3-beacon-heartbeat-accepted-may-seal — heartbeat accepted=True, may_seal=(True, OK)
+sealed object metadata: {
+  "object_id": "c90b265c07c94fd0e2f7f520d7cf0372d25469c43603aeabc7d0ebb22d0a78ac",
+  "profile": "VAULT",
+  "epoch_id": 1,
+  "envelope_bytes": 11701,
+  "body_digest": "62f3f7036242b4c78128a9074466050bcd023b50b6154af2a24e861f15a26bf523c1c5e0053c1501b5881a9a6a2ede93",
+  "stub": "ea6a45471ed7b9df56b3d600ed02f4984a7e105a42eb0127b5c5e94a0613132a",
+  "label": "seed-backup-track29",
+  "chain": "bitcoin",
+  "status": "LIVE",
+  "passport_version": "NIRVQ-PASSPORT-v0.1-LOCAL",
+  "passport_head": "d00ced0a6ffa28064dac8fbd8cdd77e0494d86b9a0fc03d0a0f1a77836384ceb0f23b25169098e608084768c304f4042",
+  "anchoring": "UNANCHORED \u2014 LOCAL LOG only; threshold PQ signatures + external anchoring Absent (F2 not landed); beacon staleness gate Absent (F3)",
+  "backend": "REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)",
+  "key_backend": "F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)"
+}
+sealed envelope: /home/hatch/workspace/nirvq-bitcoin-paper/track29/sealed_envelope.bin (11701 B)
+envelope sha256: d8f7673e13f31621ac7a6bd95c317f521b9c2031f86557334847b8882169440a
+[PASS] 4-seal-seed-backup-vault-epoch-1 — object_id=c90b265c07c94fd0e2f7f520d7cf0372d25469c43603aeabc7d0ebb22d0a78ac, envelope_bytes=11701, body_digest=62f3f7036242b4c78128a9074466050b…
+[PASS] 5-open-byte-identical — opened 1206 B, plaintext 1206 B, equal=True, opened sha256=7089d7d5e8870e89aa9b0c38bfed3ec565fbb7b0112f544f0a69d2e1da1cbc95
+verify_from_log verdict (in-process, F2 ThirdPartyVerifier):
+{
+  "object_id": "c90b265c07c94fd0e2f7f520d7cf0372d25469c43603aeabc7d0ebb22d0a78ac",
+  "verdict": "VERIFIED-LOCAL",
+  "labels": [
+    "UNANCHORED",
+    "LOCAL LOG"
+  ],
+  "steps": {
+    "V-1": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "PASS",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "SUCCESSOR-BINDING": "PASS",
+    "LIVE-EPOCH-NOT-BURNED": "PASS"
+  },
+  "failed_step": null,
+  "failure": null,
+  "note": "Phase 2 verification via F2 ThirdPartyVerifier (V-1\u2013V-15): log + public keys alone. Threshold PQ signatures are the F2 simulated 5-of-9 ML-DSA-65 multisignature; external anchoring Absent \u2014 the log is LOCAL (OP-07 OPEN). V-11 NOT-EVALUATED (no BLS evidence, F3). This is NOT a bare VERIFIED Passport verdict."
+}
+[PASS] 6-verify-from-log-verified-local — verdict=VERIFIED-LOCAL, labels=['UNANCHORED', 'LOCAL LOG'], evaluated steps=['LIVE-EPOCH-NOT-BURNED', 'SUCCESSOR-BINDING', 'V-1', 'V-10', 'V-12', 'V-13', 'V-14', 'V-15', 'V-2', 'V-3', 'V-4', 'V-5', 'V-6', 'V-7', 'V-8', 'V-9']
+bundle: {
+  "log": "/home/hatch/workspace/nirvq-bitcoin-paper/track29/bundle/log.jsonl",
+  "keys": "/home/hatch/workspace/nirvq-bitcoin-paper/track29/bundle/keys.json",
+  "registry": "/home/hatch/workspace/nirvq-bitcoin-paper/track29/bundle/registry.json",
+  "envelopes": {
+    "c90b265c07c94fd0e2f7f520d7cf0372d25469c43603aeabc7d0ebb22d0a78ac": "/home/hatch/workspace/nirvq-bitcoin-paper/track29/bundle/envelope-c90b265c07c94fd0.bin"
+  }
+}
+standalone verifier stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": null,
+  "labels": [
+    "UNANCHORED",
+    "V-6-NOT-EVALUATED-NO-KNOWN-GOOD-SET",
+    "V-8-V-9-REST-ON-CALLER-SUPPLIED-VIEW",
+    "OPERATOR-ASSERTED-TIMESTAMPS"
+  ],
+  "object_id": "c90b265c07c94fd0e2f7f520d7cf0372d25469c43603aeabc7d0ebb22d0a78ac",
+  "profile": "VAULT",
+  "reason": "all evaluated steps pass",
+  "steps": {
+    "V-1": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS"
+  },
+  "verdict": "VERIFIED"
+}
+
+standalone verifier stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+standalone verifier exit code: 0
+standalone verifier verdict field: 'VERIFIED'
+[PASS] 7-standalone-bundle-verify-verified — separate process, bundle files only: exit 0, verdict 'VERIFIED'
+
+8/8 steps PASS
+TRACK29 RESULT: ALL STEPS PASS
+EXIT_CODE: 0

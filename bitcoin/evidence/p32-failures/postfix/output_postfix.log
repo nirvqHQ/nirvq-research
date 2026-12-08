@@ -1,0 +1,197 @@
+BIP-39 seed (published test vector): 5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4
+master fingerprint (test vector): 73c5da0a
+testnet account xpub m/84'/1'/0' (test vector): tpubDC8msFGeGuwnKG9Upg7DM2b4DaRqg3CUZa5g8v2SRQ6K4NSkxUgd7HsL2R8NfHCTZH4fj15rPCxSw8os9bUaSzLv3ZB7TwyrUcu1qMTxSgN
+plaintext sha256: 7089d7d5e8870e89aa9b0c38bfed3ec565fbb7b0112f544f0a69d2e1da1cbc95 (1206 B)
+liboqs-python faulthandler is disabled
+FO budget INOPERABLE at startup: validity checker factory failed (ForkLibUnavailable('HQC FO check needs the liboqs fork at /home/hatch/workspace/nirvq-f1-burn-fix/tree-ghmain/.venv/oqs-fork/lib/liboqs.so (build it with scripts/build_liboqs_fork.sh); the HQC limb is Absent without it')) — KeyService built with no checker (checker_kind=none, fo_budget_operable=False); sealing/opening unaffected, decap budget unenforced
+backend: REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+key backend: F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)
+epoch1: {'epoch_id': 1, 'anchor_commitment': 'd6ca3f57d331a0661bf19e16c5340a5dc5fdce88f642990df3faf0259b30def4e62d3828b879639379d79f1264288a9f', 'status': 'ACTIVE', 'key_backend': 'threshold', 'detail': 'threshold DKG: vendor (7,4) + customer ((5,3)); anchor secret DKG-defined'}; epoch2 status=ACTIVE
+heartbeat accepted=True may_seal=(True,OK)
+sealed object_id=73d04ed7ad0585aaaa1a5c6034f5257ac6ac8fde879de3673cb8ce76b0537442 envelope 11701 B sha256=ae4c856cea78d667bdde5c88378b0bc524e8ad0c62d61a7d20d72bb8f40f4204
+CONTROL open_object before attacks: ok=True equal=True
+F1 control customer [0,1,2] (t=3): ok=True value_type=int
+[F1] PASS-FAILED-AS-REQUIRED :: control-quorum-customer-3-of-5 :: reconstruct with exactly threshold shares: ok=True
+F1 customer [0,1] (2 < t=3): ok=False error=InsufficientShares: 2 share(s) presented, threshold is 3
+[F1] PASS-FAILED-AS-REQUIRED :: customer-2-of-5-below-threshold-3 :: InsufficientShares: 2 share(s) presented, threshold is 3
+F1 customer [0] (1 < t=3): ok=False error=InsufficientShares: 1 share(s) presented, threshold is 3
+[F1] PASS-FAILED-AS-REQUIRED :: customer-1-of-5-below-threshold-3 :: InsufficientShares: 1 share(s) presented, threshold is 3
+F1 vendor [0,1,2] (3 < t=4, valid token): ok=False error=InsufficientShares: 3 share(s) presented, threshold is 4
+[F1] PASS-FAILED-AS-REQUIRED :: vendor-3-of-7-below-threshold-4-with-token :: InsufficientShares: 3 share(s) presented, threshold is 4
+F1 vendor [0,1,2,3] no token: ok=False error=TokenRefused: no-token: vendor-sharing reconstruction requires a customer-gate token
+[F1] PASS-FAILED-AS-REQUIRED :: vendor-full-quorum-no-customer-gate-token :: TokenRefused: no-token: vendor-sharing reconstruction requires a customer-gate token
+F2 tampered header-offset-10: pos=10 orig=0x56 new=0xa9 sha256=dfc25d9489582ff8e67587d0df1fbe26785610272926a7f33b27132c31835818
+F2 open tampered header-offset-10: ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F2] PASS-FAILED-AS-REQUIRED :: tamper-header-offset-10 :: OpenFailed: ERR-OPEN-FAILED
+F2 tampered middle: pos=5850 orig=0x52 new=0xad sha256=a686420cdc25ec846c41fb71760716b7dc4abb32ae9d7f554ecf516d30c71504
+F2 open tampered middle: ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F2] PASS-FAILED-AS-REQUIRED :: tamper-middle :: OpenFailed: ERR-OPEN-FAILED
+F2 tampered last-byte: pos=11700 orig=0x4e new=0xb1 sha256=86e509ef7e6a487f2d55268a297e83f6add5388762b95f3c2d22d98ab8414a4b
+F2 open tampered last-byte: ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F2] PASS-FAILED-AS-REQUIRED :: tamper-last-byte :: OpenFailed: ERR-OPEN-FAILED
+F2 control open_object after tampers: ok=True equal=True
+[F2] PASS-FAILED-AS-REQUIRED :: control-untampered-opens :: ok=True
+bundle: {"log": "/home/hatch/workspace/nirvq-bitcoin-paper/track32-fixed/bundle/log.jsonl", "keys": "/home/hatch/workspace/nirvq-bitcoin-paper/track32-fixed/bundle/keys.json", "registry": "/home/hatch/workspace/nirvq-bitcoin-paper/track32-fixed/bundle/registry.json", "envelopes": {"73d04ed7ad0585aaaa1a5c6034f5257ac6ac8fde879de3673cb8ce76b0537442": "/home/hatch/workspace/nirvq-bitcoin-paper/track32-fixed/bundle/envelope-73d04ed7ad0585aa.bin"}}
+F4 [control] verifier exit=0
+F4 [control] stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": null,
+  "labels": [
+    "UNANCHORED",
+    "V-6-NOT-EVALUATED-NO-KNOWN-GOOD-SET",
+    "V-8-V-9-REST-ON-CALLER-SUPPLIED-VIEW",
+    "OPERATOR-ASSERTED-TIMESTAMPS"
+  ],
+  "object_id": "73d04ed7ad0585aaaa1a5c6034f5257ac6ac8fde879de3673cb8ce76b0537442",
+  "profile": "VAULT",
+  "reason": "all evaluated steps pass",
+  "steps": {
+    "V-1": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS"
+  },
+  "verdict": "VERIFIED"
+}
+
+F4 [control] stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+F4 [control] verdict='VERIFIED' failed_step=None reason='all evaluated steps pass'
+[F4] PASS-FAILED-AS-REQUIRED :: control-bundle-verifies :: exit=0 verdict='VERIFIED'
+F4a tampered seal-entry header_hash: 1ae3e046f696451de09d545eae9ab6579673fd97eaf885def08ffed29bb9968929be682913f0d0c6827c55802752f9a6 -> 0ae3e046f696451de09d545eae9ab6579673fd97eaf885def08ffed29bb9968929be682913f0d0c6827c55802752f9a6
+F4 [tampered-log-entry] verifier exit=2
+F4 [tampered-log-entry] stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": "V-1",
+  "labels": [
+    "UNANCHORED"
+  ],
+  "object_id": "",
+  "profile": "",
+  "reason": "log integrity failed: log_hash mismatch at index 0",
+  "steps": {
+    "V-1": "FAIL",
+    "V-10": "NOT-EVALUATED",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "NOT-EVALUATED",
+    "V-13": "NOT-EVALUATED",
+    "V-14": "NOT-EVALUATED",
+    "V-15": "NOT-EVALUATED",
+    "V-2": "NOT-EVALUATED",
+    "V-3": "NOT-EVALUATED",
+    "V-4": "NOT-EVALUATED",
+    "V-5": "NOT-EVALUATED",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "NOT-EVALUATED",
+    "V-8": "NOT-EVALUATED",
+    "V-9": "NOT-EVALUATED"
+  },
+  "verdict": "FAILED"
+}
+
+F4 [tampered-log-entry] stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+F4 [tampered-log-entry] verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 0'
+[F4] PASS-FAILED-AS-REQUIRED :: tampered-passport-log-entry-rejected :: exit=2 verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 0'
+F4b checkpoint line index=1 of 3 lines
+F4b tampered merkle_root: a7f5f75fc7750a49d9a5ec86ef7945dacff809938bf5451fb1803479876e1ce27919f41c0563208189c036c81a967112 -> 07f5f75fc7750a49d9a5ec86ef7945dacff809938bf5451fb1803479876e1ce27919f41c0563208189c036c81a967112
+F4 [tampered-checkpoint] verifier exit=2
+F4 [tampered-checkpoint] stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": "V-1",
+  "labels": [
+    "UNANCHORED"
+  ],
+  "object_id": "",
+  "profile": "",
+  "reason": "log integrity failed: log_hash mismatch at index 1",
+  "steps": {
+    "V-1": "FAIL",
+    "V-10": "NOT-EVALUATED",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "NOT-EVALUATED",
+    "V-13": "NOT-EVALUATED",
+    "V-14": "NOT-EVALUATED",
+    "V-15": "NOT-EVALUATED",
+    "V-2": "NOT-EVALUATED",
+    "V-3": "NOT-EVALUATED",
+    "V-4": "NOT-EVALUATED",
+    "V-5": "NOT-EVALUATED",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "NOT-EVALUATED",
+    "V-8": "NOT-EVALUATED",
+    "V-9": "NOT-EVALUATED"
+  },
+  "verdict": "FAILED"
+}
+
+F4 [tampered-checkpoint] stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+F4 [tampered-checkpoint] verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 1'
+[F4] PASS-FAILED-AS-REQUIRED :: tampered-checkpoint-merkle-root-rejected :: exit=2 verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 1'
+F3 pre-burn copy: envelope sha256=ae4c856cea78d667bdde5c88378b0bc524e8ad0c62d61a7d20d72bb8f40f4204; epoch-1 material copied (ek1 1184 B, dk1 2400 B, ek2 4514 B, dk2 4602 B, s3 32 B)
+F3 rewrap to epoch 2: epoch_id=2 body_digest=dfe7ca790a3180e8de02cc3befd37844...
+F3 burn_epoch(1) audit: declared=BURNED vendor={'epoch': 1, 'old_epoch_open_failures': 1, 'old_epoch_population': 1, 'new_epoch_open_successes': 1, 'new_epoch_population': 1, 'burned': True, 'backup_restores_refused': 1, 'unaccounted_shares': 0, 'declared': 'BURNED'}
+F3 epoch1 db status after burn: {'epoch_id': 1, 'anchor_commitment': 'd6ca3f57d331a0661bf19e16c5340a5dc5fdce88f642990df3faf0259b30def4e62d3828b879639379d79f1264288a9f', 'status': 'BURNED', 'created_at': '2026-12-08T01:13:55+00:00'}
+[F3] PASS-FAILED-AS-REQUIRED :: burn-epoch-1-via-governance-path :: declared=BURNED
+F3 post-burn open_envelope_bytes(predecessor epoch-1 envelope): ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F3] PASS-FAILED-AS-REQUIRED :: post-burn-open-predecessor-refused :: OpenFailed: ERR-OPEN-FAILED
+F3 post-burn reconstruct epoch-1 secret (supplementary): ok=False result=SealError: epoch 1 is BURNED; reconstruction refused
+[F3] PASS-FAILED-AS-REQUIRED :: post-burn-reconstruct-supplementary :: SealError: epoch 1 is BURNED; reconstruction refused
+F3 successor open_object (epoch 2, expected to work): ok=True equal=True
+FO budget INOPERABLE at startup: validity checker factory failed (ForkLibUnavailable('HQC FO check needs the liboqs fork at /home/hatch/workspace/nirvq-f1-burn-fix/tree-ghmain/.venv/oqs-fork/lib/liboqs.so (build it with scripts/build_liboqs_fork.sh); the HQC limb is Absent without it')) — KeyService built with no checker (checker_kind=none, fo_budget_operable=False); sealing/opening unaffected, decap budget unenforced
+A09b fresh store, NO copied material: ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F3-A09b] PASS-FAILED-AS-REQUIRED :: fresh-store-no-copied-material-refused :: OpenFailed: ERR-OPEN-FAILED
+FO budget INOPERABLE at startup: validity checker factory failed (ForkLibUnavailable('HQC FO check needs the liboqs fork at /home/hatch/workspace/nirvq-f1-burn-fix/tree-ghmain/.venv/oqs-fork/lib/liboqs.so (build it with scripts/build_liboqs_fork.sh); the HQC limb is Absent without it')) — KeyService built with no checker (checker_kind=none, fo_budget_operable=False); sealing/opening unaffected, decap budget unenforced
+A09b fresh store import_epoch(copied material): ok=True result=imported
+A09b fresh store WITH copied material, open copied envelope: ok=True equal_to_plaintext=True
+[F3-A09b] PASS-FAILED-AS-REQUIRED :: DISCLOSED-LIMIT-copied-material-opens-in-fresh-store :: observed_open_succeeded=True (disclosed limit: burn destroys the service's material, not copies made before the burn)
+
+=== TRACK32 SUMMARY ===
+F1 :: control-quorum-customer-3-of-5 :: PASS :: reconstruct with exactly threshold shares: ok=True
+F1 :: customer-2-of-5-below-threshold-3 :: PASS :: InsufficientShares: 2 share(s) presented, threshold is 3
+F1 :: customer-1-of-5-below-threshold-3 :: PASS :: InsufficientShares: 1 share(s) presented, threshold is 3
+F1 :: vendor-3-of-7-below-threshold-4-with-token :: PASS :: InsufficientShares: 3 share(s) presented, threshold is 4
+F1 :: vendor-full-quorum-no-customer-gate-token :: PASS :: TokenRefused: no-token: vendor-sharing reconstruction requires a customer-gate token
+F2 :: tamper-header-offset-10 :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F2 :: tamper-middle :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F2 :: tamper-last-byte :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F2 :: control-untampered-opens :: PASS :: ok=True
+F4 :: control-bundle-verifies :: PASS :: exit=0 verdict='VERIFIED'
+F4 :: tampered-passport-log-entry-rejected :: PASS :: exit=2 verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 0'
+F4 :: tampered-checkpoint-merkle-root-rejected :: PASS :: exit=2 verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 1'
+F3 :: burn-epoch-1-via-governance-path :: PASS :: declared=BURNED
+F3 :: post-burn-open-predecessor-refused :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F3 :: post-burn-reconstruct-supplementary :: PASS :: SealError: epoch 1 is BURNED; reconstruction refused
+F3-A09b :: fresh-store-no-copied-material-refused :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F3-A09b :: DISCLOSED-LIMIT-copied-material-opens-in-fresh-store :: PASS :: observed_open_succeeded=True (disclosed limit: burn destroys the service's material, not copies made before the burn)
+TRACK32 RESULT: ALL FAILURE CASES BEHAVED AS REQUIRED (with A09b disclosed-limit observation recorded separately)

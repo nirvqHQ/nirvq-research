@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""TRACK 32 — FAILURE PROOFS (executed evidence).
+
+Reproduces the Track 29 seal LOCALLY inside track32/ (threshold
+backend, VAULT, real liboqs ML-KEM-768 + HQC-192, synthetic BIP-39
+test-vector plaintext only), then attacks the track32 copies:
+
+  F1 insufficient quorum (F1 EpochKeyService reconstruction)
+  F2 tampered envelope (byte flips, open_envelope_bytes)
+  F3 post-burn open (F5 burn via WiredSealingService.burn_epoch)
+     + A09b disclosed-limit test (pre-burn copied key material
+       imported into a FRESH store via EpochStore.import_epoch)
+  F4 tampered Passport bundle (standalone verifier subprocess)
+
+Every attack is a real API call; failures are captured verbatim.
+No main-tree source is modified; track29/ is only READ (its script
+module is imported for the synthetic plaintext builder).
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+import os as _os
+REPO = Path(_os.environ.get("NIRVQ_TREE", str(Path.home() / "workspace" / "nirvq-prod-verify" / "nirvq-system-main")))
+T29 = Path.home() / "workspace" / "nirvq-bitcoin-paper" / "track29"
+sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(REPO / "workstreams" / "W3-rewrap-mlc1" / "sim"))
+sys.path.insert(0, str(T29))
+
+STORE_DIR = HERE / "store"
+DB_PATH = STORE_DIR / "track32.db"
+LOG_PATH = STORE_DIR / "track32.log.jsonl"
+BUNDLE_DIR = HERE / "bundle"
+FRESH_DIR = HERE / "fresh_store"
+TAMP_DIR = HERE / "tampered"
+ENVELOPE_PATH = HERE / "sealed_envelope.bin"
+RESULTS = {}
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def record(case, name, ok_as_required, detail):
+    RESULTS.setdefault(case, []).append((name, ok_as_required, detail))
+    print(f"[{case}] {'PASS-FAILED-AS-REQUIRED' if ok_as_required else 'UNEXPECTED'} :: {name} :: {detail}", flush=True)
+
+
+def attempt(fn):
+    """Run fn(); return (True, value) or (False, 'TypeName: message')."""
+    try:
+        return True, fn()
+    except Exception as e:  # capture the service's real refusal verbatim
+        return False, f"{type(e).__name__}: {e}"
+
+
+def reset_dir(d: Path, keep=()):
+    d.mkdir(parents=True, exist_ok=True)
+    for p in d.iterdir():
+        if p.name in keep:
+            continue
+        if p.is_dir():
+            shutil.rmtree(p)
+        else:
+            p.unlink()
+
+
+def main() -> int:
+    from nirvq.beacon import BeaconClient, BeaconService
+    from nirvq.beacon_clock import ManualClock
+    from nirvq.beacon_sig import MlDsa87Signer
+    from nirvq_f7.wired import (FEED_CONST_TEXT, FEED_CONST_VERSION,
+                                WiredSealingService, make_feed_fixture)
+    import track29_seed_backup_seal_proof as t29
+
+    for d in (STORE_DIR, BUNDLE_DIR, FRESH_DIR, TAMP_DIR):
+        reset_dir(d)
+    try:
+        ENVELOPE_PATH.unlink()
+    except FileNotFoundError:
+        pass
+
+    body = t29.build_backup_document()
+    (HERE / "synthetic_seed_backup.json").write_bytes(body)
+    print(f"plaintext sha256: {sha(body)} ({len(body)} B)", flush=True)
+
+    start = int(time.time())
+    clock = ManualClock(start)
+    signer = MlDsa87Signer.generate()
+    beacon = BeaconService(signer, clock, genesis_ts=start,
+                           constitution_version=FEED_CONST_VERSION,
+                           constitution_text=FEED_CONST_TEXT,
+                           epoch_set=(1, 2))
+    covenant = beacon.issue_covenant()
+    client = BeaconClient(beacon.public_key, FEED_CONST_VERSION,
+                          beacon.constitution_hash, clock,
+                          held_covenant=covenant)
+    feed, _privs = make_feed_fixture()
+    svc = WiredSealingService(str(DB_PATH), key_backend="threshold",
+                              passport_log_path=str(LOG_PATH),
+                              beacon_client=client, feed=feed)
+    print(f"backend: {svc.backend_label}", flush=True)
+    print(f"key backend: {svc.key_backend_label}", flush=True)
+    e1 = svc.create_epoch(1)
+    e2 = svc.create_epoch(2)
+    print(f"epoch1: {e1}; epoch2 status={e2['status']}", flush=True)
+    hb = beacon.emit_heartbeat()
+    accepted, _why = client.accept_heartbeat(hb)
+    allowed, reason, _p = svc.may_seal()
+    print(f"heartbeat accepted={accepted} may_seal=({allowed},{reason})", flush=True)
+    sealed = svc.seal_object(body, "VAULT", 1, label="seed-backup-track32",
+                             chain="bitcoin")
+    oid = sealed["object_id"]
+    env_bytes = svc.get_object_envelope(oid, 1)
+    ENVELOPE_PATH.write_bytes(env_bytes)
+    print(f"sealed object_id={oid} envelope {len(env_bytes)} B sha256={sha(env_bytes)}", flush=True)
+    ok, val = attempt(lambda: svc.open_object(oid))
+    print(f"CONTROL open_object before attacks: ok={ok} equal={val == body if ok else val}", flush=True)
+    assert ok and val == body
+
+    # ---------------- F1: INSUFFICIENT QUORUM ----------------
+    # VAULT sharings (track29 REPORT / wired.make_threshold_rosters):
+    # vendor (7,4), customer (5,3) for slot ANCHOR.
+    okc, vc = attempt(lambda: svc.reconstruct_epoch_secret(
+        1, "ANCHOR", "customer", [0, 1, 2], "OPEN", batch_id="f1-control"))
+    print(f"F1 control customer [0,1,2] (t=3): ok={okc} value_type={type(vc).__name__}", flush=True)
+    record("F1", "control-quorum-customer-3-of-5", bool(okc),
+           f"reconstruct with exactly threshold shares: ok={okc}")
+    ok1, v1 = attempt(lambda: svc.reconstruct_epoch_secret(
+        1, "ANCHOR", "customer", [0, 1], "OPEN", batch_id="f1-a"))
+    print(f"F1 customer [0,1] (2 < t=3): ok={ok1} error={v1 if not ok1 else 'NONE'}", flush=True)
+    record("F1", "customer-2-of-5-below-threshold-3", not ok1, f"{v1}")
+    ok1b, v1b = attempt(lambda: svc.reconstruct_epoch_secret(
+        1, "ANCHOR", "customer", [0], "OPEN", batch_id="f1-b"))
+    print(f"F1 customer [0] (1 < t=3): ok={ok1b} error={v1b if not ok1b else 'NONE'}", flush=True)
+    record("F1", "customer-1-of-5-below-threshold-3", not ok1b, f"{v1b}")
+    # Vendor sharing (t=4) with a valid customer-gate token, 3 shares.
+    tok = svc.mint_vendor_token(1, "REWRAP", "f1-vendor", (1, 2), "f1-vendor",
+                                nonce=b"\x32" * 16, slot="ANCHOR")
+    okv, vv = attempt(lambda: svc.reconstruct_epoch_secret(
+        1, "ANCHOR", "vendor", [0, 1, 2], "REWRAP", batch_id="f1-vendor",
+        signed_token=tok, scope_epoch_pair=(1, 2), scope_population="f1-vendor"))
+    print(f"F1 vendor [0,1,2] (3 < t=4, valid token): ok={okv} error={vv if not okv else 'NONE'}", flush=True)
+    record("F1", "vendor-3-of-7-below-threshold-4-with-token", not okv, f"{vv}")
+    # Vendor without token at full quorum (gate refusal, supplementary).
+    okv2, vv2 = attempt(lambda: svc.reconstruct_epoch_secret(
+        1, "ANCHOR", "vendor", [0, 1, 2, 3], "REWRAP", batch_id="f1-notoken",
+        scope_epoch_pair=(1, 2), scope_population="f1-notoken"))
+    print(f"F1 vendor [0,1,2,3] no token: ok={okv2} error={vv2 if not okv2 else 'NONE'}", flush=True)
+    record("F1", "vendor-full-quorum-no-customer-gate-token", not okv2, f"{vv2}")
+
+    # ---------------- F2: TAMPERED ENVELOPE ----------------
+    positions = {"header-offset-10": 10,
+                 "middle": len(env_bytes) // 2,
+                 "last-byte": len(env_bytes) - 1}
+    for name, pos in positions.items():
+        tb = bytearray(env_bytes)
+        tb[pos] ^= 0xFF
+        tb = bytes(tb)
+        p = TAMP_DIR / f"envelope_{name}.bin"
+        p.write_bytes(tb)
+        print(f"F2 tampered {name}: pos={pos} orig=0x{env_bytes[pos]:02x} new=0x{tb[pos]:02x} sha256={sha(tb)}", flush=True)
+        okt, vt = attempt(lambda tb=tb: svc.open_envelope_bytes(tb))
+        print(f"F2 open tampered {name}: ok={okt} error={vt if not okt else 'OPENED'}", flush=True)
+        record("F2", f"tamper-{name}", not okt, f"{vt}")
+    okc2, vc2 = attempt(lambda: svc.open_object(oid))
+    print(f"F2 control open_object after tampers: ok={okc2} equal={vc2 == body if okc2 else vc2}", flush=True)
+    record("F2", "control-untampered-opens", bool(okc2 and vc2 == body), f"ok={okc2}")
+
+    # ---------------- F4 setup: export bundle ----------------
+    svc.flush_passport_log()
+    bundle = svc.export_verification_bundle(str(BUNDLE_DIR), [oid])
+    print(f"bundle: {json.dumps(bundle)}", flush=True)
+
+    def run_verifier(bdir: Path, tag: str):
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(REPO / "src")
+        env_files = sorted(bdir.glob("envelope-*.bin"))
+        proc = subprocess.run(
+            [sys.executable, "-m", "nirvq.passport.verify_from_log",
+             "--log", str(bdir / "log.jsonl"), "--keys", str(bdir / "keys.json"),
+             "--envelope", str(env_files[0]),
+             "--registry", str(bdir / "registry.json")],
+            capture_output=True, text=True, env=env, timeout=300)
+        print(f"F4 [{tag}] verifier exit={proc.returncode}", flush=True)
+        print(f"F4 [{tag}] stdout:\n{proc.stdout}", flush=True)
+        if proc.stderr.strip():
+            print(f"F4 [{tag}] stderr:\n{proc.stderr}", flush=True)
+        raw = proc.stdout
+        out = {}
+        if "{" in raw:
+            try:
+                out = json.loads(raw[raw.index("{"):])
+            except Exception as e:
+                print(f"F4 [{tag}] JSON parse error: {e}", flush=True)
+        print(f"F4 [{tag}] verdict={out.get('verdict')!r} failed_step={out.get('failed_step')!r} reason={out.get('reason')!r}", flush=True)
+        return proc.returncode, out
+
+    rc0, out0 = run_verifier(BUNDLE_DIR, "control")
+    record("F4", "control-bundle-verifies", rc0 == 0 and out0.get("verdict") == "VERIFIED",
+           f"exit={rc0} verdict={out0.get('verdict')!r}")
+
+    # F4a: alter a Passport log entry (seal entry header_hash, line 0).
+    d_a = TAMP_DIR / "bundle_tampered_log_entry"
+    shutil.copytree(BUNDLE_DIR, d_a)
+    lines = (d_a / "log.jsonl").read_text().splitlines()
+    rec0 = json.loads(lines[0])
+    orig_hh = rec0["payload"]["header_hash"]
+    rec0["payload"]["header_hash"] = ("0" if orig_hh[0] != "0" else "1") + orig_hh[1:]
+    lines[0] = json.dumps(rec0)
+    (d_a / "log.jsonl").write_text("\n".join(lines) + "\n")
+    print(f"F4a tampered seal-entry header_hash: {orig_hh} -> {rec0['payload']['header_hash']}", flush=True)
+    rca, outa = run_verifier(d_a, "tampered-log-entry")
+    record("F4", "tampered-passport-log-entry-rejected",
+           not (rca == 0 and outa.get("verdict") == "VERIFIED"),
+           f"exit={rca} verdict={outa.get('verdict')!r} failed_step={outa.get('failed_step')!r} reason={outa.get('reason')!r}")
+
+    # F4b: alter checkpoint/Merkle element (checkpoint line's merkle_root).
+    d_b = TAMP_DIR / "bundle_tampered_checkpoint"
+    shutil.copytree(BUNDLE_DIR, d_b)
+    lines = (d_b / "log.jsonl").read_text().splitlines()
+    ck_idx = None
+    for i, ln in enumerate(lines):
+        r = json.loads(ln)
+        if "merkle_root" in json.dumps(r.get("payload", {})):
+            ck_idx = i
+            break
+    print(f"F4b checkpoint line index={ck_idx} of {len(lines)} lines", flush=True)
+    if ck_idx is None:
+        record("F4", "tampered-checkpoint-merkle", False,
+               "NOT CONSTRUCTED: no checkpoint/merkle_root line found in bundle log")
+    else:
+        rck = json.loads(lines[ck_idx])
+        # locate merkle_root wherever it sits in the payload
+        def find_merkle(obj):
+            if isinstance(obj, dict):
+                for k, v in obj.items():
+                    if k == "merkle_root":
+                        return obj, k
+                    r = find_merkle(v)
+                    if r:
+                        return r
+            if isinstance(obj, list):
+                for v in obj:
+                    r = find_merkle(v)
+                    if r:
+                        return r
+            return None
+        holder, key = find_merkle(rck)
+        orig_mr = holder[key]
+        holder[key] = ("0" if orig_mr[0] != "0" else "1") + orig_mr[1:]
+        lines[ck_idx] = json.dumps(rck)
+        (d_b / "log.jsonl").write_text("\n".join(lines) + "\n")
+        print(f"F4b tampered merkle_root: {orig_mr} -> {holder[key]}", flush=True)
+        rcb, outb = run_verifier(d_b, "tampered-checkpoint")
+        record("F4", "tampered-checkpoint-merkle-root-rejected",
+               not (rcb == 0 and outb.get("verdict") == "VERIFIED"),
+               f"exit={rcb} verdict={outb.get('verdict')!r} failed_step={outb.get('failed_step')!r} reason={outb.get('reason')!r}")
+
+    # ---------------- F3: POST-BURN OPEN ----------------
+    # Snapshot epoch-1 key material BEFORE the burn (A09b pre-burn copy).
+    ep = svc.epoch_store.get(1)
+    copied_material = (bytes(ep.ek_1), bytes(ep.dk_1), bytes(ep.ek_2),
+                       bytes(ep.dk_2), bytes(ep.s_3))
+    print(f"F3 pre-burn copy: envelope sha256={sha(env_bytes)}; epoch-1 material copied (ek1 {len(copied_material[0])} B, dk1 {len(copied_material[1])} B, ek2 {len(copied_material[2])} B, dk2 {len(copied_material[3])} B, s3 {len(copied_material[4])} B)", flush=True)
+    # Rewrap to epoch 2 (burn gate: no LIVE row may remain in epoch 1).
+    rw = svc.rewrap_object(oid, 2)
+    print(f"F3 rewrap to epoch 2: epoch_id={rw['epoch_id']} body_digest={rw['body_digest'][:32]}...", flush=True)
+    audit = svc.burn_epoch(1)
+    print(f"F3 burn_epoch(1) audit: declared={audit.get('declared')} vendor={audit.get('vendor')}", flush=True)
+    print(f"F3 epoch1 db status after burn: {svc.db.get_epoch(1)}", flush=True)
+    record("F3", "burn-epoch-1-via-governance-path", audit.get("declared") == "BURNED",
+           f"declared={audit.get('declared')}")
+    ok3, v3 = attempt(lambda: svc.open_envelope_bytes(env_bytes))
+    print(f"F3 post-burn open_envelope_bytes(predecessor epoch-1 envelope): ok={ok3} error={v3 if not ok3 else 'OPENED'}", flush=True)
+    record("F3", "post-burn-open-predecessor-refused", not ok3, f"{v3}")
+    ok3b, v3b = attempt(lambda: svc.reconstruct_epoch_secret(
+        1, "ANCHOR", "customer", [0, 1, 2], "OPEN", batch_id="f3-postburn"))
+    print(f"F3 post-burn reconstruct epoch-1 secret (supplementary): ok={ok3b} result={v3b if not ok3b else 'RECONSTRUCTED'}", flush=True)
+    record("F3", "post-burn-reconstruct-supplementary", not ok3b, f"{v3b}")
+    ok3c, v3c = attempt(lambda: svc.open_object(oid))
+    print(f"F3 successor open_object (epoch 2, expected to work): ok={ok3c} equal={v3c == body if ok3c else v3c}", flush=True)
+
+    # F3/A09b: fresh store WITHOUT copied material (own epoch 1).
+    svc2 = WiredSealingService(str(FRESH_DIR / "fresh.db"), key_backend="v01",
+                               passport_log_path=str(FRESH_DIR / "fresh.log.jsonl"))
+    svc2.create_epoch(1)
+    okf, vf = attempt(lambda: svc2.open_envelope_bytes(env_bytes))
+    print(f"A09b fresh store, NO copied material: ok={okf} error={vf if not okf else 'OPENED'}", flush=True)
+    record("F3-A09b", "fresh-store-no-copied-material-refused", not okf, f"{vf}")
+    svc2.close()
+    # F3/A09b: fresh store WITH pre-burn copied material imported.
+    svc3 = WiredSealingService(str(FRESH_DIR / "fresh2.db"), key_backend="v01",
+                               passport_log_path=str(FRESH_DIR / "fresh2.log.jsonl"))
+    okimp, vimp = attempt(lambda: svc3.epoch_store.import_epoch(1, *copied_material))
+    print(f"A09b fresh store import_epoch(copied material): ok={okimp} result={vimp if not okimp else 'imported'}", flush=True)
+    if okimp:
+        okf2, vf2 = attempt(lambda: svc3.open_envelope_bytes(env_bytes))
+        opened_ok = bool(okf2 and vf2 == body)
+        print(f"A09b fresh store WITH copied material, open copied envelope: ok={okf2} equal_to_plaintext={vf2 == body if okf2 else vf2}", flush=True)
+        # This is the DISCLOSED scope limit: success here is the
+        # documented A09b behaviour, labelled as such, not buried.
+        record("F3-A09b", "DISCLOSED-LIMIT-copied-material-opens-in-fresh-store",
+               True, f"observed_open_succeeded={opened_ok} (disclosed limit: burn destroys the service's material, not copies made before the burn)")
+    else:
+        record("F3-A09b", "DISCLOSED-LIMIT-import-into-fresh-store", True,
+               f"import itself refused: {vimp}")
+    svc3.close()
+    svc.close()
+
+    print("\n=== TRACK32 SUMMARY ===", flush=True)
+    all_ok = True
+    for case, items in RESULTS.items():
+        for name, ok, detail in items:
+            print(f"{case} :: {name} :: {'PASS' if ok else 'UNEXPECTED-SUCCESS/FAIL'} :: {detail}", flush=True)
+            all_ok = all_ok and ok
+    print("TRACK32 RESULT: " + ("ALL FAILURE CASES BEHAVED AS REQUIRED (with A09b disclosed-limit observation recorded separately)"
+                                if all_ok else "UNEXPECTED RESULT PRESENT — SEE ABOVE"), flush=True)
+    return 0 if all_ok else 2
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except Exception:
+        traceback.print_exc()
+        print("TRACK32 RESULT: ABORTED WITH EXCEPTION", flush=True)
+        raise SystemExit(1)

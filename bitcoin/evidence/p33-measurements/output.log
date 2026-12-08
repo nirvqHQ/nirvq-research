@@ -1,0 +1,19 @@
+liboqs-python faulthandler is disabled
+backend_label=REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+liboqs_version=0.16.0
+warmup done
+=== size 256 reps 20 ===
+{"payload_bytes": 256, "envelope_bytes": 10751, "overhead_bytes": 10495}
+seal median 16.753 ms, open 25.652 ms, rewrap 41.962 ms
+=== size 4096 reps 10 ===
+{"payload_bytes": 4096, "envelope_bytes": 14591, "overhead_bytes": 10495}
+seal median 16.715 ms, open 25.059 ms, rewrap 43.249 ms
+=== size 65536 reps 15 ===
+{"payload_bytes": 65536, "envelope_bytes": 76031, "overhead_bytes": 10495}
+seal median 17.224 ms, open 25.308 ms, rewrap 42.991 ms
+=== size 1048576 reps 5 ===
+{"payload_bytes": 1048576, "envelope_bytes": 1059071, "overhead_bytes": 10495}
+seal median 21.787 ms, open 27.060 ms, rewrap 72.679 ms
+AES-GCM 65536: median 0.0084 ms
+AES-GCM 1048576: median 0.1174 ms
+WROTE raw_results.json
