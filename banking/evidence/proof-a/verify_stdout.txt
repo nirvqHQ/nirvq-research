@@ -1,0 +1,32 @@
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": null,
+  "labels": [
+    "UNANCHORED",
+    "V-6-NOT-EVALUATED-NO-KNOWN-GOOD-SET",
+    "V-8-V-9-REST-ON-CALLER-SUPPLIED-VIEW",
+    "OPERATOR-ASSERTED-TIMESTAMPS"
+  ],
+  "object_id": "92264f3c4a60d2db4184a49c6a7fbd66ff4d4089af28227cb99802d7d4f82e16",
+  "profile": "VAULT",
+  "reason": "all evaluated steps pass",
+  "steps": {
+    "V-1": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS"
+  },
+  "verdict": "VERIFIED"
+}

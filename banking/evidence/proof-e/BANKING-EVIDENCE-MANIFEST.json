@@ -1,0 +1,27 @@
+{
+  "purpose": "NIRVQ Banking paper Track 27 (Proof E) - banking evidence root manifest (existence anchor)",
+  "paper": "NIRVQ-Banking paper (working title not yet fixed in the track files on disk; tracks 01-22 are empty directories except track11 at build time)",
+  "track": "27 - Proof E (anchoring)",
+  "run_utc": "2026-12-08T02:47:18.190797+00:00",
+  "method": "Model: nirvq-bitcoin-paper/evidence/p30-anchor/ - a JSON manifest naming evidence files by SHA-256 is itself stamped with OpenTimestamps (ots v0.8.0, venv nirvq-prod-verify/nirvq-system-main/.venv).",
+  "proof_a_status": "ABSENT at build time: ~/workspace/nirvq-banking-paper/evidence/proof-a/ does not exist and track23/ does not exist, so there is NO proof-a Passport log and NO proof-a original payload on disk to hash. Nothing is substituted for it. When proof-a lands, a successor manifest must be built and stamped; this manifest does not bind proof-a.",
+  "object_stamped": "This manifest file itself (BANKING-EVIDENCE-MANIFEST.json). Its SHA-256 is the hash OpenTimestamps commits. It was stamped because it is the only well-defined banking evidence root available at build time.",
+  "files": {
+    "track11_report_hsm_key_ceremony": {
+      "path": "track11/REPORT.md",
+      "sha256": "9e42c091b66806d9e74bb730f5b61e545dae56ac4441bc38f88414037fa2565c",
+      "bytes": 15705
+    },
+    "precedent_979115_anchor_manifest": {
+      "path": "nirvq-bitcoin-paper/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json",
+      "sha256": "0ebeb56c4edd38cb153e18bdd879da7cd0a7f15e9a1265269448251124853585",
+      "bytes": 711
+    },
+    "precedent_979115_anchor_ots": {
+      "path": "nirvq-bitcoin-paper/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json.ots",
+      "sha256": "5020b43b3f255913032d14f0ec6b3b01241294763926cc2d6cb3171427affb38",
+      "bytes": 1980
+    }
+  },
+  "precedent_anchor": "PRECEDENT-979115-ANCHOR-MANIFEST.json.ots decodes (ots info, Track 27) to BitcoinBlockHeaderAttestation(979115) - see precedent-979115-verify-output.log in evidence/proof-e/."
+}

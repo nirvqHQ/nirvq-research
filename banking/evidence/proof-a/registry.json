@@ -1,0 +1,16 @@
+{
+  "version": "reg-track23-banking-001",
+  "view_hash": "526c68e5baa5face188ddadd39b6866b3c6704a9c23e91b380ec172889f4bfbdb2d9096440f3bd8b6c7c700907ae977a",
+  "fetched_at": "2026-12-08T02:47:16.383990+00:00",
+  "heartbeat_at": "2026-12-08T02:47:16.383990+00:00",
+  "epochs": [
+    1
+  ],
+  "revoked_custodians": [],
+  "revoked_families": [],
+  "stays": [],
+  "precautionary_tier": false,
+  "fork_policy": "main",
+  "constitution_version": "NIRVQ-CONST-v1.0",
+  "population": "default"
+}

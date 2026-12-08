@@ -1,0 +1,20 @@
+File sha256 hash: 4cdce11830362da2ef4f8f5f1b0236411e96631b262f1402aeb5b1793d6d11c9
+Timestamp:
+append 05a0dd042a856cf6298dc4df793763c7
+sha256
+ -> append 2a29a47d4830befe
+    sha256
+    append 325af711e1ac939ef745191539e9ec93
+    sha256
+    prepend 98915de3d52715098a6727ccdadb4c14fec1ed993c8f40a6c65d93b5bc88f1cb
+    sha256
+    append 20976213aae89022520d9f0a14e0cc9b008bda43b755ae0c43e778988161c82c
+    sha256
+    append 1a2c043b67c21662d42b8183df473e2715a7ec5949dbb08fd238bd0a55d35400
+    sha256
+    prepend 6b1770a7
+    append 297f1ac1b9e81122
+    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')
+ -> append c7ac33859fdb5432d9ff528a22407f61
+    sha256
+    append 3f473faa8df7a8dca20589e8cf9a1c1fa58cddb285f5444a5dc58e7c46164dd0

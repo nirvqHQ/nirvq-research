@@ -1,0 +1,109 @@
+=== tool versions ===
+which ots (system PATH): absent on PATH
+ots used: /home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/ots
+v0.8.0
+opentimestamps 0.5.0
+opentimestamps-client 0.8.0
+Python 3.12.3
+=== STEP: ots stamp BANKING-EVIDENCE-MANIFEST.json ===
+2026-12-08T02:47:23Z
+Submitting to remote calendar https://a.pool.opentimestamps.org
+Submitting to remote calendar https://b.pool.opentimestamps.org
+Submitting to remote calendar https://a.pool.eternitywall.com
+Submitting to remote calendar https://ots.btc.catallaxy.com
+STAMP_EXIT_CODE: 0
+total 24
+-rw-rw---- 1 root nogroup 2056 Dec  8 02:47 BANKING-EVIDENCE-MANIFEST.json
+-rw-rw---- 1 root nogroup  532 Dec  8 02:47 BANKING-EVIDENCE-MANIFEST.json.ots
+-rw-rw---- 1 root nogroup 2928 Dec  8 02:47 build_banking_manifest.py
+-rw-rw---- 1 root nogroup  559 Dec  8 02:47 output.log
+-rw-rw---- 1 root nogroup 5335 Dec  8 02:47 precedent-979115-verify-output.log
+=== ots info ===
+File sha256 hash: 6cbd2e7fc2b78fb121ee8e6e8a84d8fd53fdf4f916a4b4a24bfc072a4778dd66
+Timestamp:
+append df2a880718c45185aa9cf2702ac8de42
+sha256
+ -> append 555ba52f1206ac25
+    sha256
+    append a610d3ce734881b681f2a21c35dcf5b2f56742c4696545522078cb06881f7dfc
+    sha256
+    prepend 96a3cde612d138ce52b9fc6a8148c20a180a699fe498d50b9e8baf0670e7d61d
+    sha256
+    append 09f5a5f60d04997f2f67568bd02f4fd0
+    sha256
+    append 8a7da6aff0d93967c83440fa69c2848474b4398070689f0fe06797fc5eb32faa
+    sha256
+    append 2858242e18ab450e6f75282c392de385ee1c78099b13eb4dd5eb09d86d905460
+    sha256
+    prepend 6b176fc0
+    append eae2efec7404894d
+    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')
+ -> append b9248d71ead45321
+    sha256
+    append 0f67dbce332018cfd223ccf5ef687c96fa091eb189096e9d826bfa5e6adcaa00
+    sha256
+    append 3a8f23dd912116fa577d5b655f1d91ad
+    sha256
+    append cde73580de0a7c0ccd9c0cf078e7f7d1a0a9a4c10b92e477b8fb63b56f753ca7
+    sha256
+    append 59363d99883472d826e6d725cae9545e6992463fc277edc4b43342ab710cf8b0
+    sha256
+    prepend 6b176fc0
+    append e88407c39d1fa81d
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+
+INFO_EXIT_CODE: 0
+=== ots verify (expected: pending) ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/ots", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/ots.py", line 34, in main
+    args.cmd_func(args)
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 527, in verify_command
+    if not verify_timestamp(detached_timestamp.timestamp, args):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 424, in verify_timestamp
+    upgrade_timestamp(timestamp, args)
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 332, in upgrade_timestamp
+    upgraded_stamp = get_timestamp_within(calendar, commitment, args.timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 254, in get_timestamp_within
+    raise exp
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 241, in get_timestamp_async
+    results.put((calendar.get_timestamp(commitment, timeout=timeout), None))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/opentimestamps/calendar.py", line 109, in get_timestamp
+    with _opener.open(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1392, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1348, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 1457, in getresponse
+    response.begin()
+  File "/usr/lib/python3.12/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+VERIFY_EXIT_CODE: 1
+=== hashes ===
+6cbd2e7fc2b78fb121ee8e6e8a84d8fd53fdf4f916a4b4a24bfc072a4778dd66  BANKING-EVIDENCE-MANIFEST.json
+15f63058358c560a4212684a45aa2cd819fea6dcd26de3e4882b86aabc2594c4  BANKING-EVIDENCE-MANIFEST.json.ots
+=== ots verify SECOND ATTEMPT (first attempt crashed with RemoteDisconnected - see above, retained verbatim) ===
+Calendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
+Calendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
+VERIFY2_EXIT_CODE: 1

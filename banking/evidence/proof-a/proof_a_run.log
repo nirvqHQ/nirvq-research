@@ -1,0 +1,50 @@
+liboqs-python faulthandler is disabled
+liboqs version: 0.16.0
+python: 3.12.3
+[setup] original bundle: 4082 B, sha256=009b64a3141f550a5d02231f941490d569fc3f7a42e36358a9188019cb2464ac
+[step1] SEAL: envelope 14577 B, magic=b'NVQ4', object_id=92264f3c4a60d2db..., header_hash=a7633ddf5a089e9c...
+[step2] OPEN: opened 4082 B, byte-identical to original: True, sha256 match: True
+[step3] PASSPORT: log records=3, checkpoints=1, head_attestations=3
+[step3] auditor stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": null,
+  "labels": [
+    "UNANCHORED",
+    "V-6-NOT-EVALUATED-NO-KNOWN-GOOD-SET",
+    "V-8-V-9-REST-ON-CALLER-SUPPLIED-VIEW",
+    "OPERATOR-ASSERTED-TIMESTAMPS"
+  ],
+  "object_id": "92264f3c4a60d2db4184a49c6a7fbd66ff4d4089af28227cb99802d7d4f82e16",
+  "profile": "VAULT",
+  "reason": "all evaluated steps pass",
+  "steps": {
+    "V-1": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS"
+  },
+  "verdict": "VERIFIED"
+}
+[step3] auditor stderr (tail): warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+[step3] auditor exit code: 0
+[step3] verdict='VERIFIED'
+[PASS] 1-seal-NVQ4
+[PASS] 2-open-byte-compare
+[PASS] 3-passport-third-party-verify
+PROOF-A RESULT: 3/3 PASS

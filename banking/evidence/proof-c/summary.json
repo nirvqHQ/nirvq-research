@@ -1,0 +1,26 @@
+{
+  "POS_positive_control": {
+    "failed_as_required_or_passed": true,
+    "detail": "open_envelope returned exact payload (93 B)"
+  },
+  "T1_insufficient_quorum": {
+    "failed_as_required_or_passed": true,
+    "detail": "refused with InsufficientShares: 2 custodian(s) presented, threshold is 3 (isinstance InsufficientShares=True)"
+  },
+  "T2_tampered_envelope": {
+    "failed_as_required_or_passed": true,
+    "detail": "refused with OpenFailed: ERR-OPEN-FAILED"
+  },
+  "T3_epoch_burn": {
+    "failed_as_required_or_passed": true,
+    "detail": "refused with OpenFailed: ERR-OPEN-FAILED; is_burned(1)=True"
+  },
+  "T4POS_untampered_log_verifies": {
+    "failed_as_required_or_passed": true,
+    "detail": "auditor exit=0"
+  },
+  "T4_tampered_passport_log": {
+    "failed_as_required_or_passed": true,
+    "detail": "auditor exit=2 (expected non-zero/FAILED); stdout_head='{\\n  \"anchor\": null,\\n  \"evidence_grade\": \"LOCAL-LOG-SIMULATED-CUSTODIANS\",\\n  \"failed_step\": \"V-1\",\\n  \"labels\": [\\n    \"UNANCHORED\"\\n  ],\\n  \"object_id\": \"\",\\n  \"profile\": \"\",\\n  \"reason\": \"log integrity failed: log_hash mismatch at index 0\",\\n  \"steps\": {\\n    \"V-1\": \"FAIL\",\\n    \"V-10\": \"NOT-EVALUATED\",\\n   '"
+  }
+}

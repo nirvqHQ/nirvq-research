@@ -16,6 +16,7 @@ source repository is private; everything here is designed to be checked
 |---|---|---|
 | *Sealing Ethereum's Long-Lived Secrets* — post-quantum archive protection for validator, staking and custody infrastructure, without a protocol change | Published here | [`ethereum/`](ethereum/) |
 | *Sealing Bitcoin's Long-Lived Secrets* — post-quantum archive protection for Bitcoin operators' seed backups, signing keys and recovery material, without a protocol change | Published here | [`bitcoin/`](bitcoin/) |
+| *Sealing the Bank Archive* — post-quantum protection for banking's long-lived records: key-ceremony archives, retained KYC and core-banking records | Published here | [`banking/`](banking/) |
 
 ## Status — read this first
 
@@ -64,6 +65,20 @@ sha256sum p29-seal/synthetic_seed_backup.json
 envelopes, the two `.ots` proofs) and the paper's PDF are added by a
 separate upload step. Until they land, those hashes cannot yet be
 recomputed from this repository.
+
+**Banking paper:** its bundle ships a single manifest file, like the
+Ethereum bundle:
+
+```sh
+cd banking/evidence
+sha256sum -c BUNDLE-SHA256-MANIFEST.txt
+# expect: all 64 entries OK
+```
+
+*Publication note:* the Banking bundle's binary artefacts (the sealed
+envelopes and payloads, the Proof-B and repro databases, the two `.ots`
+proofs) and the paper's PDF are added by a separate upload step. Until
+they land, their manifest lines cannot yet verify.
 
 ### (b) Timestamp anchoring
 
@@ -118,6 +133,21 @@ it does not confirm the PENDING P-30 anchor above.
 a separate upload step; until they land, the `ots` commands above cannot
 yet be run from this repository.
 
+**Banking paper:** its anchoring demonstration (Proof E) stamped two
+evidence manifests —
+[`banking/evidence/proof-e/BANKING-EVIDENCE-MANIFEST.json`](banking/evidence/proof-e/BANKING-EVIDENCE-MANIFEST.json)
+and the final
+[`banking/evidence/proof-e/FINAL-EVIDENCE-MANIFEST.json`](banking/evidence/proof-e/FINAL-EVIDENCE-MANIFEST.json) —
+with OpenTimestamps. Both proofs are **calendar-attested /
+Bitcoin-pending**: they carry calendar `PendingAttestation`s and **no
+Bitcoin block attestation — no block is claimed for either**. The
+block-979115 precedent above belongs to an earlier, different manifest
+and does not transfer to these stamps; the banking bundle ships the
+decoded verification output of that precedent check
+([`banking/evidence/proof-e/precedent-979115-verify-output.log`](banking/evidence/proof-e/precedent-979115-verify-output.log)).
+The two `.ots` proofs are binary artefacts added by the separate upload
+step.
+
 ### (c) What the labels mean
 
 - **Asserted — not independently checkable:** results cited from internal
@@ -144,6 +174,10 @@ bitcoin/
   NIRVQ-BITCOIN-PAPER.md      — the paper (PDF added by separate upload)
   PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (P-29 – P-33)
   evidence/                   — the P-29 – P-33 evidence bundle (31 artefacts; hashes in the annex)
+banking/
+  NIRVQ-BANKING-PAPER.md      — the paper, 40 pages (PDF added by separate upload)
+  PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (Proofs A–E)
+  evidence/                   — the Proof A–E evidence bundle (64 hashed artefacts)
 ```
 
 © 2026 NIRVQ

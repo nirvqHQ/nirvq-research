@@ -1,0 +1,16 @@
+{
+  "version": "reg-demo-001",
+  "view_hash": "0cb2c655432fc6e7433276dadcbc7e6f4ac69cc89a9055412a54a495c6bbf9c2e04fca3451a15977bf45b8e55f4266bc",
+  "fetched_at": "2026-12-08T02:47:16.014383+00:00",
+  "heartbeat_at": "2026-12-08T02:47:16.014383+00:00",
+  "epochs": [
+    1
+  ],
+  "revoked_custodians": [],
+  "revoked_families": [],
+  "stays": [],
+  "precautionary_tier": false,
+  "fork_policy": "main",
+  "constitution_version": "NIRVQ-CONST-v1.0",
+  "population": "default"
+}

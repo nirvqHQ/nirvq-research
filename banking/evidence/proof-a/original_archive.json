@@ -1,0 +1,109 @@
+{
+  "key_ceremony_record": {
+    "ceremony_date": "2026-01-15",
+    "ceremony_id": "CER-SYNTHETIC-2026-0001",
+    "ceremony_transcript_checksum_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "ceremony_type": "HSM master-key generation ceremony (fabricated)",
+    "custodians": [
+      {
+        "component_checksum_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "component_present": true,
+        "name": "Custodian A",
+        "role": "key-component holder (fictional)",
+        "share_index": 1
+      },
+      {
+        "component_checksum_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "component_present": true,
+        "name": "Custodian B",
+        "role": "key-component holder (fictional)",
+        "share_index": 2
+      },
+      {
+        "component_checksum_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "component_present": true,
+        "name": "Custodian C",
+        "role": "key-component holder (fictional)",
+        "share_index": 3
+      },
+      {
+        "component_checksum_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "component_present": true,
+        "name": "Custodian D",
+        "role": "key-component holder (fictional)",
+        "share_index": 4
+      },
+      {
+        "component_checksum_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "component_present": true,
+        "name": "Custodian E",
+        "role": "key-component holder (fictional)",
+        "share_index": 5
+      }
+    ],
+    "hsm": {
+      "firmware_version": "0.0.0-test",
+      "serial_number": "HSM-00000000",
+      "vendor": "Synthetic HSM (fictional)"
+    },
+    "institution": "Test Bank (fictional)",
+    "location": "Test Data Centre (fictional)",
+    "master_key_check_value_kcv": "000000",
+    "outcome": "SYNTHETIC-SUCCESS (fabricated)",
+    "record_type": "KEY-CEREMONY-RECORD (SYNTHETIC TEST)",
+    "synthetic": true,
+    "threshold_scheme": "3-of-5",
+    "warning": "SYNTHETIC TEST DATA ONLY - fabricated ceremony record; custodians are dummy names and component checksums are all-zero/repeated-pattern placeholders; NO real key material"
+  },
+  "kyc_archive": {
+    "archive_id": "KYC-SYNTHETIC-2026-0001",
+    "customer": {
+      "address": {
+        "city": "Test City",
+        "country": "XX (fictional)",
+        "line1": "1 Test Street",
+        "postal_code": "00000"
+      },
+      "customer_id": "CUST-SYNTHETIC-0001",
+      "date_of_birth": "1990-01-01",
+      "full_name": "Test Person",
+      "nationality": "XX (fictional)"
+    },
+    "documents": [
+      {
+        "document_image_checksum_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "expiry_date": "2030-01-01",
+        "issue_date": "2020-01-01",
+        "issuing_country": "XX (fictional)",
+        "number": "P0000000",
+        "type": "passport"
+      },
+      {
+        "document_image_checksum_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "expiry_date": "2029-01-01",
+        "issue_date": "2019-01-01",
+        "issuing_country": "XX (fictional)",
+        "number": "ID-0000000",
+        "type": "national_id"
+      }
+    ],
+    "record_type": "KYC-ARCHIVE (SYNTHETIC TEST)",
+    "synthetic": true,
+    "verification": {
+      "method": "dummy-document-check (fictional)",
+      "risk_rating": "LOW (synthetic)",
+      "status": "SYNTHETIC-PASS (fabricated)",
+      "verified_on": "2026-01-16"
+    },
+    "warning": "SYNTHETIC TEST DATA ONLY - invented person and dummy document numbers; NOT a real customer record"
+  },
+  "manifest": {
+    "archive_type": "banking archive (SYNTHETIC TEST)",
+    "files": [
+      "key-ceremony-record-synthetic.json",
+      "kyc-archive-synthetic.json"
+    ],
+    "institution": "Test Bank (fictional)",
+    "warning": "TEST DATA ONLY - fabricated key-ceremony record + fabricated KYC-style archive; no real keys, no real personal data, no real funds"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "script": "repro_burn_reconstruct.py",
+  "tree": "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main",
+  "exit_code": 0,
+  "result_line": "REPRO RESULT: DEFECT ABSENT — all post-burn epoch-1 material paths refused; epoch 2 unaffected",
+  "pre_burn_control_reconstruct_epoch1": "ok=True (secret returned)",
+  "burn_epoch_1_declared": "BURNED",
+  "store_is_burned_1": true,
+  "f1_epoch_record_state_after_burn": "BURNED",
+  "f1_anchor_customer_share_y_all_zeroed": true,
+  "f1_customer_backup_kek_all_zeroed": true,
+  "post_burn": {
+    "svc.reconstruct_epoch_secret_epoch1_ANCHOR_customer_[0,1,2]": "REFUSED — SealError: epoch 1 is BURNED; reconstruction refused",
+    "epoch_keys.reconstruct_epoch1_ML-KEM_customer_[0,1,2]": "REFUSED — EpochLifecycleError: epoch 1 is BURNED; reconstruction refused",
+    "epoch_keys.backup_epoch_epoch1_customer": "REFUSED — EpochLifecycleError: epoch 1 is BURNED; backup_epoch refused",
+    "epoch_keys.refresh_epoch1_ANCHOR_customer": "REFUSED — EpochLifecycleError: epoch 1 is BURNED; refresh refused",
+    "open_predecessor_envelope": "REFUSED — OpenFailed: ERR-OPEN-FAILED"
+  },
+  "post_burn_control_reconstruct_epoch2": "ok=True (secret returned) — burn is epoch-scoped",
+  "pytest_regression": {
+    "file": "tests/test_f1_burn_state_propagation.py (in the same main tree)",
+    "command_exit_code": 0,
+    "result": "5 passed in 88.47s",
+    "output_file": "pytest_f1_burn_output.txt"
+  }
+}

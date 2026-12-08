@@ -1,0 +1,41 @@
+{
+  "document": "NIRVQ Banking paper \u2014 FINAL evidence manifest (successor to the Proof E interim manifest)",
+  "paper": "Sealing the Bank Archive: Post-Quantum Protection for Banking's Long-Lived Records",
+  "date": "2026-12-08",
+  "note": "Binds the executed demonstration artefacts of Proofs A-D and the interim Proof E manifest. All payloads synthetic. The interim manifest (stamped earlier, before Proof A existed) is bound by hash below; this successor supersedes it as the paper's evidence root.",
+  "artefacts": {
+    "proof-a/log.jsonl": {
+      "sha256": "3e280e71691f8817df3885a43c0af29c54c357bc596420f047fe6647d03cd04e",
+      "bytes": 55005
+    },
+    "proof-a/envelope.bin": {
+      "sha256": "faeb4ce0e027d40d328b501357e06bb796939f18cdae6083fe6df3be056af71b",
+      "bytes": 14577
+    },
+    "proof-a/original_archive.json": {
+      "sha256": "009b64a3141f550a5d02231f941490d569fc3f7a42e36358a9188019cb2464ac",
+      "bytes": 4082
+    },
+    "proof-b/verify_from_log.json": {
+      "sha256": "99b1e693b1662bd626e1e51181cf2f2fe4ec34c231a0c219018d3cd9fc2711d4",
+      "bytes": 984
+    },
+    "proof-c/summary.json": {
+      "sha256": "757829d8b3132b735b53ac775c2fcecb7d9c5dd458578f69bfb0b894558c580f",
+      "bytes": 1247
+    },
+    "proof-c/burn_repro_summary.json": {
+      "sha256": "cdf41dfef2b51b7cd1734df531cdaa7ff23becfd5db91d0ad0028706fc8b62f2",
+      "bytes": 1458
+    },
+    "proof-d/raw_results.json": {
+      "sha256": "93fcaeed5687b38a0160d9c7ace481e03a0954556f4fb8079d12230be4ef7820",
+      "bytes": 39737
+    },
+    "proof-e/BANKING-EVIDENCE-MANIFEST.json": {
+      "sha256": "6cbd2e7fc2b78fb121ee8e6e8a84d8fd53fdf4f916a4b4a24bfc072a4778dd66",
+      "bytes": 2056
+    }
+  },
+  "missing": []
+}
