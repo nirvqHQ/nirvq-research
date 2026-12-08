@@ -1,0 +1,41 @@
+{
+  "ceremony_id": "SYNTH-CEREMONY-0001",
+  "ceremony_type": "LMK component generation \u2014 SYNTHETIC EXAMPLE",
+  "date_utc": "2026-12-08T00:00:00Z",
+  "document_type": "SYNTHETIC KEY-CEREMONY RECORD \u2014 FABRICATED TEST DATA",
+  "hsm": {
+    "model": "EXAMPLE-HSM-0000",
+    "serial": "SYNTH-0000-0000",
+    "vendor": "SYNTHETIC"
+  },
+  "institution": "SYNTHETIC EXAMPLE BANK (FICTITIOUS)",
+  "key": {
+    "algorithm": "AES-256",
+    "combined_kcv": "A1B2C3",
+    "components": [
+      {
+        "component_kcv": "111AAA",
+        "custodian_role": "Custodian A (fictitious)",
+        "index": 1,
+        "tamper_bag_serial": "SYNTH-BAG-0001"
+      },
+      {
+        "component_kcv": "222BBB",
+        "custodian_role": "Custodian B (fictitious)",
+        "index": 2,
+        "tamper_bag_serial": "SYNTH-BAG-0002"
+      },
+      {
+        "component_kcv": "333CCC",
+        "custodian_role": "Custodian C (fictitious)",
+        "index": 3,
+        "tamper_bag_serial": "SYNTH-BAG-0003"
+      }
+    ],
+    "type": "LMK (synthetic example)"
+  },
+  "purpose": "NIRVQ banking paper, Track 24 / Proof B: executed re-wrap migration proof over a realistic synthetic key-ceremony archive record.",
+  "synthetic": true,
+  "warning": "All values invented for the NIRVQ banking-paper Proof B migration test (2026-12-08). No real key material, no real HSM, no real institution, no real persons.",
+  "witness": "Witness (fictitious)"
+}
