@@ -1,0 +1,16 @@
+{
+  "version": "reg-track23-001",
+  "view_hash": "58eb5dc8fd548b9fb7beebcbf28506cdb8282828b07e8145fe983553e9737d7a1df6d1c4f3f787a4b70cabeb0d9a3508",
+  "fetched_at": "2026-12-08T00:08:26.136617+00:00",
+  "heartbeat_at": "2026-12-08T00:08:26.136617+00:00",
+  "epochs": [
+    1
+  ],
+  "revoked_custodians": [],
+  "revoked_families": [],
+  "stays": [],
+  "precautionary_tier": false,
+  "fork_policy": "main",
+  "constitution_version": "NIRVQ-CONST-v1.0",
+  "population": "default"
+}

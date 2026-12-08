@@ -1,0 +1,35 @@
+{
+  "transaction_response": {
+    "hash": "0x5df9109bb11d1813ac7f4dc4173146b596915f04e4e4c95867f61ace047f4fea",
+    "to": "0x000000000000000000000000000000000000dEaD",
+    "from": "0xDF1E60955bACAB359DA11A90aeB7E755a1eA5d65",
+    "nonce": 0,
+    "data": "0x443af1a38a972a5d8aa74fdb947830d0e3546efa24740b256280e09bd2bcdcde",
+    "value": "0",
+    "chainId": "1337",
+    "gasLimit": "21512",
+    "gasPrice": "1107421875"
+  },
+  "raw_rpc_transaction": {
+    "type": "0x2",
+    "hash": "0x5df9109bb11d1813ac7f4dc4173146b596915f04e4e4c95867f61ace047f4fea",
+    "chainId": "0x539",
+    "nonce": "0x0",
+    "blockHash": "0x0a55260f55680a1c6e79da5909ce2807aa777e28ababe048d43680783a14dd76",
+    "blockNumber": "0x1",
+    "transactionIndex": "0x0",
+    "from": "0xdf1e60955bacab359da11a90aeb7e755a1ea5d65",
+    "to": "0x000000000000000000000000000000000000dead",
+    "value": "0x0",
+    "maxPriorityFeePerGas": "0x3b9aca00",
+    "maxFeePerGas": "0x4201eab3",
+    "gasPrice": "0x4201eab3",
+    "gas": "0x5408",
+    "input": "0x443af1a38a972a5d8aa74fdb947830d0e3546efa24740b256280e09bd2bcdcde",
+    "accessList": [],
+    "v": "0x1",
+    "r": "0xcc900cdecf8b115eb97e09e4151238f7e8d3ae6c80535239753919fffad5ee96",
+    "s": "0x366c7b5d6b7a38be2d6727784a041e8999c326fe0ed05529076424ace72fb9fb",
+    "yParity": "0x1"
+  }
+}

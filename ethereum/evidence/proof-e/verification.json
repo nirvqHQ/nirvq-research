@@ -1,0 +1,10 @@
+{
+  "calldata_in_reread_tx": "0x443af1a38a972a5d8aa74fdb947830d0e3546efa24740b256280e09bd2bcdcde",
+  "expected_root": "0x443af1a38a972a5d8aa74fdb947830d0e3546efa24740b256280e09bd2bcdcde",
+  "calldata_matches_root": true,
+  "reread_from": "0xDF1E60955bACAB359DA11A90aeB7E755a1eA5d65",
+  "reread_to": "0x000000000000000000000000000000000000dEaD",
+  "reread_blockNumber": 1,
+  "receipt_status": 1,
+  "receipt_blockNumber": 1
+}

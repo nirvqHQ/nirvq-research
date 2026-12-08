@@ -1,0 +1,15 @@
+{
+  "label": "LOCAL-CHAIN execution — Ganache local EVM, NOT mainnet, NOT Sepolia",
+  "anchored_artefact": "evidence/proof-a/log.jsonl (Passport log of the Proof-A sealed keystore-style backup)",
+  "passport_log_sha256": "0x00778dfa295c7e40ecc6ff864db68cc1018962b30493fe749eeaca6f1a303731",
+  "envelope_sha256": "0xf8dc75efe5a84ff1b95f0df55e8b0f4cf01886f5c2f38e419cadb10042730366",
+  "from": "0x31629dA51551dF2ee1AE3aa351210F50AE84004c",
+  "to": "0x000000000000000000000000000000000000dEaD",
+  "tx_hash": "0x777ed1d084ebf54c3b40f968ee409c11afc91d6837bbd3804d4001eefc92e5f4",
+  "block_number": 1,
+  "block_hash": "0x5cd9375193b185f51571d5cc4051dfa85d7278c007ff30b6e905f2252660f4a4",
+  "status": 1,
+  "gas_used": "21500",
+  "calldata_in_reread_tx": "0x00778dfa295c7e40ecc6ff864db68cc1018962b30493fe749eeaca6f1a303731",
+  "calldata_matches_log_root": true
+}

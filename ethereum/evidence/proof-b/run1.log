@@ -1,0 +1,23 @@
+repo: /home/hatch/workspace/nirvq-prod-verify/nirvq-system-main
+payload (103 B) sha256=259835a98e9cac041bb5019a2199fcc373b7365bac64b188cde43b4925cf5685
+
+== Part A: core nirvq.rewrap.rewrap (epoch 1 -> 2) ==
+liboqs-python faulthandler is disabled
+[PASS] A1-seal-epoch1 -- envelope 10598 B, object_id=be5e123e22ab47de..., epochs=[1, 1, 1]
+[PASS] A2-rewrap-without-body-decryption -- rewrap() succeeded with open_envelope tripwired to raise; body was hashed (digest check) but never decrypted
+[PASS] A3-header-only-invariants -- body_ciphertext, body_digest, object_id, nonce_b, profile identical
+[PASS] A4-header-changed -- new epoch=2, new ct_1/ct_2, new wrapped_dek, new tag, new header_hash
+[PASS] A5-open-migrated-byte-identical -- opened sha256=259835a98e9cac041bb5019a2199fcc373b7365bac64b188cde43b4925cf5685
+
+== Part B: WiredSealingService + F2 Passport log ==
+backend: REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192); key backend: v0.1 EpochStore (Phase 1 in-memory path)
+[PASS] B1-create-epochs -- epoch1=ACTIVE, epoch2=ACTIVE
+[PASS] B2-seal-wired -- object_id=091b0edf29f5cd72..., envelope 10598 B
+[PASS] B3-rewrap-wired-epoch2 -- metadata epoch_id=2, body_digest unchanged, header re-wrapped
+[PASS] B4-open-migrated-byte-identical -- opened sha256=259835a98e9cac041bb5019a2199fcc373b7365bac64b188cde43b4925cf5685
+log records=4, events found=['seal', 'rewrap']
+[PASS] B5-passport-log-records-rewrap -- events=['seal', 'rewrap']; rewrap entry present=True; successor sha384 in entry=True
+[PASS] B6-verify-from-log -- verdict=VERIFIED-LOCAL, labels=['UNANCHORED', 'LOCAL LOG'], SUCCESSOR-BINDING=PASS, V-7=PASS
+
+11/11 steps PASS
+PROOF-B RESULT: ALL STEPS PASS

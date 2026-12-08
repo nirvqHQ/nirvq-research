@@ -1,0 +1,17 @@
+{
+  "label": "Route 2 — public Sepolia attempt, NO public-chain anchor performed",
+  "date_checked": "2026-12-08",
+  "constraint_applied": "No account creation with real credentials, no private key accepted/used, no stored credential used, per task instructions.",
+  "address_considered": "0xDF1E60955bACAB359DA11A90aeB7E755a1eA5d65 (Ganache local account; fresh, no mainnet history, no mainnet balance known/used)",
+  "faucets_checked_via_public_sources": [
+    {"name": "Google Cloud Web3 Faucet", "requirement": "Sign in with a Google account; rate-limited per Google account and address; FAQ/mainnet check of 0.001 ETH may apply", "blocked_by": "Requires Google account sign-in — an account/secret flow prohibited in this task."},
+    {"name": "Alchemy Sepolia Faucet", "requirement": "No Alchemy account, but receiving address must hold >=0.001 ETH on Ethereum mainnet, have real mainnet transaction activity, and low testnet balance", "blocked_by": "Fresh local address has no mainnet balance/history; obtaining mainnet ETH would require real funds / an external funded account, which was not used."},
+    {"name": "QuickNode", "requirement": "Small mainnet balance check", "blocked_by": "Same mainnet-balance gate."},
+    {"name": "Chainstack", "requirement": "Chainstack API key + 0.08 ETH on mainnet per cited comparison", "blocked_by": "API key (credential) + mainnet-balance gate."},
+    {"name": "LearnWeb3", "requirement": "GitHub authentication", "blocked_by": "GitHub account auth — prohibited account flow in this task."},
+    {"name": "Chainlink Faucet", "requirement": "Connect a wallet (MetaMask / WalletConnect / Coinbase Wallet) in a live browser", "blocked_by": "Requires live-browser wallet interaction; this subagent cannot operate a live browser."},
+    {"name": "pk910 PoW Faucet (sepolia-faucet.pk910.de)", "requirement": "No account and no mainnet balance in cited sources; instead browser-based proof-of-work mining in an interactive session", "blocked_by": "Only nominally no-account route found, but it requires an interactive live-browser mining/claim session. This subagent has no live-browser control, so no claim could be executed or verified from here; no funds were obtained via this route in this run."}
+  ],
+  "outcome": "BLOCKED — no Sepolia ETH obtained, no Sepolia transaction sent, no public-chain anchor performed.",
+  "sources_note": "Requirements summarised from public faucet-comparison pages checked 2026-12-08 via web search (onchainwiki Sepolia faucet page checked Dec 7 2026, Metana faucet comparison checked Nov 12 2026, MEXC guide checked Nov 16 2026); faucet terms change, pages themselves are final authority."
+}

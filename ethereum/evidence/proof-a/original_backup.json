@@ -1,0 +1,43 @@
+{
+  "keystore": {
+    "crypto": {
+      "checksum": {
+        "function": "sha256",
+        "message": "0000000000000000000000000000000000000000000000000000000000000000",
+        "params": {}
+      },
+      "cipher": {
+        "function": "aes-128-ctr",
+        "message": "0000000000000000000000000000000000000000000000000000000000000000",
+        "params": {
+          "iv": "00000000000000000000000000000000"
+        }
+      },
+      "kdf": {
+        "function": "scrypt",
+        "message": "",
+        "params": {
+          "dklen": 32,
+          "n": 262144,
+          "p": 1,
+          "r": 8,
+          "salt": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    "description": "SYNTHETIC TEST ONLY - fabricated EIP-2335-style keystore, dummy values, no real key",
+    "pubkey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "uuid": "00000000-0000-4000-8000-000000000023",
+    "version": 4
+  },
+  "manifest": {
+    "backup_type": "validator-keystore-style backup (SYNTHETIC TEST)",
+    "chain": "ethereum-test-fixture",
+    "files": [
+      "keystore-synthetic.json"
+    ],
+    "test_mnemonic_bip39_published_vector": "legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth useful legal will",
+    "validator_index": 0,
+    "warning": "TEST DATA ONLY - published BIP-39 test vector + dummy keystore fields; no real keys, no real funds"
+  }
+}

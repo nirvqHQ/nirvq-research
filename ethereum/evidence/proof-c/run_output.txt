@@ -1,0 +1,143 @@
+liboqs-python faulthandler is disabled
+SEALED object_id=de7e7226a71f493ed7bc2eab6fdaa987c1cbe545fd015a8e78dad5df24bf29ee envelope_len=10555 epoch=1 profile=VAULT
+ENVELOPE_SHA256 e31ec45fd38a941f2d1e86a726f36477741b71080baa62cb03ca4d879229ab56
+RESULT POS_positive_control: PASS :: open_envelope returned exact payload (60 B)
+T1 sub-control full-quorum (3) open: OK exact
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nirvq-ethereum-paper/evidence/proof-c/proof_c.py", line 77, in run
+    pt2 = svc.open("track25-k1", blob, custodians=[0, 1])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/threshold_service.py", line 1312, in open
+    raise InsufficientShares(
+nirvq.threshold.InsufficientShares: 2 custodian(s) presented, threshold is 3
+RESULT T1_insufficient_quorum: PASS :: refused with InsufficientShares: 2 custodian(s) presented, threshold is 3 (isinstance InsufficientShares=True)
+T2 tamper: flipped last byte offset 10554; tampered_sha256=7a829428eb3a84582ebecc28c3a9e2caae46446934dec56bd3c3b75373ca0014
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nirvq-ethereum-paper/evidence/proof-c/proof_c.py", line 96, in run
+    pt = open_envelope(ks, bad_bytes)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/envelope.py", line 795, in open_envelope
+    body = _open_envelope_parsed(key_service, env, expected_profile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/envelope.py", line 887, in _open_envelope_parsed
+    raise OpenFailed("tag or policy check failed")
+nirvq.errors.OpenFailed: ERR-OPEN-FAILED
+RESULT T2_tampered_envelope: PASS :: refused with OpenFailed: ERR-OPEN-FAILED
+T3 verify_successor(epoch2) returned: True
+T3 epoch 1 burned: store.is_burned(1)=True
+T3 successor (epoch2) open after burn: OK exact
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nirvq-ethereum-paper/evidence/proof-c/proof_c.py", line 125, in run
+    pt = open_envelope(ks, env_bytes)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/envelope.py", line 795, in open_envelope
+    body = _open_envelope_parsed(key_service, env, expected_profile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/envelope.py", line 887, in _open_envelope_parsed
+    raise OpenFailed("tag or policy check failed")
+nirvq.errors.OpenFailed: ERR-OPEN-FAILED
+RESULT T3_epoch_burn: PASS :: refused with OpenFailed: ERR-OPEN-FAILED; is_burned(1)=True
+T4 log records=3 checkpoints=1
+T4-POS auditor stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": null,
+  "labels": [
+    "UNANCHORED",
+    "V-6-NOT-EVALUATED-NO-KNOWN-GOOD-SET",
+    "V-8-V-9-REST-ON-CALLER-SUPPLIED-VIEW",
+    "OPERATOR-ASSERTED-TIMESTAMPS"
+  ],
+  "object_id": "de7e7226a71f493ed7bc2eab6fdaa987c1cbe545fd015a8e78dad5df24bf29ee",
+  "profile": "VAULT",
+  "reason": "all evaluated steps pass",
+  "steps": {
+    "V-1": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS"
+  },
+  "verdict": "VERIFIED"
+}
+T4-POS exit=0 stderr=warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+RESULT T4POS_untampered_log_verifies: PASS :: auditor exit=0
+T4 original first log line (first 300 chars): {"index": 0, "log_hash": "f8c6d7f9ef33a4ad06e4ebde85a310773c843d805be6258c0916509d75caef0dc26b4593c887883672ee58635f74db3c", "payload": {"entry_hash": "81e3a2ef5e3f2976ef12fb0957a94ccd413227e4142a6bcfec9b9ea7e33e2bdb193f77667b32e4409f954033c71b0245", "epoch": 1, "event": "seal", "extra": [], "header
+T4 tampered field (first string >=8 chars, first char flipped): log_hash
+T4 auditor stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": "V-1",
+  "labels": [
+    "UNANCHORED"
+  ],
+  "object_id": "",
+  "profile": "",
+  "reason": "log integrity failed: log_hash mismatch at index 0",
+  "steps": {
+    "V-1": "FAIL",
+    "V-10": "NOT-EVALUATED",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "NOT-EVALUATED",
+    "V-13": "NOT-EVALUATED",
+    "V-14": "NOT-EVALUATED",
+    "V-15": "NOT-EVALUATED",
+    "V-2": "NOT-EVALUATED",
+    "V-3": "NOT-EVALUATED",
+    "V-4": "NOT-EVALUATED",
+    "V-5": "NOT-EVALUATED",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "NOT-EVALUATED",
+    "V-8": "NOT-EVALUATED",
+    "V-9": "NOT-EVALUATED"
+  },
+  "verdict": "FAILED"
+}
+T4 exit=2 stderr=warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+RESULT T4_tampered_passport_log: PASS :: auditor exit=2 (expected non-zero/FAILED); stdout_head='{\n  "anchor": null,\n  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",\n  "failed_step": "V-1",\n  "labels": [\n    "UNANCHORED"\n  ],\n  "object_id": "",\n  "profile": "",\n  "reason": "log integrity failed: log_hash mismatch at index 0",\n  "steps": {\n    "V-1": "FAIL",\n    "V-10": "NOT-EVALUATED",\n   '
+
+SUMMARY_JSON {
+  "POS_positive_control": {
+    "failed_as_required_or_passed": true,
+    "detail": "open_envelope returned exact payload (60 B)"
+  },
+  "T1_insufficient_quorum": {
+    "failed_as_required_or_passed": true,
+    "detail": "refused with InsufficientShares: 2 custodian(s) presented, threshold is 3 (isinstance InsufficientShares=True)"
+  },
+  "T2_tampered_envelope": {
+    "failed_as_required_or_passed": true,
+    "detail": "refused with OpenFailed: ERR-OPEN-FAILED"
+  },
+  "T3_epoch_burn": {
+    "failed_as_required_or_passed": true,
+    "detail": "refused with OpenFailed: ERR-OPEN-FAILED; is_burned(1)=True"
+  },
+  "T4POS_untampered_log_verifies": {
+    "failed_as_required_or_passed": true,
+    "detail": "auditor exit=0"
+  },
+  "T4_tampered_passport_log": {
+    "failed_as_required_or_passed": true,
+    "detail": "auditor exit=2 (expected non-zero/FAILED); stdout_head='{\\n  \"anchor\": null,\\n  \"evidence_grade\": \"LOCAL-LOG-SIMULATED-CUSTODIANS\",\\n  \"failed_step\": \"V-1\",\\n  \"labels\": [\\n    \"UNANCHORED\"\\n  ],\\n  \"object_id\": \"\",\\n  \"profile\": \"\",\\n  \"reason\": \"log integrity failed: log_hash mismatch at index 0\",\\n  \"steps\": {\\n    \"V-1\": \"FAIL\",\\n    \"V-10\": \"NOT-EVALUATED\",\\n   '"
+  }
+}
+OVERALL: ALL AS REQUIRED

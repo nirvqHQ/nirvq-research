@@ -1,0 +1,30 @@
+{
+  "object_id": "091b0edf29f5cd7295feec377114a9710a92d5253d7204b48f925a20ca38df70",
+  "verdict": "VERIFIED-LOCAL",
+  "labels": [
+    "UNANCHORED",
+    "LOCAL LOG"
+  ],
+  "steps": {
+    "V-1": "PASS",
+    "V-2": "NOT-EVALUATED",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "NOT-EVALUATED",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "NOT-EVALUATED",
+    "V-9": "NOT-EVALUATED",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "NOT-EVALUATED",
+    "SUCCESSOR-BINDING": "PASS",
+    "LIVE-EPOCH-NOT-BURNED": "PASS"
+  },
+  "failed_step": null,
+  "failure": null,
+  "note": "Phase 2 verification via F2 ThirdPartyVerifier (V-1\u2013V-15): log + public keys alone. Threshold PQ signatures are the F2 simulated 5-of-9 ML-DSA-65 multisignature; external anchoring Absent \u2014 the log is LOCAL (OP-07 OPEN). V-11 NOT-EVALUATED (no BLS evidence, F3). This is NOT a bare VERIFIED Passport verdict."
+}
