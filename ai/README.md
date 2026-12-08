@@ -19,10 +19,10 @@ shipped system refuses to go.
 
 ## The paper
 
-- [NIRVQ-AI-PAPER.pdf](NIRVQ-AI-PAPER.pdf) — the typeset paper, 43 pages
+- [NIRVQ-AI-PAPER.pdf](NIRVQ-AI-PAPER.pdf) — the typeset paper, 46 pages
 - [NIRVQ-AI-PAPER.md](NIRVQ-AI-PAPER.md) — the same paper in Markdown
 - [PROOF-ANNEX.md](PROOF-ANNEX.md) — the proof annex (Appendix A of the paper)
-- [evidence/](evidence/) — the evidence bundle (64 hashed artefacts)
+- [evidence/](evidence/) — the evidence bundle (65 hashed artefacts)
 
 ## Proof results (executed, P-AI-1 – P-AI-5)
 
@@ -44,23 +44,26 @@ shipped system refuses to go.
   tampering and tampered logs refused; post-burn refusal verified at three
   levels (service error, epoch error, and the record itself showing
   `state=BURNED` with shares and backup KEKs zeroed — the PR #14 fix).
-- **P-AI-5 — anchoring: calendar-attested / Bitcoin-PENDING** (see below).
+- **P-AI-5 — anchoring: CONFIRMED, Bitcoin block 979233** (see below).
 
 ## Anchoring
 
-This paper's evidence manifest —
+This paper's own anchor is **CONFIRMED**. The evidence manifest stamped
+for this paper —
 [evidence/p5-anchor/ANCHOR-MANIFEST.json](evidence/p5-anchor/ANCHOR-MANIFEST.json)
-— was stamped with [OpenTimestamps](https://opentimestamps.org). The proof
-is **calendar-attested / Bitcoin-pending**: it carries calendar
-`PendingAttestation`s and **no Bitcoin block attestation — no block is
-claimed for it**. At publication, the alice calendar reports its aggregation
-transaction
-([62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8))
-as confirmed in Bitcoin block 979233, but the OpenTimestamps client requires
-six confirmations before it will upgrade a proof, so the shipped `.ots`
-remains in its pending form and the paper's P-AI-5 statement is unchanged. A
-separate, earlier precedent manifest is confirmed in Bitcoin block
-[979115](https://mempool.space/block/979115); it belongs to that earlier
+— carries an [OpenTimestamps](https://opentimestamps.org) proof that has
+been upgraded and verified against **Bitcoin block
+[979233](https://mempool.space/block/979233)** (2026-12-08 03:26:01 UTC),
+via transaction
+[62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8).
+The upgrade completed the alice calendar branch; the catallaxy and finney
+branches remain `PendingAttestation` in the upgraded proof — one Bitcoin
+attestation is sufficient. The upgrade and verification log ships in the
+bundle at
+[evidence/p5-anchor/upgrade-verify.log](evidence/p5-anchor/upgrade-verify.log).
+
+A separate, earlier **precedent** manifest is confirmed in Bitcoin block
+[979115](https://mempool.space/block/979115). It belongs to that earlier
 manifest only and does not transfer to this stamp. The bundle ships that
 precedent's artefacts separately (`evidence/p5-anchor/PRECEDENT-979115-*`).
 
@@ -69,7 +72,7 @@ precedent's artefacts separately (`evidence/p5-anchor/PRECEDENT-979115-*`).
 ```sh
 cd evidence
 sha256sum -c SHA256-MANIFEST.txt
-# expect: all 64 entries OK
+# expect: all 65 entries OK
 ```
 
 Note this bundle's manifest is named `SHA256-MANIFEST.txt`. A matching hash

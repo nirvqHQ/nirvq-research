@@ -760,8 +760,12 @@ EXIT_CODE: 0
 
 ## P-AI-5 — Bitcoin anchor proof (OpenTimestamps)
 
-**Result: STAMPED — state CALENDAR-ATTESTED / BITCOIN-PENDING. No
-block is claimed for this paper's anchor.**
+**Result: CONFIRMED — Bitcoin block 979233.** Stamped 2026-12-08;
+state at submission was CALENDAR-ATTESTED / BITCOIN-PENDING, and
+the run log below records that earlier state. On upgrade later on
+2026-12-08 the alice calendar branch completed to a Bitcoin
+block-header attestation at height 979233; no other height may be
+quoted for this anchor.
 
 **What was stamped.** A manifest over exactly 10 files — the
 P-AI-1 proof artefacts (Passport bundle and store logs, sealed and
@@ -786,11 +790,42 @@ Timestamp not complete"* (exit 1) — the expected state hours after
 submission. `ots verify` printed the pending line for the first
 calendar and then aborted on a calendar `RemoteDisconnected`; the
 full traceback is in the bundled log and is disclosed, not hidden.
-To upgrade and verify once the calendars' aggregation confirms:
-`ots upgrade ANCHOR-MANIFEST.json.ots`, then `ots verify
-ANCHOR-MANIFEST.json.ots` — success prints the attesting block
-height, which is this anchor's confirmation and no other height
-may be quoted for it.
+
+**State after the 2026-12-08 upgrade (the bundled proof).** The
+alice branch carries a `BitcoinBlockHeaderAttestation` at height
+**979233** — block [979233](https://mempool.space/block/979233),
+block time 2026-12-08 03:26:01 UTC, block merkle root
+`7d5af457eb9a457b2997adfbde25c8bf637106f8def8a9479b6805198db5a4c2`
+(matching the block's published merkle root), anchoring
+transaction
+[62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8).
+The catallaxy and finney branches remain `PendingAttestation`;
+one completed attestation is sufficient. The bundled `.ots` is
+now the upgraded proof: 1,567 B, SHA-256
+`8e93f061fc90a8ad38763cd8c98d31ea5a8ae9daad3bd3f9e3e83ffa4cecb665`.
+The original pending proof was 564 B, SHA-256
+`40127bf3c05f1e0ba55d442abf8258d5c71edd0db60ef00c96b1de317e20825c`.
+
+**Reader's verification.** The calendars aggregated the submission
+into Bitcoin block 979233, and the bundled proof has already been
+upgraded; a reader verifies it with:
+
+```sh
+cd evidence/p5-anchor
+ots upgrade ANCHOR-MANIFEST.json.ots
+ots verify -f ANCHOR-MANIFEST.json ANCHOR-MANIFEST.json.ots
+# success prints "Success! Bitcoin block <height> attests existence
+# as of <unix time>" — that height is this anchor's confirmation
+sha256sum ANCHOR-MANIFEST.json
+# must equal ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f
+```
+
+The correct label is now **Bitcoin-confirmed (block 979233)**;
+before the upgrade it was calendar-attested / Bitcoin-pending, and
+the run log below records that earlier state. The confirmation can
+also be inspected directly on a public block explorer: block
+[979233](https://mempool.space/block/979233), anchoring transaction
+[62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8).
 
 **Precedent, re-verified in this programme.** `ots info` on the
 sister programme's `PRECEDENT-979115-ANCHOR-MANIFEST.json.ots`
@@ -806,6 +841,152 @@ complete locally — no Bitcoin node is configured on this machine;
 the attestation above is decoded from the `.ots` file itself by
 `ots info`, which any reader with the bundled file can repeat.)
 
+#### Post-upgrade record — `p5-anchor/upgrade-verify.log` (SHA-256 `4b9aeec0d2d069716fcafa923457475282a131860620ae1fb5b311b868a18972`)
+
+The upgrade and verification recorded above, in full:
+
+```text
+=== P-AI-5 UPGRADE AND VERIFICATION — 2026-12-08 (post-submission) ===
+
+Original submission: 2026-12-08T02:52:44Z (see output.log).
+Original pending proof: 564 B, SHA-256 40127bf3c05f1e0ba55d442abf8258d5c71edd0db60ef00c96b1de317e20825c, 3 PendingAttestations, no Bitcoin attestation.
+
+--- ots upgrade ---
+Success! Timestamp complete
+(The upgrade completed the alice calendar branch to a Bitcoin block-header attestation at height 979233. The catallaxy and finney branches remain PendingAttestation in the upgraded proof; one Bitcoin attestation is sufficient. A repeat `ots upgrade` run against the bundled proof on 2026-12-08 exited 0 with the line above and left the file byte-identical.)
+
+--- ots verify -f ANCHOR-MANIFEST.json ANCHOR-MANIFEST.json.ots ---
+Could not connect to Bitcoin node: Cookie file unusable ([Errno 2] No such file or directory: '/home/hatch/.bitcoin/.cookie') and rpcpassword not specified in the configuration file: '/home/hatch/.bitcoin/bitcoin.conf'
+(exit 1 — no Bitcoin node is configured on this machine, the same limitation the annex discloses for the precedent proof. Verification therefore rests on the `ots info` decode below plus the independent explorer cross-check, both repeatable by any reader with the bundled file.)
+
+--- sha256sum (after upgrade) ---
+ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f  ANCHOR-MANIFEST.json
+8e93f061fc90a8ad38763cd8c98d31ea5a8ae9daad3bd3f9e3e83ffa4cecb665  ANCHOR-MANIFEST.json.ots
+
+--- ots info ANCHOR-MANIFEST.json.ots (full decode, upgraded proof) ---
+File sha256 hash: ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f
+Timestamp:
+append 2956bbb1ee2eed631b01e842864e2dab
+sha256
+ -> append 7b949f1cda67e5ea
+    sha256
+    append fa9bdda403d52d87ac72f32fedf5c5ba
+    sha256
+    append 7f95c866d04803a2a308923aae6bc31a97c83cdff78c11903f8bfdb2c619f058
+    sha256
+    prepend 7eea9b1ab242c60c5266f086bdbffb3da963824638c821a6732287b767e7cd33
+    sha256
+    prepend 6b177100
+    append b70a29b00f43581c
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+    sha256
+    append b5ba7a380cdc0fab0e354c2253e3b5cb2d39fce66077f87f66ce13f02baada12
+    sha256
+    prepend 6f5fc8b6693069a3dc64e4f93e81a7bcc8c2077c55515f6e63b5b132d02dfa53
+    sha256
+    append bb6d233ad4fcfab132abe43f3b4b3920c336dd01d6e5bfe5220ce70104f5b67a
+    sha256
+    append b946c1edf926f00cb88a0b2dad28d5175d7603e1940c061045eeae8823ae3d7a
+    sha256
+    prepend 156c7cebc66f660ac7c9bd3625952a0658716d7f486a8ade5926e67e37cc3ec8
+    sha256
+    prepend 0962e3995873741191f42fcbaef179e8ce84e7730f70756d5c5651520929db14
+    sha256
+    prepend ad155ef2273d7f4a2e4a66c0a32648a642aad10ce6e302eb03e87ef573c83e60
+    sha256
+    append daa58a5a2c70da721edd4349ae496d81d524f1aa150ba00aad8dfae004b5301e
+    sha256
+    append 80a1e1fb0cad47c07a31ead8c4683cc605a0965fead6aa608b6ed71f4c269201
+    sha256
+    append 3b1ad6ec760e723e30125d3700528aef0b1953aef16f2c3913a8be4c83aa8501
+    sha256
+    prepend 7dc200f116c63f1a50e9622b6fcf7065de5776cbd67278a85dac074861e1d4f1
+    sha256
+    prepend 0100000001d367771c318f0e6de81b34e751e5196e9cc5dae3c42d3c7612099bbea51373310000000000feffffff0295430000000000001600145abe8daf7b1caa8afdf4fde54c653f4cd68156b80000000000000000226a20
+    append 1ff10e00
+    # Transaction id 62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8
+    sha256
+    sha256
+    append 9066b632e6eac4a76b5e0be3429d0e104e5efc97d56860ed513976f1787d2e3c
+    sha256
+    sha256
+    append 2bd15dfa632f93eade2847fec0c915ebe1536209b043796bca63cfc91421dfe0
+    sha256
+    sha256
+    prepend c04a733fd8816cf53bfee52593532515bf0878ac8f36951cea4cb0f970940a0e
+    sha256
+    sha256
+    prepend bf57b6f1bbd1c69a530ffa82a748f5723a0cbc1764d0decf1c28daff66f38834
+    sha256
+    sha256
+    prepend 712b0b21c5535634606901f6551bcefd8e4750fac9ad1e3cefc54ec3ed5c48e2
+    sha256
+    sha256
+    prepend 5810ac0ab80b524488fa7a5733f23f8aec4bb0b289f4bb5d701a23883a034d53
+    sha256
+    sha256
+    append 2af3b584fbab39f62cfcd1d7e668163b218bbe58211c3f6f17a30fe4f370f156
+    sha256
+    sha256
+    prepend 0a3cf7d5ec310de9908438aaf2c5f7c9cf1885d1be422537d7d476202520287b
+    sha256
+    sha256
+    append 970c55e90cd4c961166b82a63625ce2350166b2d93a05b1b0fc882ce2b293b79
+    sha256
+    sha256
+    append 933c6b7970999674e49aa974d0d095bd2c5828f3d8c7570571baeb4c5bc27f9b
+    sha256
+    sha256
+    append 399542369518559d7f5f2fc343ebf74537cac1b67704660d53fb9a47049d5f6b
+    sha256
+    sha256
+    append a7f9e499a051a767e4a1ce479652dabca851d9ae10374dd9e5ebdd84d1ca599f
+    sha256
+    sha256
+    append 2585b780e6d8ef1a45e049121ec8a634b8863729d189cc3ce4725c6064ef7576
+    sha256
+    sha256
+    append 6c4709632ebd7718718d24e4217822ba58ab9a469423b0e2d85b25ba639378d6
+    sha256
+    sha256
+    verify BitcoinBlockHeaderAttestation(979233)
+    # Bitcoin block merkle root 7d5af457eb9a457b2997adfbde25c8bf637106f8def8a9479b6805198db5a4c2
+ -> append c7ea12f1ccf8160792bf4bf4c6fc9986
+    sha256
+    prepend 6781dd28ac5d86c0dd644b394dd2db8bdd956cbd6ff697056c46a36c739be618
+    sha256
+    prepend 6b1770ff
+    append 3cfdcaceb00505f9
+    verify PendingAttestation('https://btc.calendar.catallaxy.com')
+ -> append ebb8d489e30c8cbe2ed3cd8ee102f479
+    sha256
+    prepend a0133a336d09e865c1c8091aceb2b22ed26bf8dffedeb4f814a9842655b25024
+    sha256
+    append 3f42c93f31d3d6eb9211959259351b55d189725b6459d6fc7de02cbb2e41883d
+    sha256
+    prepend 7931b3529bd139965b8b6c8ff31134db54bfd7908d3c4863caa572de5359fcb5
+    sha256
+    prepend 6b177100
+    append 089b596f04097cac
+    verify PendingAttestation('https://finney.calendar.eternitywall.com')
+
+--- Independent cross-check against the Bitcoin blockchain (mempool.space API, fetched 2026-12-08) ---
+GET https://mempool.space/api/block-height/979233
+000000000000000000014a5bc36fd9c386764c52025042ebbf52b5b8f91568e5
+
+GET https://mempool.space/api/block/000000000000000000014a5bc36fd9c386764c52025042ebbf52b5b8f91568e5
+{"id":"000000000000000000014a5bc36fd9c386764c52025042ebbf52b5b8f91568e5","height":979233,"version":973078528,"timestamp":1796700361,"tx_count":8619,"size":1460439,"weight":3993645,"merkle_root":"7d5af457eb9a457b2997adfbde25c8bf637106f8def8a9479b6805198db5a4c2","previousblockhash":"000000000000000000009c2100143872cb7a98e39346c7caf0440baf168065ec","mediantime":1796698814,"nonce":982497910,"bits":386003107,"difficulty":145088938867954.28}
+Block time 1796700361 = 2026-12-08 03:26:01 UTC.
+The block's merkle_root 7d5af457eb9a457b2997adfbde25c8bf637106f8def8a9479b6805198db5a4c2 equals the merkle root the upgraded proof's BitcoinBlockHeaderAttestation(979233) path computes (see ots info decode above).
+
+GET https://mempool.space/api/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8
+{"txid":"62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8","status":{"confirmed":true,"block_height":979233,"block_hash":"000000000000000000014a5bc36fd9c386764c52025042ebbf52b5b8f91568e5","block_time":1796700361}, ... vout[1] = OP_RETURN OP_PUSHBYTES_32 d73de8cb9405e6262337699be8837e6c891754491fce9bdf3c57b7aa144f2c5d ...}
+The anchoring transaction id is named by the proof itself: the alice branch of the ots info decode carries the comment "# Transaction id 62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8"; the explorer record confirms it is in block 979233 and carries an OP_RETURN output.
+
+CONCLUSION: P-AI-5 anchor is CONFIRMED in Bitcoin block 979233 (2026-12-08 03:26:01 UTC), anchoring transaction 62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8.
+Block: https://mempool.space/block/979233
+Tx:    https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8
+```
 #### Full raw output — P-AI-5 run log (`evidence/p5-anchor/output.log`, SHA-256 `128ed1ff731e77a54005cd4d290069e5c948aef5fa6b1b71d3a939610f04f9cc`)
 
 ```text

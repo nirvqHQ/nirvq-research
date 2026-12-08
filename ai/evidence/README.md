@@ -17,7 +17,8 @@ Layout:
 - `p4-failures/` — P-AI-4: failure proofs (scripts, sealed and
   tampered artefacts, Passport logs, run log).
 - `p5-anchor/` — P-AI-5: OpenTimestamps anchoring (manifest, `.ots`
-  proof, precedent block-979115 artefacts, run logs).
+  proof — upgraded; Bitcoin attestation, block 979233 — precedent
+  block-979115 artefacts, run logs, `upgrade-verify.log`).
 - `SHA256-MANIFEST.txt` — SHA-256 of every file in this bundle
   (regenerate/verify with `sha256sum -c SHA256-MANIFEST.txt` from
   this directory; the manifest does not list itself).

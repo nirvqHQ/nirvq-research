@@ -1,4 +1,4 @@
-c8f626dce33e9d1318739ac415ecbe149e77bb0e1f1ee96771ce4de9afeb6f30  ./README.md
+b76fa5e3a091249d34cefaad87661ca174e929f7cb31a63f6263b7f0cbbef143  ./README.md
 d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4  ./p1-seal/bundle/envelope-22da5aeb81086506.bin
 642b34a9bf666c6b62a38939140ae537528d7e1f0ba3b3aaeb35602f78f8bfef  ./p1-seal/bundle/keys.json
 799d36620edfeb3e46f4c44b4caf0b39f6bd19defbf227dffaf882cbabc0da65  ./p1-seal/bundle/log.jsonl
@@ -54,7 +54,7 @@ b93b61711ff87971cabafa396748e73029e82ff4d64ceabc6c7adf55610ec335  ./p4-failures/
 4cd6fba3cb39b843de381ac97886955a8c0e3855b6266aa56bf3fd3f34d2f7a4  ./p4-failures/tampered/log_tampered_entry.jsonl
 e0058d978e34c0d1d5c629f98ea9945deb693cc82eb4da56aae3fc49c0a04232  ./p4-failures/track26_failures.py
 ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f  ./p5-anchor/ANCHOR-MANIFEST.json
-40127bf3c05f1e0ba55d442abf8258d5c71edd0db60ef00c96b1de317e20825c  ./p5-anchor/ANCHOR-MANIFEST.json.ots
+8e93f061fc90a8ad38763cd8c98d31ea5a8ae9daad3bd3f9e3e83ffa4cecb665  ./p5-anchor/ANCHOR-MANIFEST.json.ots
 0ebeb56c4edd38cb153e18bdd879da7cd0a7f15e9a1265269448251124853585  ./p5-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json
 5020b43b3f255913032d14f0ec6b3b01241294763926cc2d6cb3171427affb38  ./p5-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json.ots
 128ed1ff731e77a54005cd4d290069e5c948aef5fa6b1b71d3a939610f04f9cc  ./p5-anchor/output.log
@@ -62,3 +62,4 @@ ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f  ./p5-anchor/AN
 3e66205cd6b1d703a95a5c5bb3e2276da31ebba9c307bbe40c0e38281cd9ca63  ./p5-anchor/supplemental_final_info.log
 07e3284e4f5b5d714a15ddb0ef9e5f750f5bdc5c0d48956e609276896ddcab5c  ./p5-anchor/synthetic_checkpoint_payload.json
 f3f17a2ff588b878079dcf933d19bb54a0da411cbb3e119e3cf5603289cffa55  ./p5-anchor/track27_build_anchor_manifest.py
+4b9aeec0d2d069716fcafa923457475282a131860620ae1fb5b311b868a18972  ./p5-anchor/upgrade-verify.log

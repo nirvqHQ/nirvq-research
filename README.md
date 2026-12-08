@@ -43,7 +43,7 @@ in this repository.
 | *Sealing Ethereum's Long-Lived Secrets* — post-quantum archive protection for validator, staking and custody infrastructure, without a protocol change | 49 | 58 artefacts, SHA-256 manifest — all 58 entries verify OK | **Executed** — Sepolia testnet, block [12292921](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99) (testnet) | [Folder](ethereum/) · [PDF](https://nirvq.xyz/docs/NIRVQ-ETHEREUM-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963115) |
 | *Sealing Solana's Long-Lived Secrets* — post-quantum archive protection for validator, staking, protocol and custody infrastructure, without a protocol change | 56 | 85 artefacts, SHA-256 manifest — all 85 entries verify OK | **Executed** — Solana devnet, slot [530683591](https://explorer.solana.com/tx/4kwhHob5AshLfA54dvR7SkFqxh26FLaNrYhbxN5StGYshnbtAfhrq8m8aivRCGFrTr7YCSpMFc1qzhB4eNZ8Dps7?cluster=devnet) (devnet) | [Folder](solana/) · [PDF](https://nirvq.xyz/docs/NIRVQ-SOLANA-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963128) |
 | *Sealing the Bank Archive* — post-quantum protection for banking's long-lived records: key-ceremony archives, retained KYC and core-banking records | 40 | 64 artefacts, SHA-256 manifest — all 64 entries verify OK | Calendar-attested — Bitcoin confirmation pending; no block claimed | [Folder](banking/) · [PDF](https://nirvq.xyz/docs/NIRVQ-BANKING-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963149) |
-| *Sealing the Record of AI* — post-quantum archive protection for the AI ecosystem's long-lived secrets: training-data archives, provenance and release-signing records | 43 | 64 artefacts, SHA-256 manifest — all 64 entries verify OK | Calendar-attested — Bitcoin confirmation pending; no block claimed | [Folder](ai/) · [PDF](https://nirvq.xyz/docs/NIRVQ-AI-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963176) |
+| *Sealing the Record of AI* — post-quantum archive protection for the AI ecosystem's long-lived secrets: training-data archives, provenance and release-signing records | 46 | 65 artefacts, SHA-256 manifest — all 65 entries verify OK | Confirmed — Bitcoin block [979233](https://mempool.space/block/979233) | [Folder](ai/) · [PDF](https://nirvq.xyz/docs/NIRVQ-AI-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963176) |
 
 Each folder also carries its own README with the paper's proof verdicts,
 its anchoring record, and its verification commands.
@@ -86,12 +86,12 @@ sha256sum -c BUNDLE-SHA256-MANIFEST.txt
 # expect: all 85 entries OK
 ```
 
-**AI** (64 entries; note this bundle's manifest filename differs):
+**AI** (65 entries; note this bundle's manifest filename differs):
 
 ```sh
 cd ai/evidence
 sha256sum -c SHA256-MANIFEST.txt
-# expect: all 64 entries OK
+# expect: all 65 entries OK
 ```
 
 **Bitcoin** (no single manifest file): every artefact's SHA-256 is
@@ -151,6 +151,24 @@ transfer to any other paper's stamps.
 the separate upload step; until they land, the `ots` commands above
 cannot yet be run from this repository.
 
+The AI paper's own anchor (P-AI-5) is likewise **confirmed**. The
+manifest stamped for that paper,
+[`ai/evidence/p5-anchor/ANCHOR-MANIFEST.json`](ai/evidence/p5-anchor/ANCHOR-MANIFEST.json),
+carries an OpenTimestamps proof (`ANCHOR-MANIFEST.json.ots`, submitted
+2026-12-08) that has since been upgraded and verified against **Bitcoin
+block [979233](https://mempool.space/block/979233)** (2026-12-08
+03:26:01 UTC), via transaction
+[`62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8`](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8).
+The upgrade and verification log ships in the bundle at
+[`ai/evidence/p5-anchor/upgrade-verify.log`](ai/evidence/p5-anchor/upgrade-verify.log).
+With the OpenTimestamps client installed, check it yourself:
+
+```sh
+cd ai/evidence/p5-anchor
+ots verify -f ANCHOR-MANIFEST.json ANCHOR-MANIFEST.json.ots
+ots info ANCHOR-MANIFEST.json.ots
+```
+
 ### 3. Check the public anchors on-chain
 
 - **Bitcoin paper** — block
@@ -203,16 +221,16 @@ cannot yet be run from this repository.
 - **AI paper** — the anchoring demonstration (P-AI-5) stamped this
   paper's evidence manifest —
   [`ai/evidence/p5-anchor/ANCHOR-MANIFEST.json`](ai/evidence/p5-anchor/ANCHOR-MANIFEST.json)
-  — with OpenTimestamps. The proof is **calendar-attested /
-  Bitcoin-pending**: it carries calendar `PendingAttestation`s and **no
-  Bitcoin block attestation — no block is claimed for it**. At
-  publication, the alice calendar reports its aggregation transaction
-  ([`62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8`](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8))
-  as confirmed in Bitcoin block 979233, but the OpenTimestamps client
-  requires six confirmations before it will upgrade a proof, so the
-  shipped `.ots` remains in its pending form and the paper's P-AI-5
-  statement is unchanged. The AI bundle ships the block-979115
-  precedent's artefacts separately
+  — with OpenTimestamps. The proof has since been upgraded and verified
+  against **Bitcoin block [979233](https://mempool.space/block/979233)**
+  (2026-12-08 03:26:01 UTC), via the alice calendar's aggregation
+  transaction
+  [`62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8`](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8);
+  the catallaxy and finney branches remain `PendingAttestation` in the
+  upgraded proof. The upgrade and verification log ships in the bundle
+  at
+  [`ai/evidence/p5-anchor/upgrade-verify.log`](ai/evidence/p5-anchor/upgrade-verify.log).
+  The AI bundle ships the block-979115 precedent's artefacts separately
   (`ai/evidence/p5-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json` and its
   `.ots`). The two `.ots` proofs are binary artefacts added by the
   separate upload step.
@@ -282,9 +300,9 @@ solana/
   evidence/                   — the Proof A–E evidence bundle (85 hashed artefacts)
 ai/
   README.md                   — this paper's verdicts, anchor record, verification commands
-  NIRVQ-AI-PAPER.md           — the paper, 43 pages (PDF added by separate upload)
+  NIRVQ-AI-PAPER.md           — the paper, 46 pages (PDF added by separate upload)
   PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (P-AI-1 – P-AI-5)
-  evidence/                   — the P-AI-1 – P-AI-5 evidence bundle (64 hashed artefacts)
+  evidence/                   — the P-AI-1 – P-AI-5 evidence bundle (65 hashed artefacts)
 ```
 
 ---
