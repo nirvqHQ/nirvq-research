@@ -3,7 +3,7 @@
 Companion to *Sealing Ethereum's Long-Lived Secrets*. For each executed demonstration: the claim,
 the script that ran it, the artefacts in `evidence/`, their SHA-256 hashes,
 and the result. **Every artefact hash is recomputable by the reader**:
-`cd evidence/ && sha256sum -c BUNDLE-SHA256-MANIFEST.txt` (57 files).
+`cd evidence/ && sha256sum -c BUNDLE-SHA256-MANIFEST.txt` (58 files).
 The NIRVQ source repository is private and was **not** needed for any check
 in this annex: the demonstrations' inputs, outputs, scripts and logs are
 bundled. Claims about the in-tree code that produced them are marked
@@ -129,11 +129,14 @@ one shared VM: indicative, not production benchmarks.
 
 **Claim (as executed).** A Passport root hash can be committed in an
 Ethereum-format transaction and verified from chain data. **Chain status:
-local EVM execution only (Ganache, chainId 1337, ephemeral, single-node).
-No public-chain anchor was performed** — the Sepolia attempt is recorded in
-`route2-sepolia-attempt.json` (all usable faucets required an account, a
-mainnet balance, or an interactive browser session; no private key was
-requested, created for this purpose, or used).
+local EVM execution (Ganache, chainId 1337, ephemeral, single-node) plus
+an executed broadcast of the same demo root on the Sepolia public test
+network (chainId 11155111). No mainnet anchor was performed.** The
+programme-time Sepolia attempt is recorded in
+`route2-sepolia-attempt.json` (blocked: all usable faucets required an
+account, a mainnet balance, or an interactive browser session); the
+founder then funded a fresh address and the broadcast below was executed
+and confirmed.
 
 **Scripts.** `evidence/proof-e/anchor.js` (demo root),
 `evidence/proof-e/anchor2.js` (Passport-log root).
@@ -142,17 +145,26 @@ requested, created for this purpose, or used).
 |---|---|---|---|---|---|---|
 | 1 (demo root) | SHA-256("NIRVQ-ETHEREUM-PAPER-ANCHOR-DEMO") = `0x443af1a3…bcdcde` | `0x5df9109b…f4fea` | 1 | 1 | 21,512 | tx calldata re-read from chain == root |
 | 2 (Passport log) | SHA-256 of Proof-A `log.jsonl` = `0x00778dfa…303731` | `0x777ed1d0…2e5f4` | 1 | 1 | 21,500 | calldata == artefact hash; artefact hash recomputable from the bundle by any reader |
+| 3 (demo root, Sepolia) | SHA-256("NIRVQ-ETHEREUM-PAPER-ANCHOR-DEMO") = `0x443af1a3…bcdcde` | [`0x53ebd0cf…5d99`](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99) | 12292921 | 1 | 14,048 | tx `input` re-read from the public chain == root |
 
 Artefacts: `anchor-result.json`, `anchor2-result.json`, `tx.json`,
-`receipt.json`, `block.json`, `verification.json`, `README.txt`.
-**Labels (mandatory, carried into the paper §8.4):** these transaction
-hashes resolve on no public explorer; the gas figures are Ganache's
-accounting, not mainnet costs (mainnet figures in §6.2 are
-schedule-derived estimates); finality/reorg behaviour of a real L1 anchor
-is analysed in §6.3, not demonstrated here. **Disclosure:** Proof E's
+`receipt.json`, `block.json`, `verification.json`, `README.txt`, and
+`sepolia/sepolia_anchor_result.json` (summary + full receipt/transaction
+objects for anchor 3; from `0x3Fa90bE0cbDa31709627dd3c8a600A1967bCe2c7`,
+to itself, calldata = the root).
+**Labels (mandatory, carried into the paper §8.5):** the two Ganache
+transaction hashes resolve on no public explorer; their gas figures are
+Ganache's accounting, not mainnet costs (mainnet figures in §6.2 are
+schedule-derived estimates); the Sepolia transaction resolves on the
+public testnet explorer
+([sepolia.etherscan.io](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99))
+and its 14,048 gas is a real testnet figure — still not a mainnet cost.
+Sepolia is a public test network whose ETH is valueless; **no mainnet
+anchor was performed**. Finality/reorg behaviour of a real L1 anchor is
+analysed in §6.3. **Disclosure:** Proof E's
 second anchor (the Passport-log root) has **no** raw tx/receipt/block
 artefacts in the bundle — only the summary JSON (`anchor2-result.json`) and
-its script — and the two anchors ran on **separate** ephemeral Ganache
+its script — and the two local anchors ran on **separate** ephemeral Ganache
 instances (each records block 1 on its own instance).
 
 ---

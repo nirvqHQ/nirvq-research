@@ -39,7 +39,7 @@ source repository is private; everything here is designed to be checked
 ```sh
 cd ethereum/evidence
 sha256sum -c BUNDLE-SHA256-MANIFEST.txt
-# expect: all 57 entries OK
+# expect: all 58 entries OK
 ```
 
 A matching hash proves the file you hold is byte-identical to the file the
@@ -112,16 +112,28 @@ they land, their manifest lines cannot yet verify.
 
 ### (b) Timestamp anchoring
 
-**Ethereum paper:** the anchoring demonstration (Proof E) was executed on a
-**local EVM only** — ephemeral Ganache instances, chainId 1337. **No
-public-chain anchor was performed**: the transaction hashes resolve on no
-public explorer, no Sepolia transaction exists (the blocked Sepolia
+**Ethereum paper:** the anchoring demonstration (Proof E) comprises a
+**local EVM execution** — ephemeral Ganache instances, chainId 1337; those
+transaction hashes resolve on no public explorer and their gas figures are
+the local chain's accounting — **and an executed broadcast of the same
+demo root on Sepolia**, the public Ethereum test network (chainId
+11155111): transaction
+[`0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99`](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99),
+block 12292921, status success, 14,048 gas, from
+`0x3Fa90bE0cbDa31709627dd3c8a600A1967bCe2c7` — checkable on the public
+testnet explorer, with the full receipt/transaction record in
+[`ethereum/evidence/proof-e/sepolia/sepolia_anchor_result.json`](ethereum/evidence/proof-e/sepolia/sepolia_anchor_result.json).
+During the programme the Sepolia route was blocked at the faucets (the
 attempt is recorded in
-[`ethereum/evidence/proof-e/route2-sepolia-attempt.json`](ethereum/evidence/proof-e/route2-sepolia-attempt.json)),
-and the gas figures are the local chain's accounting, not mainnet costs.
-The recorded transaction, receipt and block JSON in
+[`ethereum/evidence/proof-e/route2-sepolia-attempt.json`](ethereum/evidence/proof-e/route2-sepolia-attempt.json));
+the founder then funded a fresh address and the broadcast was executed
+and confirmed. Sepolia is a test network whose ETH is valueless;
+**mainnet anchoring was not performed**. The recorded local transaction,
+receipt and block JSON in
 [`ethereum/evidence/proof-e/`](ethereum/evidence/proof-e/) can be re-checked
-against the scripts in the same directory.
+against the scripts in the same directory. The Bitcoin block-979115
+precedent belongs to an earlier, different manifest and does not transfer
+to this paper.
 
 **Bitcoin paper:** its anchoring proof (Annex P-30) has two parts, which
 must not be conflated.
@@ -229,7 +241,7 @@ README.md                     — this file
 ethereum/
   NIRVQ-ETHEREUM-PAPER.md     — the paper (PDF added by separate upload)
   PROOF-ANNEX.md              — claim → script → artefacts → hashes → result
-  evidence/                   — the Proof A–E evidence bundle (57 hashed artefacts)
+  evidence/                   — the Proof A–E evidence bundle (58 hashed artefacts)
 bitcoin/
   NIRVQ-BITCOIN-PAPER.md      — the paper (PDF added by separate upload)
   PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (P-29 – P-33)

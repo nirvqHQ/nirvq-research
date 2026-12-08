@@ -28,9 +28,12 @@ independent review package was prepared but never sent, and no firm is
 engaged. (2) Gates A/B/C are merged into main (PRs #11/#12/#13,
 2026-12-07/08), but custody is single-machine and the custodians are the
 project's own simulated operators, not independent organisations; Gate B's
-wired-CLI port is still pending. (3) The Ethereum anchor in this paper is a
-local EVM execution only (ephemeral Ganache, chainId 1337); no public-chain
-anchor exists and no Sepolia transaction was made. (4) The combiner claim
+wired-CLI port is still pending. (3) The Ethereum anchoring
+demonstration in this paper comprises a local EVM execution (ephemeral
+Ganache, chainId 1337) and a broadcast of the same demo root on the
+Sepolia public test network (chainId 11155111; tx `0x53ebd0cf…`, block
+12292921 — §8.5). Sepolia is a test network whose ETH is valueless; no
+mainnet anchor has been performed. (4) The combiner claim
 is a specified construction and a plausible conjecture, pending a formal
 proof and independent review (§§3, 4.1, 9). (5) Burn and re-wrap are not
 retroactive against copies or harvested envelopes made beforehand (§§4.4,
@@ -77,14 +80,18 @@ carrying portable, replayable provenance; and anchoring of Passport roots —
 an earlier, precedent evidence manifest (a different manifest, not this
 system's Passport anchoring) was anchored on Bitcoin via OpenTimestamps
 (block 979115), and anchoring is designed here for Ethereum, where we
-execute an anchoring transaction only on a local EVM (ephemeral Ganache,
-chainId 1337) and label it exactly that; no public-chain Ethereum anchor
-exists. We execute the paper's central claims: sealing and
+execute an anchoring transaction on a local EVM (ephemeral Ganache,
+chainId 1337) and — after the programme's faucet-blocked attempt —
+broadcast the same root on the Sepolia public test network, labelling
+each exactly what it is; no mainnet Ethereum anchor exists. We execute the paper's central claims: sealing and
 re-opening a synthetic validator-keystore backup, Passport verification by a
 third party, re-wrap migration, four failure proofs (insufficient quorum,
 tampered envelope, post-burn open, tampered log — all refuse), an Ethereum
-anchoring transaction executed and verified only on a local EVM (ephemeral
-Ganache, chainId 1337), and performance measurements
+anchoring transaction executed and verified on a local EVM (ephemeral
+Ganache, chainId 1337) and the same root broadcast on the Sepolia public
+test network (tx
+[0x53ebd0cf…5d99](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99),
+block 12292921), and performance measurements
 (constant 10,495-byte envelope overhead; seal ≈17 ms, open ≈25–30 ms,
 re-wrap ≈43 ms at the sizes measured — headline medians from the quieter of
 two runs; the bundle preserves a contended run with re-wrap ≈168.5 ms).
@@ -139,7 +146,8 @@ leaves four specific gaps.
   Bitcoin/OpenTimestamps route (used for one self-evidence manifest
   timestamped via OpenTimestamps; the system is pre-production, with no
   deployed users or archives), and
-  executes the Ethereum variant on a local EVM (§6, §8).
+  executes the Ethereum variant on a local EVM and on the Sepolia public
+  test network (§6, §8).
 - Reports executed demonstrations and measurements (§8, Proof Annex), a
   bounded pilot design (§7), and limitations written by attacking the paper
   itself (§9).
@@ -412,7 +420,8 @@ precedent anchor is **Bitcoin via OpenTimestamps**: an earlier reference
 evidence manifest — a different manifest, not this system's demonstrated
 Passport anchoring — is committed in **Bitcoin block 979115**, and §6 designs
 the Ethereum anchor as a second sink for the same checkpoint payload, with
-§8.5 executing it on a local EVM. Verification is third-party: an auditor
+§8.5 executing it on a local EVM and broadcasting the same demo root on
+the Sepolia public test network. Verification is third-party: an auditor
 with the envelope, the log, the public-key roster and a registry view —
 no live NIRVQ service, no repository access — verifies the hash-chain
 linkage and the threshold countersignatures. The HMAC chain itself can be
@@ -690,7 +699,8 @@ an unsourced input. The event-log and store+emit gas ranges above are
 schedule-derived only and are marked [not yet measured]. Our executed local-EVM anchor used
 21,512 gas (string root) and 21,500 gas (Passport-log root) — Ganache's
 accounting, **not** a mainnet figure, and the paper never presents it as one
-(§8.5). L2 anchoring costs < $0.01 via blob inclusion, but a sequencer's
+(§8.5). The same demo root broadcast on Sepolia used 14,048 gas — a real
+public-testnet figure, and likewise not a mainnet figure (§8.5). L2 anchoring costs < $0.01 via blob inclusion, but a sequencer's
 confirmation is a single-operator promise: an L2 anchor becomes a real
 anchor only when its batch sits in an L1-finalised block (and optimistic
 state finality adds a 7-day challenge window); blobs alone are never an
@@ -725,7 +735,7 @@ mitigated by salted, fixed-cadence batched roots, not eliminated.
 | Time to strong assurance | ~60 min (6 conf.), hour-level precision | ~13 min to finalisation, block-exact |
 | Verifiability | OTS proof + any Bitcoin node | Auditor's own Ethereum node; EVM-composable |
 | Failure modes | Calendar availability; fee spikes delay aggregation | Gas volatility can price out cadence; pre-finality reorgs (§6.3) |
-| Track record | Precedent only: an earlier, different manifest anchored via this system (block 979115) | Executed on a local EVM only (§8.5) |
+| Track record | Precedent only: an earlier, different manifest anchored via this system (block 979115) | Executed on a local EVM and on the Sepolia public test network (§8.5); mainnet not performed |
 
 ### 6.5 Recommendation
 
@@ -852,7 +862,7 @@ production benchmarks.
 
 ---
 
-### 8.5 Proof E — Ethereum anchoring (local EVM execution; no public-chain anchor was performed)
+### 8.5 Proof E — Ethereum anchoring (local EVM execution + Sepolia public-testnet broadcast; no mainnet anchor was performed)
 
 On a local Ganache chain (chainId 1337, ephemeral): (i) the demo root
 SHA-256("NIRVQ-ETHEREUM-PAPER-ANCHOR-DEMO") = `0x443af1a3…` was committed as
@@ -864,11 +874,22 @@ calldata verified against the artefact, whose hash any reader can recompute
 from the bundle. Both are **local-chain executions**, labelled as such in
 every artefact; the gas figures are Ganache's accounting and are never
 presented as mainnet costs (§6.2's mainnet figures are schedule-derived
-estimates). A public Sepolia anchor was attempted and **blocked**: every
-usable faucet required an account, a mainnet balance, or an interactive
-browser session; no private key was requested, created for this purpose, or
-used, and no Sepolia transaction exists. The paper's anchoring claims rest
-on §6's design plus this local execution — nothing more.
+estimates). The same demo root was subsequently broadcast on a public
+chain: on **Sepolia** (chainId 11155111), transaction
+[0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99),
+block 12292921, status 1, **14,048 gas**, sent from
+`0x3Fa90bE0cbDa31709627dd3c8a600A1967bCe2c7` to itself with the root as
+calldata — re-read from the public chain with `input` matching the root
+exactly (`evidence/proof-e/sepolia/sepolia_anchor_result.json`).
+Provenance, stated plainly: during the programme a public Sepolia anchor
+was attempted and **blocked** — every usable faucet required an account, a
+mainnet balance, or an interactive browser session, and no Sepolia
+transaction was made then (`route2-sepolia-attempt.json`); afterwards the
+founder funded a fresh address and the anchor was broadcast and
+confirmed. Sepolia is a public **test network** whose ETH is valueless;
+**no mainnet anchor has been performed**. The paper's anchoring claims
+rest on §6's design, this local execution, and this testnet broadcast —
+nothing more.
 
 ## 9. Limitations
 
@@ -1032,7 +1053,8 @@ it). Sixteen cross-track contradictions were surfaced and resolved in the
 text — the exposed-ETH headline uses the two direct censuses with the
 older/reconstruction figures demoted (§2.1); anchoring gas is split into
 schedule-derived mainnet estimates vs measured local-Ganache figures
-(§6.2/§8.5); the ABSOLUTE depot threshold is stated as *not stated in the
+(§6.2/§8.5) — and, since the audit, one measured Sepolia testnet figure
+(§8.5); the ABSOLUTE depot threshold is stated as *not stated in the
 design sources* rather than assumed (§4.5); thresholds are always named
 with their subsystem (§4.4).
 
@@ -1107,10 +1129,11 @@ migration path and no provenance. NIRVQ's answer — dual-KEM sealing with a
 threshold anchor, header-only re-wrap, a verifiable Passport, and anchoring
 on Bitcoin today and Ethereum by design — is executed in this paper for
 every claim that can be executed: sealing, opening, third-party
-verification, migration, four refusals, a local-EVM anchoring execution
-only (ephemeral Ganache, chainId 1337; no public-chain anchor exists, and
-the Sepolia attempt was blocked — no Sepolia transaction exists), and the
-measurements. Its red team then graded the result: the gaps are real and
+verification, migration, four refusals, an anchoring execution on a local
+EVM (ephemeral Ganache, chainId 1337) and a broadcast of the same demo
+root on the Sepolia public test network (block 12292921) after the
+programme's faucet-blocked attempt — Sepolia is a test network, and no
+mainnet anchor exists — and the measurements. Its red team then graded the result: the gaps are real and
 demonstrated; the system meant to close them is pre-production, unreviewed,
 single-machine, and — for an operator deciding today — second to a
 rehearsed offline Shamir ceremony. Both halves are the finding. The pilot
@@ -1141,9 +1164,10 @@ the production-gates report, the deep reviews, and this paper's own proof
 bundles A–E — cited as bundled artefacts because the repository is
 private). Flagged items include the unverified arXiv ID, the undated
 Deloitte page, mirror URLs for several EIPs (canonical eips.ethereum.org
-URLs to be substituted at publication), and the standing warning that the
-Proof-E anchor is a local-chain artefact that resolves on no public
-explorer.
+URLs to be substituted at publication), and the standing warning that
+Proof E's two Ganache anchors are local-chain artefacts that resolve on
+no public explorer (its third anchor, on Sepolia, resolves on the public
+testnet explorer).
 
 ## Appendix A — Embedded Proof Annex: full in-document evidence
 
@@ -1159,8 +1183,12 @@ follow, or check the proof records reproduced here.
 **Standing labels (unchanged from §8 and the annex).** All data are
 synthetic; no real keys anywhere. Proofs ran 2026-12-08. Proof A's verdict
 is a **local-log verification with simulated custodians** (`UNANCHORED`).
-Proof E is a **local EVM execution only** (Ganache, chainId 1337): **no
-public-chain anchor was performed**, and the Sepolia attempt was blocked.
+Proof E comprises a **local EVM execution** (Ganache, chainId 1337) and an
+executed broadcast of the same demo root on the **Sepolia public test
+network** (chainId 11155111, block 12292921): during the programme the
+Sepolia route was blocked at the faucets, and the broadcast was completed
+afterwards with founder-funded test ETH. **No mainnet anchor was
+performed.**
 Claims about the in-tree code that produced the artefacts are marked
 *asserted — not independently checkable* where they rest on code inspection
 alone (a reader can verify artefact consistency, not code provenance).
@@ -1172,7 +1200,7 @@ alone (a reader can verify artefact consistency, not code provenance).
 
 **Hash check.** Every artefact hash is recomputable from the companion
 bundle: `cd evidence/ && sha256sum -c BUNDLE-SHA256-MANIFEST.txt`
-(57 files). The complete bundle manifest is reproduced verbatim here:
+(58 files). The complete bundle manifest is reproduced verbatim here:
 
 ```text
 54c05ceb6780c0eed1dde80dffad165707a7d1470aad455242f3342e1253c29e  ./proof-a/SHA256SUMS.txt
@@ -1230,6 +1258,7 @@ abee2244949c4cfd9a195a12c7eef7a3ea63a55fb9acb9d04a31c84a1b44d4e3  ./proof-d/raw_
 9c77dbe1da6e9e4992b3fb2ab7646890d59c24ca2896c46327df6234c29c5f3a  ./proof-e/block.json
 a70c9ead21628cb66151a0c90e1d8e9fdc876732bd4a056d782c48e1dc0e2559  ./proof-e/receipt.json
 701d4edb7c8b11c61285c5956377e28001456841d2bf32a959d108cc5502d5f6  ./proof-e/route2-sepolia-attempt.json
+bc0a6b92e1a7f80311d964cbd262cafe42c5920de5d2afa740056f8271dad41d  ./proof-e/sepolia/sepolia_anchor_result.json
 f6aff98454bf54a93e564ba24119950c163cf5e978eaa27e4bf618c049606fc9  ./proof-e/tx.json
 0aecb5be1f014c4b03fee4c8b7c48f640d2c085bb77b53fe84d55245feb06682  ./proof-e/verification.json
 ```
@@ -2127,11 +2156,13 @@ one shared VM: indicative, not production benchmarks.
 
 **Claim (as executed).** A Passport root hash can be committed in an
 Ethereum-format transaction and verified from chain data. **Chain status:
-local EVM execution only (Ganache, chainId 1337, ephemeral, single-node).
-No public-chain anchor was performed** — the Sepolia attempt is recorded in
-full below (all usable faucets required an account, a mainnet balance, or
-an interactive browser session; no private key was requested, created for
-this purpose, or used).
+local EVM execution (Ganache, chainId 1337, ephemeral, single-node) plus
+an executed broadcast of the same demo root on the Sepolia public test
+network (chainId 11155111). No mainnet anchor was performed.** The
+programme-time Sepolia attempt is recorded in full below (blocked: all
+usable faucets required an account, a mainnet balance, or an interactive
+browser session); the founder then funded a fresh address and the
+broadcast recorded below was executed and confirmed.
 
 **Scripts.** `evidence/proof-e/anchor.js` (demo root),
 `evidence/proof-e/anchor2.js` (Passport-log root).
@@ -2336,8 +2367,10 @@ block, raw RPC block, and verification):
 }
 ```
 **Complete Sepolia attempt record** (`route2-sepolia-attempt.json` —
-outcome: BLOCKED; no Sepolia ETH obtained, no Sepolia transaction sent, no
-public-chain anchor performed):
+programme-time outcome: BLOCKED; no Sepolia ETH obtained, no Sepolia
+transaction sent. This record is reproduced verbatim as the programme's
+own log of the attempt; it is superseded by the executed broadcast
+recorded after the table below):
 
 ```json
 {
@@ -2362,15 +2395,44 @@ public-chain anchor performed):
 |---|---|---|---|---|---|---|
 | 1 (demo root) | SHA-256("NIRVQ-ETHEREUM-PAPER-ANCHOR-DEMO") = `0x443af1a38a972a5d8aa74fdb947830d0e3546efa24740b256280e09bd2bcdcde` | `0x5df9109bb11d1813ac7f4dc4173146b596915f04e4e4c95867f61ace047f4fea` | 1 | 1 | 21,512 | tx calldata re-read from chain == root |
 | 2 (Passport log) | SHA-256 of Proof-A `log.jsonl` = `0x00778dfa295c7e40ecc6ff864db68cc1018962b30493fe749eeaca6f1a303731` | `0x777ed1d084ebf54c3b40f968ee409c11afc91d6837bbd3804d4001eefc92e5f4` | 1 | 1 | 21,500 | calldata == artefact hash; artefact hash recomputable from the bundle by any reader |
+| 3 (demo root, Sepolia) | SHA-256("NIRVQ-ETHEREUM-PAPER-ANCHOR-DEMO") = `0x443af1a38a972a5d8aa74fdb947830d0e3546efa24740b256280e09bd2bcdcde` | [`0x53ebd0cf…5d99`](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99) | 12292921 | 1 | 14,048 | tx `input` re-read from the public chain == root; record in `proof-e/sepolia/sepolia_anchor_result.json` |
 
-**Labels (mandatory, carried into the paper §8.5):** these transaction
-hashes resolve on no public explorer; the gas figures are Ganache's
-accounting, not mainnet costs (mainnet figures in §6.2 are
-schedule-derived estimates); finality/reorg behaviour of a real L1 anchor
-is analysed in §6.3, not demonstrated here. **Disclosure:** Proof E's
+**Executed Sepolia broadcast record** (`proof-e/sepolia/sepolia_anchor_result.json`,
+summary reproduced verbatim; the artefact also carries the full receipt
+and transaction objects):
+
+```json
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "address": "0x3Fa90bE0cbDa31709627dd3c8a600A1967bCe2c7",
+  "root_bytes32": "0x443af1a38a972a5d8aa74fdb947830d0e3546efa24740b256280e09bd2bcdcde",
+  "tx_hash": "0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99",
+  "block_number": 12292921,
+  "status": 1,
+  "gas_used": 14048,
+  "input_matches_root": true,
+  "explorer": "https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99"
+}
+```
+
+Sepolia is a public **test network** whose ETH is valueless; this
+broadcast demonstrates inclusion and confirmation on a public network.
+**No mainnet anchor was performed.**
+
+**Labels (mandatory, carried into the paper §8.5):** the two Ganache
+transaction hashes resolve on no public explorer, and their gas figures
+are Ganache's accounting, not mainnet costs (mainnet figures in §6.2 are
+schedule-derived estimates); the Sepolia transaction resolves on the
+public testnet explorer
+([sepolia.etherscan.io](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99))
+and its 14,048 gas is a real testnet figure — still not a mainnet cost.
+Finality/reorg behaviour of a real L1 anchor is analysed in §6.3; the
+Sepolia broadcast demonstrates inclusion and confirmation on a public
+network, not mainnet anchoring. **Disclosure:** Proof E's
 second anchor (the Passport-log root) has **no** raw tx/receipt/block
 artefacts in the bundle — only the summary JSON (`anchor2-result.json`) and
-its script — and the two anchors ran on **separate** ephemeral Ganache
+its script — and the two local anchors ran on **separate** ephemeral Ganache
 instances (each records block 1 on its own instance).
 
 ---
@@ -2399,9 +2461,10 @@ from inside `evidence/`): `proof-a/` (11 files) seal/open/verify artefacts and
 scripts; `proof-b/` (17 files) re-wrap artefacts, envelopes before/after, Passport
 log; `proof-c/` (12 files) failure-proof artefacts and manifest; `proof-d/`
 (7 files)
-benchmark harness and raw timing data, both runs; `proof-e/` (10 files) anchoring
-artefacts for both local-chain transactions, both anchor scripts, and the
-Sepolia-blockage record; plus the manifest itself (57 hashed files in
+benchmark harness and raw timing data, both runs; `proof-e/` (11 files) anchoring
+artefacts for both local-chain transactions, both anchor scripts, the
+Sepolia-blockage record, and the executed Sepolia broadcast record
+(`proof-e/sepolia/`); plus the manifest itself (58 hashed files in
 total). The Proof-A `envelope.bin` hash prefix is `f8dc75ef…`, as the
 bundle and manifest agree. Track reports for all
 29 tracks are in `track01/`–`track29/`; the claims inventory is

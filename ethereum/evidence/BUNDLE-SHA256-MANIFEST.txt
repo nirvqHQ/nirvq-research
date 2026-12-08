@@ -53,5 +53,6 @@ abee2244949c4cfd9a195a12c7eef7a3ea63a55fb9acb9d04a31c84a1b44d4e3  ./proof-d/raw_
 9c77dbe1da6e9e4992b3fb2ab7646890d59c24ca2896c46327df6234c29c5f3a  ./proof-e/block.json
 a70c9ead21628cb66151a0c90e1d8e9fdc876732bd4a056d782c48e1dc0e2559  ./proof-e/receipt.json
 701d4edb7c8b11c61285c5956377e28001456841d2bf32a959d108cc5502d5f6  ./proof-e/route2-sepolia-attempt.json
+bc0a6b92e1a7f80311d964cbd262cafe42c5920de5d2afa740056f8271dad41d  ./proof-e/sepolia/sepolia_anchor_result.json
 f6aff98454bf54a93e564ba24119950c163cf5e978eaa27e4bf618c049606fc9  ./proof-e/tx.json
 0aecb5be1f014c4b03fee4c8b7c48f640d2c085bb77b53fe84d55245feb06682  ./proof-e/verification.json
