@@ -111,30 +111,29 @@ against the scripts in the same directory.
 **Bitcoin paper:** its anchoring proof (Annex P-30) has two parts, which
 must not be conflated.
 
-The paper's own anchor is **PENDING**. The manifest stamped for this
+The paper's own anchor is **CONFIRMED**. The manifest stamped for this
 paper, [`bitcoin/evidence/p30-anchor/ANCHOR-MANIFEST.json`](bitcoin/evidence/p30-anchor/ANCHOR-MANIFEST.json),
 carries an [OpenTimestamps](https://opentimestamps.org) proof
-(`ANCHOR-MANIFEST.json.ots`, submitted 2026-12-08) with four calendar
-`PendingAttestation`s and **no Bitcoin block attestation yet — no block
-is claimed for it**. With the OpenTimestamps client (`ots`,
-opentimestamps-client) installed, complete and check it once the
-calendars return a block attestation:
+(`ANCHOR-MANIFEST.json.ots`, submitted 2026-12-08) that has since been
+upgraded and verified against **Bitcoin block
+[979218](https://mempool.space/block/979218)** (2026-12-08 00:29:06 UTC),
+via transaction
+[`696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb`](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb).
+The upgrade and verification log ships in the bundle at
+[`bitcoin/evidence/p30-anchor/upgrade-verify.log`](bitcoin/evidence/p30-anchor/upgrade-verify.log).
+With the OpenTimestamps client (`ots`, opentimestamps-client) installed,
+check it yourself:
 
 ```sh
 cd bitcoin/evidence/p30-anchor
-ots upgrade ANCHOR-MANIFEST.json.ots
 ots verify -f ANCHOR-MANIFEST.json ANCHOR-MANIFEST.json.ots
 ots info ANCHOR-MANIFEST.json.ots
 ```
 
-Until `ots verify` succeeds, the correct label for this anchor is
-**calendar-attested / Bitcoin-pending**.
-
-The **precedent** anchor is verifiable now. An earlier, different
-manifest — shipped as
+The **precedent** anchor is a separate, earlier manifest — shipped as
 [`bitcoin/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json`](bitcoin/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json)
-with its proof `PRECEDENT-979115-ANCHOR-MANIFEST.json.ots` — is confirmed
-in **Bitcoin block 979115**:
+with its proof `PRECEDENT-979115-ANCHOR-MANIFEST.json.ots` — confirmed
+in **Bitcoin block [979115](https://mempool.space/block/979115)**:
 
 ```sh
 ots verify -f PRECEDENT-979115-ANCHOR-MANIFEST.json PRECEDENT-979115-ANCHOR-MANIFEST.json.ots
@@ -142,7 +141,7 @@ ots verify -f PRECEDENT-979115-ANCHOR-MANIFEST.json PRECEDENT-979115-ANCHOR-MANI
 
 which checks the proof's Bitcoin block-header attestation against the
 Bitcoin blockchain. This precedent belongs to that earlier manifest only;
-it does not confirm the PENDING P-30 anchor above.
+it is distinct from the confirmed P-30 anchor above.
 
 *Publication note:* the two `.ots` proofs are binary artefacts added by
 a separate upload step; until they land, the `ots` commands above cannot

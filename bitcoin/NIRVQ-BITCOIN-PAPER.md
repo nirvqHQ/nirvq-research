@@ -10,7 +10,7 @@
 
 ## Abstract
 
-Executed demonstrations show seal, open, and verification; header-only re-wrap with epoch rotation; expected failure under tampering and insufficient quorum; and measured overhead of 10,495 bytes (Annex P-29–P-33). Bitcoin's post-quantum debate concerns coins: signatures that a future quantum computer could forge. This paper concerns a different asset — the off-chain archives of Bitcoin operators: seed backups, root signing keys, and recovery material held by miners, custodians, and infrastructure providers. Its central claim is that the cipher was never the vulnerable part; the key lifecycle is. AES-256 retains roughly 128-bit security against quantum search and needs no replacement. What fails is everything around it: data keys wrapped under RSA or ECDH, keys derived from human passphrases, shares delivered and reconstructed in plaintext, and rotations that require decrypting the archive they protect. A copy harvested today can therefore be opened later, undetected, and no later action can recall that copy. We scope this claim narrowly: operators who must hold digital, replicated backups of seed-equivalent material or root signing keys, whose secrecy horizon plausibly exceeds twenty years [estimate] and whose compromise would be total, and who today rely on quantum-vulnerable wrapping or password-derived keys. For that set we present NIRVQ, an off-chain sealing construction — a diversified post-quantum envelope, threshold custody with simulated custodians on a single machine, header-only re-wrap migration that never decrypts the payload, and a provenance log designed for anchoring to Bitcoin (a precedent manifest anchor is confirmed in Bitcoin block 979115; this paper's own Annex P-30 anchor is PENDING) — requiring no protocol change. The system is pre-production; a burn is service-level invalidation only — material copied before a burn still opens pre-burn envelopes (Annex P-32, limit A09b); the failure proofs also found a post-burn reconstruction defect in the threshold service, which was fixed and re-proved before publication (Annex P-32, post-fix re-run); independent cryptographic review is pending; no production recommendation precedes it.
+Executed demonstrations show seal, open, and verification; header-only re-wrap with epoch rotation; expected failure under tampering and insufficient quorum; and measured overhead of 10,495 bytes (Annex P-29–P-33). Bitcoin's post-quantum debate concerns coins: signatures that a future quantum computer could forge. This paper concerns a different asset — the off-chain archives of Bitcoin operators: seed backups, root signing keys, and recovery material held by miners, custodians, and infrastructure providers. Its central claim is that the cipher was never the vulnerable part; the key lifecycle is. AES-256 retains roughly 128-bit security against quantum search and needs no replacement. What fails is everything around it: data keys wrapped under RSA or ECDH, keys derived from human passphrases, shares delivered and reconstructed in plaintext, and rotations that require decrypting the archive they protect. A copy harvested today can therefore be opened later, undetected, and no later action can recall that copy. We scope this claim narrowly: operators who must hold digital, replicated backups of seed-equivalent material or root signing keys, whose secrecy horizon plausibly exceeds twenty years [estimate] and whose compromise would be total, and who today rely on quantum-vulnerable wrapping or password-derived keys. For that set we present NIRVQ, an off-chain sealing construction — a diversified post-quantum envelope, threshold custody with simulated custodians on a single machine, header-only re-wrap migration that never decrypts the payload, and a provenance log designed for anchoring to Bitcoin (a precedent manifest anchor is confirmed in Bitcoin block [979115](https://mempool.space/block/979115); this paper's own Annex P-30 anchor is likewise confirmed, in Bitcoin block [979218](https://mempool.space/block/979218)) — requiring no protocol change. The system is pre-production; a burn is service-level invalidation only — material copied before a burn still opens pre-burn envelopes (Annex P-32, limit A09b); the failure proofs also found a post-burn reconstruction defect in the threshold service, which was fixed and re-proved before publication (Annex P-32, post-fix re-run); independent cryptographic review is pending; no production recommendation precedes it.
 
 ---
 
@@ -44,7 +44,7 @@ Two disclosures belong here, not in a footnote. The authors are the NIRVQ Team: 
 
 > ### Status & Limits — index of recurring caveats
 >
-> Pre-production system; an independent-review package has been prepared, it has never been sent, and no firm has been engaged; custodians are simulated on one machine; PKCS#11 is untested; G6 is opt-in and off by default, with its wired-CLI port pending; DD25-CC2 is deselected (see Section 4.1); ABSOLUTE is simulated and undeployed, with entropy from `os.urandom`; and this paper's own Annex P-30 anchor is PENDING. These caveats are stated in full where they apply in Sections 4, 8, and 9; this index lists them once for reference.
+> Pre-production system; an independent-review package has been prepared, it has never been sent, and no firm has been engaged; custodians are simulated on one machine; PKCS#11 is untested; G6 is opt-in and off by default, with its wired-CLI port pending; DD25-CC2 is deselected (see Section 4.1); ABSOLUTE is simulated and undeployed, with entropy from `os.urandom`; and this paper's own Annex P-30 anchor was PENDING at first writing and is now confirmed in Bitcoin block [979218](https://mempool.space/block/979218). These caveats are stated in full where they apply in Sections 4, 8, and 9; this index lists them once for reference.
 
 The rest of the paper is organised as follows. Section 2 separates the coin problem from the archive problem. Section 3 fixes a threat model. Section 4 specifies the construction. Section 5 applies it to Bitcoin data classes — and concedes where existing practice already wins. Section 6 explains Bitcoin anchoring, in both directions. Section 7 summarises the executed demonstrations. Section 8 describes deployment and pilot design. Section 9 collects limitations and open problems. Section 10 positions the work against prior art, and Section 11 concludes — at the scope of the reduced premise, and no wider.
 
@@ -215,7 +215,7 @@ Periodically, the Passport's Merkle checkpoint root and the evidence manifest bu
 The trust placement is the point. Calendars are availability conveniences, not trust anchors: they can delay or refuse a submission, or go offline before an upgrade, but a completed OpenTimestamps proof, once upgraded and verified against a Bitcoin block header, cannot be forged or backdated without breaking Bitcoin's proof-of-work assumptions [specified — completed-proof-conditional], because a completed proof verifies against Bitcoin block headers alone, with every contributing calendar offline, under several independent implementations. Verification needs only the manifest, the proof file, and a block-header source — ideally the verifier's own node.
 
 Timing and cost must be stated honestly, because OTS is routinely oversold as instant. It is not instant: budget roughly 1–6 hours to a completed, upgraded attestation [estimate — operational experience reported in the OpenTimestamps literature]. The direct alternative — the operator broadcasting its own `OP_RETURN` transaction carrying the root — reaches a first confirmation in roughly one block interval at a competitive feerate (ten-minute mean, exponentially distributed), at the full fee for that transaction [not yet measured — the 153 vB / 765-sat figures previously stated here are unverified and are not relied on]. The often-quoted "80-byte OP_RETURN limit" is historical relay policy, not consensus, and Bitcoin Core v30.0 (October 2025) raised the default data-carrier size to 100,000 bytes; a 32-byte root fits the old limit trivially, and the design deliberately stays within it. By convention here, an anchor is *attested* at one confirmation and *settled* at six confirmations [unverified — the earlier attribution of this convention to Section 11 of the Bitcoin whitepaper is not relied on]; irreversible actions, such as an epoch burn citing an anchor, should cite only settled anchors.
-The mechanism completes in practice. As precedent [demonstrated]: an earlier programme evidence manifest was confirmed in Bitcoin block 979115, and its proof verifies by the procedure above (precedent manifest and proof shipped in the evidence bundle as `p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json` and its `.ots`; hashes recorded in Annex P-30). That precedent belongs to that manifest. It does not transfer to any other anchor — in particular not to this paper's own demonstration anchor (Annex P-30), whose status is PENDING and is reported as such in Section 7.2.
+The mechanism completes in practice. As precedent [demonstrated]: an earlier programme evidence manifest was confirmed in Bitcoin block [979115](https://mempool.space/block/979115), and its proof verifies by the procedure above (precedent manifest and proof shipped in the evidence bundle as `p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json` and its `.ots`; hashes recorded in Annex P-30). That precedent belongs to that manifest. It does not transfer to any other anchor — in particular not to this paper's own demonstration anchor (Annex P-30), which has since confirmed in Bitcoin block [979218](https://mempool.space/block/979218), as reported in Section 7.2.
 
 ### 6.2 What an anchor proves
 
@@ -245,9 +245,9 @@ This section summarises the Proof Annex (Appendix A) in the body, so a reader wh
 ### 7.1 Annex P-29 — Seal, open, verify: PASS
 
 A synthetic seed-backup document (1,206 bytes) was sealed under the wired sealing service (VAULT, threshold backend, real ML-KEM-768 + HQC-192), opened back byte-identically, and verified from its Passport log both in-process and operator-absent from an exported bundle in a separate process [demonstrated — Annex P-29]. The run passed 8 of 8 steps on its first run. The in-process verifier's verdict was **VERIFIED-LOCAL**, with labels **UNANCHORED** and **LOCAL LOG** carried, not hidden; one verifier step (V-11) was recorded NOT-EVALUATED. The standalone bundle verifier returned verdict **VERIFIED**, with evidence grade LOCAL-LOG-SIMULATED-CUSTODIANS and its warnings recorded verbatim in the run log — unauthenticated caller-supplied keys, an unsigned registry, and no anchors supplied. The claim covers exactly that configuration, and nothing wider.
-### 7.2 Annex P-30 — Bitcoin anchor: PENDING
+### 7.2 Annex P-30 — Bitcoin anchor: CONFIRMED (block 979218)
 
-The Passport checkpoint from Annex P-29 — a single-entry batch, so the Merkle root equals the seal entry's hash — was packaged into an anchor manifest built with the tree's own Merkle code, and the manifest was stamped with OpenTimestamps on 8 December 2026, submitting to three calendar pools (four calendar endpoints) [demonstrated — Annex P-30]. Verification and upgrade both report, per calendar, "Pending confirmation in Bitcoin blockchain." The proof contains exactly four pending attestations and **no Bitcoin block-header attestation; no block height is claimed for Annex P-30**, and its correct label until an upgrade succeeds is calendar-attested / Bitcoin-pending. The earlier, separate precedent anchor confirmed in Bitcoin block 979115 (Section 6.1) shows the mechanism completes; it is not Annex P-30's result, and Annex P-30 does not inherit it.
+The Passport checkpoint from Annex P-29 — a single-entry batch, so the Merkle root equals the seal entry's hash — was packaged into an anchor manifest built with the tree's own Merkle code, and the manifest was stamped with OpenTimestamps on 8 December 2026, submitting to three calendar pools (four calendar endpoints) [demonstrated — Annex P-30]. At first verification the proof held exactly four pending attestations and no Bitcoin block-header attestation. On upgrade later on 8 December 2026 the bob calendar branch completed to a Bitcoin block-header attestation: **Annex P-30 is confirmed in Bitcoin block [979218](https://mempool.space/block/979218)** (block time 2026-12-08 00:29:06 UTC), in anchoring transaction [696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb), and the proof's computed merkle root matches the block's. The other three calendar branches remain pending in the upgraded proof; one completed attestation is sufficient, and no more is claimed. The earlier, separate precedent anchor confirmed in Bitcoin block [979115](https://mempool.space/block/979115) (Section 6.1) remains a distinct anchor for a distinct manifest; Annex P-30's confirmation is its own and does not rest on it.
 
 ### 7.3 Annex P-31 — Migration by re-wrap: PASS, epoch rotation only
 
@@ -374,7 +374,7 @@ Adoption is defensible only when **every** item in the one canonical gate list i
 
 The Proof Annex establishes less than a casual reading of its pass results suggests. The demonstrations ran on the reference build, on one machine, with simulated custodians — the backend's own label, carried through unchanged, is SIMULATED CUSTODIANS; the checkpoint countersignature is a simulated multisignature; the Passport logs in the seal, migration, and failure proofs are local and unanchored; verifier step V-11 is NOT-EVALUATED; burn authorisation is the in-process simulated-curator procedure, graded PROCEDURE-ONLY. It demonstrates the specified lifecycle in that configuration: a synthetic seed backup sealed, opened byte-identically, and verified; an epoch rotation re-wrapping the header with the payload ciphertext byte-identical — no primitive swap demonstrated, because the current tree does not support one; failure under insufficient quorum, tampering, and post-burn opening through the service; and Section 9.3's two disclosures. It does not demonstrate distributed custody, hardware-backed keys, independent governance, or security against a compromised host, because none was present.
 
-The paper's own demonstration anchor is still pending: Annex P-30 is PENDING — calendar-attested, no block yet — and must never be described as confirmed; it does not inherit the separate precedent anchor in Bitcoin block 979115 (precedent manifest and proof shipped in the evidence bundle; see Annex P-30). Annex P-33's measurements came from one shared virtual machine (AMD EPYC 9D25, 4 vCPU, lightly loaded): the constant 10,495-byte envelope overhead is a construction fact, but the latencies (medians 16.8 ms seal, 25.7 ms open, 42.0 ms re-wrap) measure that machine in that run and are not platform guarantees.
+The paper's own demonstration anchor has confirmed since first writing: Annex P-30 is confirmed in Bitcoin block [979218](https://mempool.space/block/979218) (anchoring transaction [696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb)); it does not inherit the separate precedent anchor in Bitcoin block [979115](https://mempool.space/block/979115) (precedent manifest and proof shipped in the evidence bundle; see Annex P-30). Annex P-33's measurements came from one shared virtual machine (AMD EPYC 9D25, 4 vCPU, lightly loaded): the constant 10,495-byte envelope overhead is a construction fact, but the latencies (medians 16.8 ms seal, 25.7 ms open, 42.0 ms re-wrap) measure that machine in that run and are not platform guarantees.
 
 Finally, the authorship discount, stated by the authors. Problem statement, horizons, tier mapping, and solution are all the vendor's. What would retire the discount: an independent review by named external reviewers, answering Section 9.2 and published in full; published negative results, including Section 9.3's defect and Section 9.1's concessions, falsifiable claims a sceptic can check and the authors can lose on; and a credible exit — an open envelope format and permissively licensed reference opener. Until those exist, the discounted weight is the correct one.
 
@@ -405,7 +405,7 @@ Every primitive used in this paper is established, in several cases decades old 
 ## 11. Conclusion
 
 For the reduced-premise set only — operators who must hold digital, replicated backups of seed-equivalent material or root signing keys, with secrecy horizons plausibly exceeding twenty years [estimate — horizon], compromise total and irreversible, and who today rely on quantum-vulnerable wrapping or password-derived keys — a present-day exposure exists. Copies can be harvested now, undetectably, and opened later by a future CRQC; password-derived copies can be opened now, classically, as the LastPass record shows. That exposure justifies migration on precautionary grounds, without any claim about when a CRQC will arrive.
-The migration available *today* is AES-256 with offline, threshold-held random keys — sufficient against the harvest for the copies an operator controls. A diversified post-quantum envelope with header-only re-wrap becomes the recommendation only once it is independently reviewed and production-ready; as of this paper it is neither. What was executed (Annex P-29 to P-33) supports the lifecycle claims at demonstration scale: seal, open, and verification passed (Annex P-29); epoch rotation completed with a byte-identical payload and no primitive swap (Annex P-31); failure behaviour was as required, with the A09b prior-copy limit confirmed and a post-burn reconstruction defect found by the failure proofs, fixed, and re-proved (Annex P-32); the demonstration anchor remains PENDING (Annex P-30); and the measured cost is a constant 10,495-byte envelope overhead with tens-of-milliseconds operations at seed-backup scale on the benchmark machine (Annex P-33). No more than that is claimed, and summaries that claim more misquote this paper.
+The migration available *today* is AES-256 with offline, threshold-held random keys — sufficient against the harvest for the copies an operator controls. A diversified post-quantum envelope with header-only re-wrap becomes the recommendation only once it is independently reviewed and production-ready; as of this paper it is neither. What was executed (Annex P-29 to P-33) supports the lifecycle claims at demonstration scale: seal, open, and verification passed (Annex P-29); epoch rotation completed with a byte-identical payload and no primitive swap (Annex P-31); failure behaviour was as required, with the A09b prior-copy limit confirmed and a post-burn reconstruction defect found by the failure proofs, fixed, and re-proved (Annex P-32); the demonstration anchor is confirmed in Bitcoin block 979218 (Annex P-30); and the measured cost is a constant 10,495-byte envelope overhead with tens-of-milliseconds operations at seed-backup scale on the benchmark machine (Annex P-33). No more than that is claimed, and summaries that claim more misquote this paper.
 The open gates are restated as commitments: independent cryptographic review of the combiner, engaged and published; anchoring of the Annex P-30 class completing routinely; succession, quorum-loss, and vendor-exit recovery demonstrated rather than designed; and an open envelope format with a permissively licensed reference opener, so trusting this paper never requires trusting its authors' company to survive. The archive problem will still be there when those gates are met — it predates this system, is independent of any protocol change, and survives the removal of every product reference in this paper. 
 
 
@@ -825,8 +825,11 @@ EXIT_CODE: 0
 
 ### P-30 — Bitcoin anchor proof (OpenTimestamps)
 
-**Result: PENDING — proof created and submitted; Bitcoin block
-confirmation has NOT happened and is NOT claimed.**
+**Result: CONFIRMED — proof created and submitted
+2026-12-08T00:05:59Z; upgraded the same day to a Bitcoin
+block-header attestation: Bitcoin block [979218](https://mempool.space/block/979218)
+(block time 2026-12-08 00:29:06 UTC), anchoring transaction
+[696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb).**
 
 **Claim.** The P-29 Passport checkpoint (Merkle root, SHA-384:
 `d00ced0a6ffa28064dac8fbd8cdd77e0494d86b9a0fc03d0a0f1a77836384ceb0f23b25169098e608084768c304f4042`
@@ -860,22 +863,32 @@ Tooling: `ots` v0.8.0 (opentimestamps-client 0.8.0, opentimestamps
 - Manifest SHA-256 (the hash OpenTimestamps commits):
   `4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a`;
   `ots info` independently reports the same file hash.
-- `.ots` SHA-256:
-  `d2a0e822f167418e92476d08508d8c8c5bcda5778233ea20a3d40d73b071f6d0`
-  (805 B).
-- State: exactly **4 `PendingAttestation`s** (calendars
-  `alice.btc.calendar.opentimestamps.org`,
+- `.ots` SHA-256 (upgraded proof, as now bundled):
+  `cbdb5b992691dfeee14b99b47f7de3b535d6eb8e51d1546218c2dc2a8dbf4b89`
+  (1,772 B). The original pending proof was 805 B, SHA-256
+  `d2a0e822f167418e92476d08508d8c8c5bcda5778233ea20a3d40d73b071f6d0`.
+- State at submission: exactly **4 `PendingAttestation`s**
+  (calendars `alice.btc.calendar.opentimestamps.org`,
   `bob.btc.calendar.opentimestamps.org`,
   `btc.calendar.catallaxy.com`,
-  `finney.calendar.eternitywall.com`); **no
-  BitcoinBlockHeaderAttestation is present in the proof.**
+  `finney.calendar.eternitywall.com`); no
+  BitcoinBlockHeaderAttestation was present at that time.
+- State after the 2026-12-08 upgrade (the bundled proof): the bob
+  branch carries a `BitcoinBlockHeaderAttestation` at height
+  **979218** — block [979218](https://mempool.space/block/979218), block merkle root
+  `4e8ef3692b6beba11a5b95a27a411105c26ce4080f63ca30ae75eb3db1d24bb7`
+  (matching the block's published merkle root), anchoring
+  transaction [696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb).
+  The alice, catallaxy and finney branches remain
+  `PendingAttestation`; one completed attestation is sufficient.
 - Precedent (a different, earlier proof, **not** this anchor): the
-  tree's precedent anchor was confirmed in **Bitcoin block 979115**.
-  This track's proof does not inherit that confirmation.
+  tree's precedent anchor was confirmed in **Bitcoin block
+  [979115](https://mempool.space/block/979115)**. This track's proof does not inherit that
+  confirmation; its block-979218 confirmation above is its own.
 
-**Reader's future verification command.** Once the calendars have
-aggregated the submission into a Bitcoin block (typically a few
-hours after submission):
+**Reader's verification.** The calendars aggregated the submission
+into Bitcoin block 979218, and the bundled proof has already been
+upgraded; a reader verifies it with:
 
 ```sh
 cd evidence/p30-anchor
@@ -887,8 +900,11 @@ sha256sum ANCHOR-MANIFEST.json
 # must equal 4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a
 ```
 
-Until that `ots verify` succeeds, the correct label is
-**calendar-attested / Bitcoin-pending**.
+The correct label is now **Bitcoin-confirmed (block 979218)**;
+before the upgrade it was calendar-attested / Bitcoin-pending, and
+the run log below records that earlier state. The confirmation can
+also be inspected directly on a public block explorer: block
+[979218](https://mempool.space/block/979218), anchoring transaction [696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb).
 
 **Bundled artefacts (SHA-256).**
 
@@ -897,22 +913,181 @@ Until that `ots verify` succeeds, the correct label is
 | `p30-anchor/track30_build_anchor_manifest.py` | 7,225 | `18931cda461a6d74b03976fa4a663181a9f95c28781c20499bab6e75b94ffa44` |
 | `p30-anchor/output.log` | 11,178 | `440aec993a54364acbcb40d563845b2c9b21d18b251a9b0142c4d627bec39f1c` |
 | `p30-anchor/ANCHOR-MANIFEST.json` | 3,396 | `4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a` |
-| `p30-anchor/ANCHOR-MANIFEST.json.ots` | 805 | `d2a0e822f167418e92476d08508d8c8c5bcda5778233ea20a3d40d73b071f6d0` |
+| `p30-anchor/ANCHOR-MANIFEST.json.ots` | 1,772 | `cbdb5b992691dfeee14b99b47f7de3b535d6eb8e51d1546218c2dc2a8dbf4b89` |
+| `p30-anchor/upgrade-verify.log` | 7,521 | `e3b29bc768c55d169642c3ac54e30da1ee89425dbecdf4679a21fd84c4246b7f` |
 
 **Precedent artefacts (shipped, RF-2).** The separate precedent anchor
 cited in the paper (Section 6.1) — an earlier programme evidence
-manifest confirmed in **Bitcoin block 979115** — is shipped in this
+manifest confirmed in **Bitcoin block [979115](https://mempool.space/block/979115)** — is shipped in this
 bundle so the claim is checkable from the paper plus bundle alone.
 Parsing the `.ots` with the OpenTimestamps library shows a
 `BitcoinBlockHeaderAttestation` at height **979115**, and the proof's
 file hash equals the precedent manifest's SHA-256 below. This
 precedent belongs to that manifest only; the P-30 anchor above
-remains **PENDING** and does not inherit it.
+has since confirmed in its own right (Bitcoin block [979218](https://mempool.space/block/979218))
+and does not inherit this precedent.
 
 | Bundle path | Bytes | SHA-256 |
 |---|---:|---|
 | `p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json` | 711 | `0ebeb56c4edd38cb153e18bdd879da7cd0a7f15e9a1265269448251124853585` |
 | `p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json.ots` | 1,980 | `5020b43b3f255913032d14f0ec6b3b01241294763926cc2d6cb3171427affb38` |
+
+#### Post-upgrade record — `p30-anchor/upgrade-verify.log` (SHA-256 `e3b29bc768c55d169642c3ac54e30da1ee89425dbecdf4679a21fd84c4246b7f`)
+
+The upgrade and verification recorded above, in full:
+
+```text
+=== P-30 UPGRADE AND VERIFICATION — 2026-12-08 (post-submission) ===
+
+Original submission: 2026-12-08T00:05:59Z (see output.log).
+Original pending proof: 805 B, SHA-256 d2a0e822f167418e92476d08508d8c8c5bcda5778233ea20a3d40d73b071f6d0, 4 PendingAttestations, no Bitcoin attestation.
+
+--- ots upgrade (calendar https://bob.btc.calendar.opentimestamps.org) ---
+Got 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org
+Success! Timestamp complete
+(A whole-proof upgrade attempt against all four calendars aborted on a dropped connection from one calendar; the per-calendar upgrade against bob completed the bob branch. The alice, catallaxy and finney branches remain PendingAttestation in the upgraded proof; one Bitcoin attestation is sufficient.)
+
+--- sha256sum (after upgrade) ---
+4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a  ANCHOR-MANIFEST.json
+cbdb5b992691dfeee14b99b47f7de3b535d6eb8e51d1546218c2dc2a8dbf4b89  ANCHOR-MANIFEST.json.ots
+
+--- ots info ANCHOR-MANIFEST.json.ots (full decode, upgraded proof) ---
+File sha256 hash: 4c2a395d2757632ed5540da8818066cd9436a8841de28d9db684f87b5261399a
+Timestamp:
+append 7e8a93ceb8810b20b7e5b4420c21df6d
+sha256
+ -> append 5f3b00c2eacadedf
+    sha256
+    append deba264edd8036545ad45b9cdcc48611
+    sha256
+    prepend b95c273b5a4e23c1710d8e28047dbee8ef81e3f7885ebdc6f3b8bd05195b4a63
+    sha256
+    append 2507919a49d6b0b35cad3d0a2c1c8254cc556b842dc2bd4803abe0dc2cf517db
+    sha256
+    append a574b6b7ca8e15821b61fb2b3357bfa58276f1700ae245a4b6731a9a99423c68
+    sha256
+    prepend 6b1749eb
+    append 42c86d309fd4d366
+    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')
+    sha256
+    append bdee3854a98396959134de0d167b18ad98c53354fb4f85b8a61f3da2f84ec7a0
+    sha256
+    prepend c51edb18450588f809753537dd0db121b2420c6cd1cd2fe21c4fe29707ae0917
+    sha256
+    append e48b800218193b8ef2dc7e43da7fa5c9059301fdf8342fecf31fa30b85e68784
+    sha256
+    append efa707e70a475966dbd3d83532f97c8a0cf8a76c35ec776bb2d58dbd49434366
+    sha256
+    append ec0c38ad5072faf423a1ea51203396ba7016b017af1d6f31c6a87d0bef0ffd68
+    sha256
+    append 9c47e7009500842cbf34672a3f4b59d1eb7a9b91cfb062fa4c9ecf90e51fb07b
+    sha256
+    prepend 24800bf4ded56f432808f084927c311438cde75619124c7dd297a64a919b545c
+    sha256
+    prepend 9e1b51b905c8dfd8b073ef5c37dfbc7cadd5bde4dc340790922b617ee4719f8e
+    sha256
+    append 46144429d68bcfa8964f8bdf535c0feb5572e42ec0359bab70fd97069a506146
+    sha256
+    prepend b0987236f323490937a024a3fb13f17f6481a2d34ab0dc1fb14f4b7fa838d1b4
+    sha256
+    append 3248d7c9c5d11e7ccdaa2e0b3ecb2c1f410ba5ca459990eed0ae1679ec8e2617
+    sha256
+    prepend 01000000012662bc40186a9b6962f27a488af3fece403fd86c4314f840152bb54b4fbc47060000000000feffffff02dc3c0000000000001600147d2361da0de4096762db963ff6eb15a7e94b34fa0000000000000000226a20
+    append 11f10e00
+    # Transaction id 696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb
+    sha256
+    sha256
+    prepend 0e7c9ab1e2e6f0d7d6c826ce9dc23ebd8cbdeb3e828b90a1f6b27322150b7a01
+    sha256
+    sha256
+    append bb0785e27071708e622f3ebc1b16508d424b0d545a95e0e93cbcf0a68092fff2
+    sha256
+    sha256
+    append 7a403d70090d5057947b6eb1274d6ce45dd35d79812861871d71f769871865c0
+    sha256
+    sha256
+    prepend d536f1813ac45715315ad93db9888afa8cd2d38f78c9867dd9d667f1e891b5f1
+    sha256
+    sha256
+    prepend 2cbbaf6c7bdf97de417ef72939a8585c5c86012f51dbda61864fe07599e5ed54
+    sha256
+    sha256
+    append 158d3d5f5569df951cf2030b31bdcbda4d4d34fa6493bb4030598c909b92c6a0
+    sha256
+    sha256
+    append 1d9fb53b3f066ee7d5d55df6c2b721704c229b25788ab51b06f832489675aa75
+    sha256
+    sha256
+    prepend 467731d9597ed1d67668510d71474dcf3a6e8e935624c2ab058794929f618293
+    sha256
+    sha256
+    prepend f99c0bb094e7d2bb0f689ebf57af2055889884df2d3623bc80722366ebbd9a1e
+    sha256
+    sha256
+    append 30f4c8dec729613290829853acf8d094ab27804005ab286c161e7e61e6a5270f
+    sha256
+    sha256
+    append a4d667b899ed4b53c59766358381dbaaa4379388de732029e3b9efd6da0ce127
+    sha256
+    sha256
+    append 350fea67c0a693ee464e556a851f78ae39852fab961739aa70d78905f3f9472e
+    sha256
+    sha256
+    append 3dde0616fd6f642dfdd85100bd2545a58644a95594b68b3535f3f10d43b7125a
+    sha256
+    sha256
+    verify BitcoinBlockHeaderAttestation(979218)
+    # Bitcoin block merkle root 4e8ef3692b6beba11a5b95a27a411105c26ce4080f63ca30ae75eb3db1d24bb7
+ -> append 977f358ab3ff785b2009fbc8c0d77327
+    sha256
+    append 601f21bec8eb83f7fe15e86f470717f796a2991ef4d59b1be483573385698686
+    sha256
+    append 464910eb57822ecaf53ed75eba093f0c3d69e0b7db38109a83a6522e5e201dab
+    sha256
+    prepend 6b1749ea
+    append e0f2b5294a0d6e7d
+    verify PendingAttestation('https://btc.calendar.catallaxy.com')
+ -> append aeef9ae46e8c49f7
+    sha256
+    append cf09399ac8f73586131e636ce26330c74c2f6e77742d8aa864d7ab155ce787a8
+    sha256
+    append 335beeab8762c515f009fc92447592cf
+    sha256
+    prepend b91e4c6b2f58e7e8a785be55c364cacacd9517cd22688b274ae9cb265ac77e9a
+    sha256
+    prepend 6b1749ea
+    append 83bfc799f3a5325d
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+ -> append dc6d340979d7df075930808f6cd3e4e5
+    sha256
+    append 7b8e21b4bbbd5dec029eac3b4fccfc9d9d943cfdab927e55b73d939f89df3e41
+    sha256
+    append e9b751ff6fb577146751fd603bf55845ead50a7c8c6e3655601ac8925a89b8a2
+    sha256
+    append 7c9ece425c08be37ecbb155f7d0bfd3e47ea983203eeb87a759955e65c780c86
+    sha256
+    prepend 6b1749eb
+    append f6ee7b8ac1f78129
+    verify PendingAttestation('https://finney.calendar.eternitywall.com')
+
+
+--- Independent cross-check against the Bitcoin blockchain (mempool.space API, fetched 2026-12-08 ~03:17-03:19 UTC) ---
+GET https://mempool.space/api/block-height/979218
+00000000000000000001307bb8fc4984f36c51a2839f57e6783bac8bafe4d836
+
+GET https://mempool.space/api/block/00000000000000000001307bb8fc4984f36c51a2839f57e6783bac8bafe4d836
+{"id":"00000000000000000001307bb8fc4984f36c51a2839f57e6783bac8bafe4d836","height":979218,"timestamp":1796689746,"tx_count":7213,"merkle_root":"4e8ef3692b6beba11a5b95a27a411105c26ce4080f63ca30ae75eb3db1d24bb7","previousblockhash":"0000000000000000000102f7a2660011086afbc5d84f71b0d1c1a9ad63e0d38a"}
+Block time 1796689746 = 2026-12-08 00:29:06 UTC.
+The block's merkle_root 4e8ef3692b6beba11a5b95a27a411105c26ce4080f63ca30ae75eb3db1d24bb7 equals the merkle root the upgraded proof's BitcoinBlockHeaderAttestation(979218) path computes (see ots info decode above).
+
+GET https://mempool.space/api/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb
+{"txid":"696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb","status":{"confirmed":true,"block_height":979218,"block_hash":"00000000000000000001307bb8fc4984f36c51a2839f57e6783bac8bafe4d836","block_time":1796689746}, ... vout[1] = OP_RETURN OP_PUSHBYTES_32 909c40cbe5db30504004e1f4f47708c1da90a85697c38ba8357c2dcf71bc8b7e ...}
+The anchoring transaction id was recovered from the proof itself: walking the upgraded proof's operation path, the value after the transaction-template append/prepend steps and the double SHA-256 is this txid; the explorer record confirms it is in block 979218 and carries an OP_RETURN output.
+
+CONCLUSION: Annex P-30 anchor is CONFIRMED in Bitcoin block 979218 (2026-12-08 00:29:06 UTC), anchoring transaction 696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb.
+Block: https://mempool.space/block/979218
+Tx:    https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb
+```
 
 #### Full raw output — P-30 run log (`p30-anchor/output.log`, SHA-256 `440aec993a54364acbcb40d563845b2c9b21d18b251a9b0142c4d627bec39f1c`)
 
@@ -2327,8 +2502,8 @@ therefore **can**:
 
 - verify the SHA-256 of every bundled artefact against the values
   in this annex (hash recomputation needs only standard tools);
-- verify the P-30 OpenTimestamps proof with `ots upgrade` /
-  `ots verify` once the calendars' Bitcoin attestation lands, and
+- verify the P-30 OpenTimestamps proof with `ots verify`
+  (its Bitcoin attestation landed in Bitcoin block 979218), and
   inspect it at any time with `ots info`;
 - inspect the envelope and Passport-log structure from the bundled
   samples (`p29-seal/`, `p31-migration/`) against the format
@@ -2346,8 +2521,8 @@ not make the system itself reproducible by third parties.
 Carried-through labels (the tree's own, unchanged by any proof
 here): SIMULATED CUSTODIANS; simulated 5-of-9 ML-DSA-65 checkpoint
 multisignature; Passport logs are LOCAL and, in P-29/P-31/P-32,
-UNANCHORED (P-30 anchors the P-29 log's manifest, pending Bitcoin
-confirmation as stated); burn authorisation in P-31/P-32 is the
+UNANCHORED (P-30 anchors the P-29 log's manifest; that anchor is
+confirmed in Bitcoin block 979218, as stated); burn authorisation in P-31/P-32 is the
 tree's in-process simulated-curator procedure (evidence grade
 PROCEDURE-ONLY). No proof in this annex upgrades any of these
 labels.

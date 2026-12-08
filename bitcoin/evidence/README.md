@@ -52,11 +52,12 @@ evidence/
       keys.json                         — simulated demo custodian keys
       registry.json                     — registry view used by the verifier
       envelope-c90b265c07c94fd0.bin     — bundle copy of the envelope
-  p30-anchor/                   — P-30: Bitcoin anchor proof (PENDING)
+  p30-anchor/                   — P-30: Bitcoin anchor proof (CONFIRMED, block 979218)
     track30_build_anchor_manifest.py    — executed manifest builder
     output.log                          — full raw run output (Steps 1–10)
     ANCHOR-MANIFEST.json                — the stamped manifest
-    ANCHOR-MANIFEST.json.ots            — OpenTimestamps proof (pending)
+    ANCHOR-MANIFEST.json.ots            — OpenTimestamps proof (upgraded; Bitcoin attestation, block 979218)
+    upgrade-verify.log                  — upgrade + verification record (2026-12-08)
     PRECEDENT-979115-ANCHOR-MANIFEST.json     — precedent manifest (earlier run)
     PRECEDENT-979115-ANCHOR-MANIFEST.json.ots — precedent proof, confirmed in Bitcoin block 979115
   p31-migration/                — P-31: migration (re-wrap) proof
@@ -113,27 +114,29 @@ private code — see "Reproducibility limits" in the Proof Annex.
 
 ### P-30 anchor check with OpenTimestamps
 
-The `.ots` proof was submitted on 2026-12-08 and is **PENDING** — it
-carries four calendar `PendingAttestation`s and no Bitcoin block
-attestation yet. To complete and check it later, with the
-OpenTimestamps client (`ots`, opentimestamps-client) installed:
+The `.ots` proof was submitted on 2026-12-08 and was upgraded the
+same day: it is **CONFIRMED** in Bitcoin block
+[979218](https://mempool.space/block/979218) (block time
+2026-12-08 00:29:06 UTC), anchoring transaction
+[696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb).
+One calendar branch (bob) carries the Bitcoin block-header
+attestation; the other three remain `PendingAttestation`. The full
+upgrade and verification record is in `upgrade-verify.log`. To check
+it, with the OpenTimestamps client (`ots`, opentimestamps-client)
+installed:
 
 ```sh
 cd p30-anchor
-ots upgrade ANCHOR-MANIFEST.json.ots
-# fetches the Bitcoin block attestation from the calendars and
-# rewrites the .ots in place (it grows; a .ots.bak backup is written)
 ots verify -f ANCHOR-MANIFEST.json ANCHOR-MANIFEST.json.ots
-# success prints "Success! Bitcoin block <height> attests existence
-# as of <unix time>"
+# success prints "Success! Bitcoin block 979218 attests existence
+# as of 1796689746"
 ots info ANCHOR-MANIFEST.json.ots
-# inspect the proof tree at any time (works while still pending)
+# inspect the proof tree at any time
 ```
 
-Until `ots verify` succeeds as above, the correct label for the
-anchor is **calendar-attested / Bitcoin-pending**. Do not treat the
-precedent anchor confirmed in Bitcoin block 979115 (a different,
-earlier proof, described in the annex) as confirmation of this one.
+Do not treat the precedent anchor confirmed in Bitcoin block 979115
+(a different, earlier proof, described in the annex) as confirmation
+of this one; the P-30 confirmation above is its own.
 
 ### Precedent anchor (block 979115) check
 
@@ -147,7 +150,7 @@ The `.ots` contains a Bitcoin block-header attestation at height
 `ots verify -f PRECEDENT-979115-ANCHOR-MANIFEST.json PRECEDENT-979115-ANCHOR-MANIFEST.json.ots`
 checks it against a Bitcoin block source. This precedent belongs to
 that earlier manifest only; it does not transfer to the P-30 anchor
-above, which remains PENDING.
+above, which has since confirmed in its own right (block 979218).
 
 ### Envelope / Passport structure (P-29, P-31)
 
