@@ -1,0 +1,21 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "3.0.14",
+      "slot": 0
+    },
+    "value": {
+      "data": [
+        "AgAAAP2HVaBq/dpZFklTBYNA96vUxZvZnaygP5Yff2gyzZup",
+        "base64"
+      ],
+      "executable": true,
+      "lamports": 1141440,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "rentEpoch": 0,
+      "space": 36
+    }
+  },
+  "id": 3
+}

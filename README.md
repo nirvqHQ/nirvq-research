@@ -17,6 +17,7 @@ source repository is private; everything here is designed to be checked
 | *Sealing Ethereum's Long-Lived Secrets* — post-quantum archive protection for validator, staking and custody infrastructure, without a protocol change | Published here | [`ethereum/`](ethereum/) |
 | *Sealing Bitcoin's Long-Lived Secrets* — post-quantum archive protection for Bitcoin operators' seed backups, signing keys and recovery material, without a protocol change | Published here | [`bitcoin/`](bitcoin/) |
 | *Sealing the Bank Archive* — post-quantum protection for banking's long-lived records: key-ceremony archives, retained KYC and core-banking records | Published here | [`banking/`](banking/) |
+| *Sealing Solana's Long-Lived Secrets* — post-quantum archive protection for validator, staking, protocol and custody infrastructure, without a protocol change | Published here | [`solana/`](solana/) |
 
 ## Status — read this first
 
@@ -79,6 +80,20 @@ sha256sum -c BUNDLE-SHA256-MANIFEST.txt
 envelopes and payloads, the Proof-B and repro databases, the two `.ots`
 proofs) and the paper's PDF are added by a separate upload step. Until
 they land, their manifest lines cannot yet verify.
+
+**Solana paper:** its bundle ships a single manifest file, like the
+Ethereum and Banking bundles:
+
+```sh
+cd solana/evidence
+sha256sum -c BUNDLE-SHA256-MANIFEST.txt
+# expect: all 85 entries OK
+```
+
+*Publication note:* the Solana bundle's binary artefacts (the sealed
+envelopes, the Proof-B and wired-store databases) and the paper's PDF
+are added by a separate upload step. Until they land, their manifest
+lines cannot yet verify.
 
 ### (b) Timestamp anchoring
 
@@ -148,6 +163,19 @@ decoded verification output of that precedent check
 The two `.ots` proofs are binary artefacts added by the separate upload
 step.
 
+**Solana paper:** its anchoring demonstration (Proof E) is **EXECUTED on
+Solana devnet** — a public test network whose SOL is valueless. The Memo
+transaction carrying the Passport root was broadcast via public devnet
+RPC and recorded at `finalized` commitment: signature
+`4kwhHob5AshLfA54dvR7SkFqxh26FLaNrYhbxN5StGYshnbtAfhrq8m8aivRCGFrTr7YCSpMFc1qzhB4eNZ8Dps7`,
+slot 530683591, fee 5,000 lamports — checkable on the public explorer at
+[explorer.solana.com](https://explorer.solana.com/tx/4kwhHob5AshLfA54dvR7SkFqxh26FLaNrYhbxN5StGYshnbtAfhrq8m8aivRCGFrTr7YCSpMFc1qzhB4eNZ8Dps7?cluster=devnet),
+and the full RPC record ships in
+[`solana/evidence/proof-e/devnet/devnet_anchor_result.json`](solana/evidence/proof-e/devnet/devnet_anchor_result.json).
+Mainnet anchoring was not performed. The long-horizon anchor remains
+Bitcoin/OpenTimestamps; the block-979115 precedent above belongs to an
+earlier, different manifest and does not transfer to this paper.
+
 ### (c) What the labels mean
 
 - **Asserted — not independently checkable:** results cited from internal
@@ -178,6 +206,10 @@ banking/
   NIRVQ-BANKING-PAPER.md      — the paper, 40 pages (PDF added by separate upload)
   PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (Proofs A–E)
   evidence/                   — the Proof A–E evidence bundle (64 hashed artefacts)
+solana/
+  NIRVQ-SOLANA-PAPER.md       — the paper, 56 pages (PDF added by separate upload)
+  PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (Proofs A–E)
+  evidence/                   — the Proof A–E evidence bundle (85 hashed artefacts)
 ```
 
 © 2026 NIRVQ

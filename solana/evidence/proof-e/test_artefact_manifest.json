@@ -1,0 +1,8 @@
+{
+  "artefact_type": "TEST-ONLY throwaway keypair backup manifest (synthetic, no real funds/keys)",
+  "backup_format": "manifest-only; secret key bytes are NOT in this artefact",
+  "backup_of_pubkey": "EujCHnhh8v5aRUGRNkUgDbwS4nNt4hZnbrtGbmBYK5jN",
+  "created_utc": "2026-12-08T02:47:08Z",
+  "passport_style_chain_head_placeholder": "seal->rewrap->burn test chain, synthetic",
+  "programme": "NIRVQ Solana paper - Proof E anchoring demonstration"
+}

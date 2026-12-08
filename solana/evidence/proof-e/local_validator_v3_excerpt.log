@@ -1,0 +1,59 @@
+[2026-12-08T02:57:10.109544794Z INFO  solana_test_validator] agave-validator 3.0.14 (src:f516a892; feat:3604001754, client:Agave)
+[2026-12-08T02:57:10.109614188Z INFO  solana_test_validator] Starting validator with: ArgsOs {
+        inner: [
+            "./solana-release/bin/solana-test-validator",
+            "--bpf-program",
+            "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+            "/home/hatch/workspace/.agave-scratch/memo_v3.so",
+            "--ledger",
+            "/home/hatch/workspace/.agave-scratch/ledger",
+            "--reset",
+            "--bind-address",
+            "127.0.0.1",
+            "--rpc-port",
+            "8899",
+            "--faucet-port",
+            "9900",
+        ],
+    }
+[2026-12-08T02:57:10.109651514Z WARN  solana_perf] CUDA is disabled
+[2026-12-08T02:57:10.109673387Z INFO  solana_perf] AVX detected
+[2026-12-08T02:57:10.109678104Z INFO  solana_perf] AVX2 detected
+[2026-12-08T02:57:10.110618963Z INFO  solana_faucet::faucet] Faucet started. Listening on: 0.0.0.0:9900
+[2026-12-08T02:57:10.110658212Z INFO  solana_faucet::faucet] Faucet account address: 9TrUUfbrzE5ghFnqN7BbJMqgF8VEzyFSoJ372Prk8h12
+[2026-12-08T02:57:10.111459042Z INFO  solana_test_validator] Feature for mustRekeyVm2QHYB3JPefBiU4BY3Z6JkW2k3Scw5GWP deactivated
+[2026-12-08T02:57:10.113777285Z INFO  agave_validator::admin_rpc_service] started admin rpc service!
+[2026-12-08T02:57:10.116776948Z ERROR solana_ledger::blockstore] Unable to increase the maximum open file descriptor limit to 1000000 from 4096
+[2026-12-08T02:57:10.116807434Z INFO  solana_ledger::blockstore] Maximum open file descriptors: 4096
+[2026-12-08T02:57:10.116813303Z INFO  solana_ledger::blockstore] Opening blockstore at "/home/hatch/workspace/.agave-scratch/ledger/rocksdb"
+[2026-12-08T02:57:10.117220713Z WARN  solana_ledger::blockstore_db] Unable to detect Rocks columns: Error { message: "IO error: No such file or directory: While opening a file for sequentially reading: /home/hatch/workspace/.agave-scratch/ledger/rocksdb/CURRENT: No such file or directory" }
+[2026-12-08T02:57:11.111538502Z INFO  solana_ledger::blockstore] Opening blockstore done; blockstore open took 994ms
+[2026-12-08T02:57:11.115457753Z INFO  solana_metrics::metrics] metrics disabled: environment variable not found
+[2026-12-08T02:57:11.115622049Z INFO  solana_metrics::metrics] datapoint: shred_insert_is_full slot=0i total_time_ms=0i last_index=31i num_repaired=0i num_recovered=0i
+[2026-12-08T02:57:11.316501874Z INFO  solana_accounts_db::hardened_unpack] Extracting "/home/hatch/workspace/.agave-scratch/ledger/genesis.tar.bz2"...
+[2026-12-08T02:57:11.316581353Z INFO  agave_io_uring] io_uring NOT supported: Operation not permitted (os error 1)
+[2026-12-08T02:57:11.412240904Z INFO  solana_accounts_db::hardened_unpack] unpacked 1 entries total
+[2026-12-08T02:57:11.412283988Z INFO  solana_accounts_db::hardened_unpack] Extracted "/home/hatch/workspace/.agave-scratch/ledger/genesis.tar.bz2" in 95.751519ms
+[2026-12-08T02:57:11.425640887Z INFO  solana_gossip::node] vortexor_receivers is None
+[2026-12-08T02:57:11.425667557Z INFO  solana_gossip::node] Bound all network sockets as follows: Sockets {
+        gossip: [
+            UdpSocket {
+                addr: 127.0.0.1:8000,
+                fd: 18,
+            },
+        ],
+        ip_echo: Some(
+            TcpListener {
+                addr: 127.0.0.1:8000,
+                fd: 19,
+            },
+        ),
+... [excerpt: faucet / airdrop lines] ...
+            "--faucet-port",
+[2026-12-08T02:57:10.110618963Z INFO  solana_faucet::faucet] Faucet started. Listening on: 0.0.0.0:9900
+[2026-12-08T02:57:10.110658212Z INFO  solana_faucet::faucet] Faucet account address: 9TrUUfbrzE5ghFnqN7BbJMqgF8VEzyFSoJ372Prk8h12
+[2026-12-08T02:57:12.174307033Z INFO  solana_rpc::rpc_service] rpc configuration: JsonRpcConfig { enable_rpc_transaction_history: true, enable_extended_tx_metadata_storage: true, faucet_addr: Some(0.0.0.0:9900), health_check_slot_distance: 0, skip_preflight_health_check: false, rpc_bigtable_config: None, max_multiple_accounts: None, account_indexes: AccountSecondaryIndexes { keys: None, indexes: {} }, rpc_threads: 1, rpc_blocking_threads: 1, rpc_niceness_adj: 0, full_api: true, rpc_scan_and_fix_roots: false, max_request_body_size: None, disable_health_check: true }
+[2026-12-08T02:57:32.656816392Z INFO  solana_faucet::faucet] request_airdrop_transaction: faucet_addr=0.0.0.0:9900 id=AvmMebfrmyMZfPAdvQ1wJRJkbJkknxGRGBWPjSbSdH28 lamports=1000000000 blockhash=4Cru7UsQDKBhZn97ucYtCEoxRWUheYcKnSfoQaKRuzeg
+[2026-12-08T02:57:32.677534868Z INFO  solana_rpc::rpc::rpc_full] request_airdrop_transaction failed: TransactionDataTooLarge(30061)
+[2026-12-08T02:58:44.277563809Z INFO  solana_faucet::faucet] request_airdrop_transaction: faucet_addr=0.0.0.0:9900 id=AvmMebfrmyMZfPAdvQ1wJRJkbJkknxGRGBWPjSbSdH28 lamports=500000000 blockhash=FJ2chA8AvjLtDs6qPAhf88qoPnTg8NYvspZyLf4shTNo
+[2026-12-08T02:58:44.279225258Z INFO  solana_rpc::rpc::rpc_full] request_airdrop_transaction failed: TransactionDataTooLarge(30061)

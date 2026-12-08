@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "feature-set": 3604001754,
+    "solana-core": "3.0.14"
+  },
+  "id": 2
+}

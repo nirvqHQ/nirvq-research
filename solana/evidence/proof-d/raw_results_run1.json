@@ -1,0 +1,2859 @@
+{
+  "environment": {
+    "started_utc": "2026-12-08T02:46:21.653565+00:00",
+    "cpu_model": "AMD EPYC 9D25 126-Core Processor",
+    "nproc": 4,
+    "python_version": "3.12.3",
+    "python_full": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "liboqs_version": "0.16.0",
+    "cryptography_version": "51.0.1",
+    "backend": "RealKemBackend (liboqs, ML-KEM-768 + HQC-3/HQC-192)",
+    "profile": "VAULT",
+    "reps_per_cell": 10,
+    "warmup_per_cell": 2,
+    "timer": "time.perf_counter_ns",
+    "single_threaded": true,
+    "process_state": "warm (2 unrecorded warm-up iterations per operation per size before timing)",
+    "loadavg_at_start": "11.09 4.67 1.90 12/640 4287",
+    "sizes_bytes": [
+      230,
+      256,
+      1024,
+      4096,
+      65536,
+      262144,
+      1048576
+    ],
+    "size_labels": {
+      "230": "solana_keypair_file_sized"
+    },
+    "finished_utc": "2026-12-08T02:46:44.387865+00:00",
+    "loadavg_at_end": "11.90 5.36 2.20 9/581 4530"
+  },
+  "summary": {
+    "230": {
+      "payload_bytes": 230,
+      "label": "solana_keypair_file_sized",
+      "seal": {
+        "n": 10,
+        "median_ms": 26.0432,
+        "min_ms": 21.081,
+        "max_ms": 72.6781,
+        "mean_ms": 36.9255
+      },
+      "envelope_bytes": 10725,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 4563.0435,
+      "open": {
+        "n": 10,
+        "median_ms": 45.7018,
+        "min_ms": 25.522,
+        "max_ms": 65.95,
+        "mean_ms": 46.1246
+      },
+      "rewrap": {
+        "n": 10,
+        "median_ms": 43.5867,
+        "min_ms": 41.3448,
+        "max_ms": 55.705,
+        "mean_ms": 45.0855
+      },
+      "successor_envelope_bytes": 10725,
+      "passport_stub_bytes_in_envelope": 32,
+      "passport_seal_entry_json_bytes": 475,
+      "passport_seal_entry_json_bytes_all": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ]
+    },
+    "256": {
+      "payload_bytes": 256,
+      "label": "",
+      "seal": {
+        "n": 10,
+        "median_ms": 23.6058,
+        "min_ms": 17.8901,
+        "max_ms": 48.3869,
+        "mean_ms": 30.0304
+      },
+      "envelope_bytes": 10751,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 4099.6094,
+      "open": {
+        "n": 10,
+        "median_ms": 31.5921,
+        "min_ms": 25.612,
+        "max_ms": 56.0878,
+        "mean_ms": 36.9057
+      },
+      "rewrap": {
+        "n": 10,
+        "median_ms": 47.6909,
+        "min_ms": 42.711,
+        "max_ms": 71.403,
+        "mean_ms": 53.0155
+      },
+      "successor_envelope_bytes": 10751,
+      "passport_stub_bytes_in_envelope": 32,
+      "passport_seal_entry_json_bytes": 475,
+      "passport_seal_entry_json_bytes_all": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ]
+    },
+    "1024": {
+      "payload_bytes": 1024,
+      "label": "",
+      "seal": {
+        "n": 10,
+        "median_ms": 26.2072,
+        "min_ms": 16.8709,
+        "max_ms": 35.4783,
+        "mean_ms": 24.9536
+      },
+      "envelope_bytes": 11519,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 1024.9023,
+      "open": {
+        "n": 10,
+        "median_ms": 24.8878,
+        "min_ms": 24.6554,
+        "max_ms": 29.9163,
+        "mean_ms": 26.1101
+      },
+      "rewrap": {
+        "n": 10,
+        "median_ms": 86.1574,
+        "min_ms": 46.9617,
+        "max_ms": 142.0933,
+        "mean_ms": 87.0548
+      },
+      "successor_envelope_bytes": 11519,
+      "passport_stub_bytes_in_envelope": 32,
+      "passport_seal_entry_json_bytes": 475,
+      "passport_seal_entry_json_bytes_all": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ]
+    },
+    "4096": {
+      "payload_bytes": 4096,
+      "label": "",
+      "seal": {
+        "n": 10,
+        "median_ms": 23.0148,
+        "min_ms": 18.227,
+        "max_ms": 161.9127,
+        "mean_ms": 43.7138
+      },
+      "envelope_bytes": 14591,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 256.2256,
+      "open": {
+        "n": 10,
+        "median_ms": 45.2553,
+        "min_ms": 28.117,
+        "max_ms": 229.8686,
+        "mean_ms": 67.2404
+      },
+      "rewrap": {
+        "n": 10,
+        "median_ms": 113.7918,
+        "min_ms": 45.7388,
+        "max_ms": 177.2011,
+        "mean_ms": 115.6516
+      },
+      "successor_envelope_bytes": 14591,
+      "passport_stub_bytes_in_envelope": 32,
+      "passport_seal_entry_json_bytes": 475,
+      "passport_seal_entry_json_bytes_all": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ]
+    },
+    "65536": {
+      "payload_bytes": 65536,
+      "label": "",
+      "seal": {
+        "n": 10,
+        "median_ms": 72.3922,
+        "min_ms": 19.5741,
+        "max_ms": 91.2724,
+        "mean_ms": 57.7266
+      },
+      "envelope_bytes": 76031,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 16.0141,
+      "open": {
+        "n": 10,
+        "median_ms": 43.4547,
+        "min_ms": 25.1483,
+        "max_ms": 77.7175,
+        "mean_ms": 48.5311
+      },
+      "rewrap": {
+        "n": 10,
+        "median_ms": 81.8811,
+        "min_ms": 41.7535,
+        "max_ms": 113.086,
+        "mean_ms": 78.9404
+      },
+      "successor_envelope_bytes": 76031,
+      "passport_stub_bytes_in_envelope": 32,
+      "passport_seal_entry_json_bytes": 475,
+      "passport_seal_entry_json_bytes_all": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ]
+    },
+    "262144": {
+      "payload_bytes": 262144,
+      "label": "",
+      "seal": {
+        "n": 10,
+        "median_ms": 19.5694,
+        "min_ms": 17.6204,
+        "max_ms": 55.8142,
+        "mean_ms": 23.9341
+      },
+      "envelope_bytes": 272639,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 4.0035,
+      "open": {
+        "n": 10,
+        "median_ms": 27.3573,
+        "min_ms": 26.0252,
+        "max_ms": 41.7644,
+        "mean_ms": 28.7178
+      },
+      "rewrap": {
+        "n": 10,
+        "median_ms": 87.892,
+        "min_ms": 42.6259,
+        "max_ms": 102.5948,
+        "mean_ms": 74.2787
+      },
+      "successor_envelope_bytes": 272639,
+      "passport_stub_bytes_in_envelope": 32,
+      "passport_seal_entry_json_bytes": 475,
+      "passport_seal_entry_json_bytes_all": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ]
+    },
+    "1048576": {
+      "payload_bytes": 1048576,
+      "label": "",
+      "seal": {
+        "n": 10,
+        "median_ms": 26.2785,
+        "min_ms": 22.7168,
+        "max_ms": 64.5593,
+        "mean_ms": 40.1749
+      },
+      "envelope_bytes": 1059071,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 1.0009,
+      "open": {
+        "n": 10,
+        "median_ms": 65.9974,
+        "min_ms": 28.9992,
+        "max_ms": 106.9724,
+        "mean_ms": 60.0602
+      },
+      "rewrap": {
+        "n": 10,
+        "median_ms": 100.0207,
+        "min_ms": 56.5772,
+        "max_ms": 286.7479,
+        "mean_ms": 115.6452
+      },
+      "successor_envelope_bytes": 1059071,
+      "passport_stub_bytes_in_envelope": 32,
+      "passport_seal_entry_json_bytes": 475,
+      "passport_seal_entry_json_bytes_all": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ]
+    }
+  },
+  "raw_rows": [
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 0,
+      "latency_ns": 69880593,
+      "latency_ms": 69.8806,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 1,
+      "latency_ns": 21141701,
+      "latency_ms": 21.1417,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 2,
+      "latency_ns": 21081040,
+      "latency_ms": 21.081,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 3,
+      "latency_ns": 21848190,
+      "latency_ms": 21.8482,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 4,
+      "latency_ns": 29739181,
+      "latency_ms": 29.7392,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 5,
+      "latency_ns": 22347227,
+      "latency_ms": 22.3472,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 6,
+      "latency_ns": 21833838,
+      "latency_ms": 21.8338,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 7,
+      "latency_ns": 72678074,
+      "latency_ms": 72.6781,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 8,
+      "latency_ns": 33879432,
+      "latency_ms": 33.8794,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "seal",
+      "rep": 9,
+      "latency_ns": 54826152,
+      "latency_ms": 54.8262,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 0,
+      "latency_ns": 54997298,
+      "latency_ms": 54.9973,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 1,
+      "latency_ns": 44440163,
+      "latency_ms": 44.4402,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 2,
+      "latency_ns": 65950046,
+      "latency_ms": 65.95,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 3,
+      "latency_ns": 40889874,
+      "latency_ms": 40.8899,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 4,
+      "latency_ns": 47481629,
+      "latency_ms": 47.4816,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 5,
+      "latency_ns": 32587608,
+      "latency_ms": 32.5876,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 6,
+      "latency_ns": 57974147,
+      "latency_ms": 57.9741,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 7,
+      "latency_ns": 44808985,
+      "latency_ms": 44.809,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 8,
+      "latency_ns": 46594540,
+      "latency_ms": 46.5945,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "open",
+      "rep": 9,
+      "latency_ns": 25522033,
+      "latency_ms": 25.522,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 0,
+      "latency_ns": 55704958,
+      "latency_ms": 55.705,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 1,
+      "latency_ns": 48571322,
+      "latency_ms": 48.5713,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 2,
+      "latency_ns": 44479442,
+      "latency_ms": 44.4794,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 3,
+      "latency_ns": 41878075,
+      "latency_ms": 41.8781,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 4,
+      "latency_ns": 42112516,
+      "latency_ms": 42.1125,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 5,
+      "latency_ns": 41344796,
+      "latency_ms": 41.3448,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 6,
+      "latency_ns": 42082641,
+      "latency_ms": 42.0826,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 7,
+      "latency_ns": 42694057,
+      "latency_ms": 42.6941,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 8,
+      "latency_ns": 47263111,
+      "latency_ms": 47.2631,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "rewrap",
+      "rep": 9,
+      "latency_ns": 44723767,
+      "latency_ms": 44.7238,
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 0,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 1,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 2,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 3,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 4,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 5,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 6,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 7,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 8,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 230,
+      "operation": "passport_seal_entry_size",
+      "rep": 9,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10725,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 0,
+      "latency_ns": 23626203,
+      "latency_ms": 23.6262,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 1,
+      "latency_ns": 23585432,
+      "latency_ms": 23.5854,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 2,
+      "latency_ns": 48386875,
+      "latency_ms": 48.3869,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 3,
+      "latency_ns": 17890140,
+      "latency_ms": 17.8901,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 4,
+      "latency_ns": 43034157,
+      "latency_ms": 43.0342,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 5,
+      "latency_ns": 42353527,
+      "latency_ms": 42.3535,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 6,
+      "latency_ns": 40763756,
+      "latency_ms": 40.7638,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 7,
+      "latency_ns": 20565879,
+      "latency_ms": 20.5659,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 8,
+      "latency_ns": 18834525,
+      "latency_ms": 18.8345,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "seal",
+      "rep": 9,
+      "latency_ns": 21263643,
+      "latency_ms": 21.2636,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 0,
+      "latency_ns": 33452483,
+      "latency_ms": 33.4525,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 1,
+      "latency_ns": 29731729,
+      "latency_ms": 29.7317,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 2,
+      "latency_ns": 54272251,
+      "latency_ms": 54.2723,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 3,
+      "latency_ns": 43587626,
+      "latency_ms": 43.5876,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 4,
+      "latency_ns": 45343857,
+      "latency_ms": 45.3439,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 5,
+      "latency_ns": 25681041,
+      "latency_ms": 25.681,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 6,
+      "latency_ns": 56087761,
+      "latency_ms": 56.0878,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 7,
+      "latency_ns": 27185905,
+      "latency_ms": 27.1859,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 8,
+      "latency_ns": 28101938,
+      "latency_ms": 28.1019,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "open",
+      "rep": 9,
+      "latency_ns": 25612037,
+      "latency_ms": 25.612,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 0,
+      "latency_ns": 49925019,
+      "latency_ms": 49.925,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 1,
+      "latency_ns": 42972665,
+      "latency_ms": 42.9727,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 2,
+      "latency_ns": 51452828,
+      "latency_ms": 51.4528,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 3,
+      "latency_ns": 69883258,
+      "latency_ms": 69.8833,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 4,
+      "latency_ns": 71402954,
+      "latency_ms": 71.403,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 5,
+      "latency_ns": 43249439,
+      "latency_ms": 43.2494,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 6,
+      "latency_ns": 42710992,
+      "latency_ms": 42.711,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 7,
+      "latency_ns": 44239492,
+      "latency_ms": 44.2395,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 8,
+      "latency_ns": 45456745,
+      "latency_ms": 45.4567,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "rewrap",
+      "rep": 9,
+      "latency_ns": 68861257,
+      "latency_ms": 68.8613,
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 0,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 1,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 2,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 3,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 4,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 5,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 6,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 7,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 8,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 256,
+      "operation": "passport_seal_entry_size",
+      "rep": 9,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 10751,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 0,
+      "latency_ns": 27284062,
+      "latency_ms": 27.2841,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 1,
+      "latency_ns": 29545710,
+      "latency_ms": 29.5457,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 2,
+      "latency_ns": 17728718,
+      "latency_ms": 17.7287,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 3,
+      "latency_ns": 35478337,
+      "latency_ms": 35.4783,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 4,
+      "latency_ns": 28548807,
+      "latency_ms": 28.5488,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 5,
+      "latency_ns": 22480256,
+      "latency_ms": 22.4803,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 6,
+      "latency_ns": 25130296,
+      "latency_ms": 25.1303,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 7,
+      "latency_ns": 28967554,
+      "latency_ms": 28.9676,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 8,
+      "latency_ns": 17501317,
+      "latency_ms": 17.5013,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "seal",
+      "rep": 9,
+      "latency_ns": 16870853,
+      "latency_ms": 16.8709,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 0,
+      "latency_ns": 24926120,
+      "latency_ms": 24.9261,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 1,
+      "latency_ns": 24849566,
+      "latency_ms": 24.8496,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 2,
+      "latency_ns": 24745760,
+      "latency_ms": 24.7458,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 3,
+      "latency_ns": 24666932,
+      "latency_ms": 24.6669,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 4,
+      "latency_ns": 24655404,
+      "latency_ms": 24.6554,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 5,
+      "latency_ns": 24797778,
+      "latency_ms": 24.7978,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 6,
+      "latency_ns": 27860226,
+      "latency_ms": 27.8602,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 7,
+      "latency_ns": 27252946,
+      "latency_ms": 27.2529,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 8,
+      "latency_ns": 29916336,
+      "latency_ms": 29.9163,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "open",
+      "rep": 9,
+      "latency_ns": 27430332,
+      "latency_ms": 27.4303,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 0,
+      "latency_ns": 86283526,
+      "latency_ms": 86.2835,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 1,
+      "latency_ns": 86031207,
+      "latency_ms": 86.0312,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 2,
+      "latency_ns": 111124829,
+      "latency_ms": 111.1248,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 3,
+      "latency_ns": 86979608,
+      "latency_ms": 86.9796,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 4,
+      "latency_ns": 83238114,
+      "latency_ms": 83.2381,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 5,
+      "latency_ns": 96801942,
+      "latency_ms": 96.8019,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 6,
+      "latency_ns": 69041937,
+      "latency_ms": 69.0419,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 7,
+      "latency_ns": 142093300,
+      "latency_ms": 142.0933,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 8,
+      "latency_ns": 46961680,
+      "latency_ms": 46.9617,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "rewrap",
+      "rep": 9,
+      "latency_ns": 61991675,
+      "latency_ms": 61.9917,
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 0,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 1,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 2,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 3,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 4,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 5,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 6,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 7,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 8,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1024,
+      "operation": "passport_seal_entry_size",
+      "rep": 9,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 11519,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 0,
+      "latency_ns": 20091267,
+      "latency_ms": 20.0913,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 1,
+      "latency_ns": 51448942,
+      "latency_ms": 51.4489,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 2,
+      "latency_ns": 161912730,
+      "latency_ms": 161.9127,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 3,
+      "latency_ns": 73732524,
+      "latency_ms": 73.7325,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 4,
+      "latency_ns": 18226965,
+      "latency_ms": 18.227,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 5,
+      "latency_ns": 22009942,
+      "latency_ms": 22.0099,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 6,
+      "latency_ns": 23232323,
+      "latency_ms": 23.2323,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 7,
+      "latency_ns": 24012672,
+      "latency_ms": 24.0127,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 8,
+      "latency_ns": 19673322,
+      "latency_ms": 19.6733,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "seal",
+      "rep": 9,
+      "latency_ns": 22797291,
+      "latency_ms": 22.7973,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 0,
+      "latency_ns": 229868551,
+      "latency_ms": 229.8686,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 1,
+      "latency_ns": 83830941,
+      "latency_ms": 83.8309,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 2,
+      "latency_ns": 28116970,
+      "latency_ms": 28.117,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 3,
+      "latency_ns": 41965255,
+      "latency_ms": 41.9653,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 4,
+      "latency_ns": 31864253,
+      "latency_ms": 31.8643,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 5,
+      "latency_ns": 48545443,
+      "latency_ms": 48.5454,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 6,
+      "latency_ns": 29669286,
+      "latency_ms": 29.6693,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 7,
+      "latency_ns": 29875855,
+      "latency_ms": 29.8759,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 8,
+      "latency_ns": 49396307,
+      "latency_ms": 49.3963,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "open",
+      "rep": 9,
+      "latency_ns": 99271532,
+      "latency_ms": 99.2715,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 0,
+      "latency_ns": 167555563,
+      "latency_ms": 167.5556,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 1,
+      "latency_ns": 130436397,
+      "latency_ms": 130.4364,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 2,
+      "latency_ns": 89211321,
+      "latency_ms": 89.2113,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 3,
+      "latency_ns": 164562690,
+      "latency_ms": 164.5627,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 4,
+      "latency_ns": 82824314,
+      "latency_ms": 82.8243,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 5,
+      "latency_ns": 97147210,
+      "latency_ms": 97.1472,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 6,
+      "latency_ns": 61410805,
+      "latency_ms": 61.4108,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 7,
+      "latency_ns": 45738798,
+      "latency_ms": 45.7388,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 8,
+      "latency_ns": 140427554,
+      "latency_ms": 140.4276,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "rewrap",
+      "rep": 9,
+      "latency_ns": 177201053,
+      "latency_ms": 177.2011,
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 0,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 1,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 2,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 3,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 4,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 5,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 6,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 7,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 8,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 4096,
+      "operation": "passport_seal_entry_size",
+      "rep": 9,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 14591,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 0,
+      "latency_ns": 88299636,
+      "latency_ms": 88.2996,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 1,
+      "latency_ns": 70849685,
+      "latency_ms": 70.8497,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 2,
+      "latency_ns": 91272449,
+      "latency_ms": 91.2724,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 3,
+      "latency_ns": 26420729,
+      "latency_ms": 26.4207,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 4,
+      "latency_ns": 75113323,
+      "latency_ms": 75.1133,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 5,
+      "latency_ns": 28235167,
+      "latency_ms": 28.2352,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 6,
+      "latency_ns": 82518686,
+      "latency_ms": 82.5187,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 7,
+      "latency_ns": 73934667,
+      "latency_ms": 73.9347,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 8,
+      "latency_ns": 21047600,
+      "latency_ms": 21.0476,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "seal",
+      "rep": 9,
+      "latency_ns": 19574102,
+      "latency_ms": 19.5741,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 0,
+      "latency_ns": 77717524,
+      "latency_ms": 77.7175,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 1,
+      "latency_ns": 27511844,
+      "latency_ms": 27.5118,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 2,
+      "latency_ns": 68159686,
+      "latency_ms": 68.1597,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 3,
+      "latency_ns": 27769960,
+      "latency_ms": 27.77,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 4,
+      "latency_ns": 75483006,
+      "latency_ms": 75.483,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 5,
+      "latency_ns": 28934956,
+      "latency_ms": 28.935,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 6,
+      "latency_ns": 69195608,
+      "latency_ms": 69.1956,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 7,
+      "latency_ns": 27415950,
+      "latency_ms": 27.4159,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 8,
+      "latency_ns": 57974518,
+      "latency_ms": 57.9745,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "open",
+      "rep": 9,
+      "latency_ns": 25148333,
+      "latency_ms": 25.1483,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 0,
+      "latency_ns": 44309768,
+      "latency_ms": 44.3098,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 1,
+      "latency_ns": 41753538,
+      "latency_ms": 41.7535,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 2,
+      "latency_ns": 54538270,
+      "latency_ms": 54.5383,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 3,
+      "latency_ns": 82730954,
+      "latency_ms": 82.731,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 4,
+      "latency_ns": 69289207,
+      "latency_ms": 69.2892,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 5,
+      "latency_ns": 90081775,
+      "latency_ms": 90.0818,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 6,
+      "latency_ns": 81031308,
+      "latency_ms": 81.0313,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 7,
+      "latency_ns": 100906040,
+      "latency_ms": 100.906,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 8,
+      "latency_ns": 111677336,
+      "latency_ms": 111.6773,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "rewrap",
+      "rep": 9,
+      "latency_ns": 113085996,
+      "latency_ms": 113.086,
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 0,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 1,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 2,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 3,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 4,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 5,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 6,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 7,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 8,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 65536,
+      "operation": "passport_seal_entry_size",
+      "rep": 9,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 76031,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 0,
+      "latency_ns": 18067886,
+      "latency_ms": 18.0679,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 1,
+      "latency_ns": 17966975,
+      "latency_ms": 17.967,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 2,
+      "latency_ns": 18128647,
+      "latency_ms": 18.1286,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 3,
+      "latency_ns": 17620396,
+      "latency_ms": 17.6204,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 4,
+      "latency_ns": 28232073,
+      "latency_ms": 28.2321,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 5,
+      "latency_ns": 20622583,
+      "latency_ms": 20.6226,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 6,
+      "latency_ns": 22708749,
+      "latency_ms": 22.7087,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 7,
+      "latency_ns": 21663642,
+      "latency_ms": 21.6636,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 8,
+      "latency_ns": 55814152,
+      "latency_ms": 55.8142,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "seal",
+      "rep": 9,
+      "latency_ns": 18516148,
+      "latency_ms": 18.5161,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 0,
+      "latency_ns": 41764444,
+      "latency_ms": 41.7644,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 1,
+      "latency_ns": 30021222,
+      "latency_ms": 30.0212,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 2,
+      "latency_ns": 27582329,
+      "latency_ms": 27.5823,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 3,
+      "latency_ns": 26769772,
+      "latency_ms": 26.7698,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 4,
+      "latency_ns": 27387918,
+      "latency_ms": 27.3879,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 5,
+      "latency_ns": 27601167,
+      "latency_ms": 27.6012,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 6,
+      "latency_ns": 26070795,
+      "latency_ms": 26.0708,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 7,
+      "latency_ns": 27326746,
+      "latency_ms": 27.3267,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 8,
+      "latency_ns": 26628310,
+      "latency_ms": 26.6283,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "open",
+      "rep": 9,
+      "latency_ns": 26025167,
+      "latency_ms": 26.0252,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 0,
+      "latency_ns": 96830976,
+      "latency_ms": 96.831,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 1,
+      "latency_ns": 96552779,
+      "latency_ms": 96.5528,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 2,
+      "latency_ns": 102594810,
+      "latency_ms": 102.5948,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 3,
+      "latency_ns": 92369543,
+      "latency_ms": 92.3695,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 4,
+      "latency_ns": 43301137,
+      "latency_ms": 43.3011,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 5,
+      "latency_ns": 45533180,
+      "latency_ms": 45.5332,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 6,
+      "latency_ns": 42625935,
+      "latency_ms": 42.6259,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 7,
+      "latency_ns": 87952375,
+      "latency_ms": 87.9524,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 8,
+      "latency_ns": 87831724,
+      "latency_ms": 87.8317,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "rewrap",
+      "rep": 9,
+      "latency_ns": 47194259,
+      "latency_ms": 47.1943,
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 0,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 1,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 2,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 3,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 4,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 5,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 6,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 7,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 8,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 262144,
+      "operation": "passport_seal_entry_size",
+      "rep": 9,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 272639,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 0,
+      "latency_ns": 25591156,
+      "latency_ms": 25.5912,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 1,
+      "latency_ns": 63521227,
+      "latency_ms": 63.5212,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 2,
+      "latency_ns": 26013559,
+      "latency_ms": 26.0136,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 3,
+      "latency_ns": 22716750,
+      "latency_ms": 22.7168,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 4,
+      "latency_ns": 64559302,
+      "latency_ms": 64.5593,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 5,
+      "latency_ns": 24947092,
+      "latency_ms": 24.9471,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 6,
+      "latency_ns": 63846965,
+      "latency_ms": 63.847,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 7,
+      "latency_ns": 26543503,
+      "latency_ms": 26.5435,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 8,
+      "latency_ns": 24732901,
+      "latency_ms": 24.7329,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "seal",
+      "rep": 9,
+      "latency_ns": 59276438,
+      "latency_ms": 59.2764,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 0,
+      "latency_ns": 30010567,
+      "latency_ms": 30.0106,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 1,
+      "latency_ns": 85939630,
+      "latency_ms": 85.9396,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 2,
+      "latency_ns": 74636108,
+      "latency_ms": 74.6361,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 3,
+      "latency_ns": 106972378,
+      "latency_ms": 106.9724,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 4,
+      "latency_ns": 43110941,
+      "latency_ms": 43.1109,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 5,
+      "latency_ns": 66325878,
+      "latency_ms": 66.3259,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 6,
+      "latency_ns": 29373983,
+      "latency_ms": 29.374,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 7,
+      "latency_ns": 69564420,
+      "latency_ms": 69.5644,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 8,
+      "latency_ns": 28999162,
+      "latency_ms": 28.9992,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "open",
+      "rep": 9,
+      "latency_ns": 65668824,
+      "latency_ms": 65.6688,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 0,
+      "latency_ns": 106555013,
+      "latency_ms": 106.555,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 1,
+      "latency_ns": 99242428,
+      "latency_ms": 99.2424,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 2,
+      "latency_ns": 286747927,
+      "latency_ms": 286.7479,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 3,
+      "latency_ns": 108406477,
+      "latency_ms": 108.4065,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 4,
+      "latency_ns": 114857770,
+      "latency_ms": 114.8578,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 5,
+      "latency_ns": 96046991,
+      "latency_ms": 96.047,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 6,
+      "latency_ns": 100798960,
+      "latency_ms": 100.799,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 7,
+      "latency_ns": 97530784,
+      "latency_ms": 97.5308,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 8,
+      "latency_ns": 89688216,
+      "latency_ms": 89.6882,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "rewrap",
+      "rep": 9,
+      "latency_ns": 56577244,
+      "latency_ms": 56.5772,
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": ""
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 0,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 1,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 2,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 3,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 4,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 5,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 6,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 7,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 8,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    },
+    {
+      "payload_bytes": 1048576,
+      "operation": "passport_seal_entry_size",
+      "rep": 9,
+      "latency_ns": "",
+      "latency_ms": "",
+      "envelope_bytes": 1059071,
+      "passport_entry_json_bytes": 475
+    }
+  ]
+}

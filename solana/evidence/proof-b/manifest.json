@@ -1,0 +1,11 @@
+{
+  "test_label": "TEST-ONLY SYNTHETIC \u2014 NIRVQ Solana paper Track 24 Proof B",
+  "kind": "solana-program-upgrade-authority-secret (synthetic)",
+  "holds_funds": false,
+  "controls_any_program": false,
+  "network": "none (offline synthetic artefact)",
+  "keypair_format": "Solana keypair JSON: 64-byte array, seed||pubkey",
+  "keypair_file": "solana_keypair_test.json",
+  "purpose": "long-lived Solana secret sealed under NIRVQ NVQ4 for re-wrap migration proof (epoch 1 -> epoch 2)",
+  "date": "2026-12-08"
+}

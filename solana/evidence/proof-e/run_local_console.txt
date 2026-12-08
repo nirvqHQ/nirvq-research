@@ -1,0 +1,12 @@
+[2026-12-08T02:57:24Z] recomputed root from saved manifest = 85c75d290c6222e685d40a70a6b4bbbc16bf96cee409a593512a6bb5133809f4
+[2026-12-08T02:57:24Z] payer = AvmMebfrmyMZfPAdvQ1wJRJkbJkknxGRGBWPjSbSdH28
+[2026-12-08T02:57:25Z] local getHealth -> {'jsonrpc': '2.0', 'result': 'ok', 'id': 1}
+[2026-12-08T02:57:25Z] local getVersion -> {'jsonrpc': '2.0', 'result': {'feature-set': 3604001754, 'solana-core': '3.0.14'}, 'id': 2}
+[2026-12-08T02:57:32Z] memo program account executable = True, owner = BPFLoaderUpgradeab1e11111111111111111111111
+[2026-12-08T02:57:32Z] local airdrop -> {'jsonrpc': '2.0', 'error': {'code': -32603, 'message': 'Internal error'}, 'id': 4}
+[2026-12-08T02:58:32Z] local balance = 0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nirvq-solana-paper/evidence/proof-e/proof_e_local.py", line 64, in <module>
+    assert bal > 0
+           ^^^^^^^
+AssertionError

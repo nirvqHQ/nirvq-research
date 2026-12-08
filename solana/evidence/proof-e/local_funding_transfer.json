@@ -1,0 +1,13 @@
+{
+  "funding_method": "SystemProgram transfer from local test-validator genesis faucet account (RPC faucet returned TransactionDataTooLarge(30061))",
+  "faucet_pubkey": "9TrUUfbrzE5ghFnqN7BbJMqgF8VEzyFSoJ372Prk8h12",
+  "payer_pubkey": "AvmMebfrmyMZfPAdvQ1wJRJkbJkknxGRGBWPjSbSdH28",
+  "lamports": 2000000000,
+  "signature": "47YXDkJgHye6585oqGDyszYxptmc3D3KDRcsQ6G9cmLjKaSc7689TN7JbtzsUF3HL6xnQkTMrM9q4kEwM8kuS5SD",
+  "send_response": {
+    "jsonrpc": "2.0",
+    "result": "47YXDkJgHye6585oqGDyszYxptmc3D3KDRcsQ6G9cmLjKaSc7689TN7JbtzsUF3HL6xnQkTMrM9q4kEwM8kuS5SD",
+    "id": 2
+  },
+  "payer_balance_after": 0
+}

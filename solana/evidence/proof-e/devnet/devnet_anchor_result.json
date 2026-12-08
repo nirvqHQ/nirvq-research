@@ -1,0 +1,82 @@
+{
+ "status": {
+  "confirmationStatus": "finalized",
+  "confirmations": null,
+  "err": null,
+  "slot": 530683591,
+  "status": {
+   "Ok": null
+  }
+ },
+ "transaction": {
+  "blockTime": 1796699566,
+  "meta": {
+   "computeUnitsConsumed": 24183,
+   "costUnits": 25243,
+   "err": null,
+   "fee": 5000,
+   "innerInstructions": [],
+   "loadedAddresses": {
+    "readonly": [],
+    "writable": []
+   },
+   "logMessages": [
+    "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+    "Program log: Memo (len 64): \"85c75d290c6222e685d40a70a6b4bbbc16bf96cee409a593512a6bb5133809f4\"",
+    "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 24183 of 200000 compute units",
+    "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
+   ],
+   "postBalances": [
+    9999995000,
+    41509619334
+   ],
+   "postTokenBalances": [],
+   "preBalances": [
+    10000000000,
+    41509619334
+   ],
+   "preTokenBalances": [],
+   "rewards": [],
+   "status": {
+    "Ok": null
+   }
+  },
+  "slot": 530683591,
+  "transaction": {
+   "message": {
+    "accountKeys": [
+     "9mjcWyCnpYyJV3vGq8tLG2MX2sHFiRutYzgKJ97Sx2uu",
+     "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+    ],
+    "header": {
+     "numReadonlySignedAccounts": 0,
+     "numReadonlyUnsignedAccounts": 1,
+     "numRequiredSignatures": 1
+    },
+    "instructions": [
+     {
+      "accounts": [],
+      "data": "28BRh3NpsBJB1ntSAprPMZcT2ewKKSmGz6FfxzzK2UfQVtcChbu3ha9BM5uqqXtBEMu5qi8Yo1NTkW5Z7fuBtPaB",
+      "programIdIndex": 1,
+      "stackHeight": 1
+     }
+    ],
+    "recentBlockhash": "FfJN97TTzmUBWdSfNJVxZuPisB1e2ovpou9c6fHBytDN"
+   },
+   "signatures": [
+    "4kwhHob5AshLfA54dvR7SkFqxh26FLaNrYhbxN5StGYshnbtAfhrq8m8aivRCGFrTr7YCSpMFc1qzhB4eNZ8Dps7"
+   ]
+  },
+  "transactionIndex": 5,
+  "version": "legacy"
+ },
+ "summary": {
+  "address": "9mjcWyCnpYyJV3vGq8tLG2MX2sHFiRutYzgKJ97Sx2uu",
+  "memo_hex_root": "85c75d290c6222e685d40a70a6b4bbbc16bf96cee409a593512a6bb5133809f4",
+  "signature": "4kwhHob5AshLfA54dvR7SkFqxh26FLaNrYhbxN5StGYshnbtAfhrq8m8aivRCGFrTr7YCSpMFc1qzhB4eNZ8Dps7",
+  "slot": 530683591,
+  "blockTime": 1796699566,
+  "finalized": true,
+  "explorer": "https://explorer.solana.com/tx/4kwhHob5AshLfA54dvR7SkFqxh26FLaNrYhbxN5StGYshnbtAfhrq8m8aivRCGFrTr7YCSpMFc1qzhB4eNZ8Dps7?cluster=devnet"
+ }
+}

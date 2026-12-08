@@ -1,0 +1,19 @@
+devnet getHealth: {'jsonrpc': '2.0', 'result': 'ok', 'id': 1}
+{
+  "route": "NOT BROADCAST",
+  "target_cluster": "Solana devnet (public)",
+  "reason_not_broadcast": "payer unfunded and unfundable in this environment: requestAirdrop on api.devnet.solana.com and api.testnet.solana.com returns HTTP 410 'The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com' (verbatim in faucet_410_evidence.txt); the web faucet requires interactive authenticated use, not programmatically accessible here",
+  "artefact_sha256_root_hex": "85c75d290c6222e685d40a70a6b4bbbc16bf96cee409a593512a6bb5133809f4",
+  "payer_pubkey": "AvmMebfrmyMZfPAdvQ1wJRJkbJkknxGRGBWPjSbSdH28",
+  "memo_program_used": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+  "memo_data_utf8": "85c75d290c6222e685d40a70a6b4bbbc16bf96cee409a593512a6bb5133809f4",
+  "memo_convention": "memo instruction data = 64-char lowercase hex of the 32-byte root, UTF-8, no prefix/length bytes",
+  "blockhash_used": "GCeMSKF8UWBNijkyXcmYLSkw7H1hEHdSfTRjB3wBen12",
+  "lastValidBlockHeight_at_build": 517725576,
+  "built_utc": "2026-12-08T03:04:23Z",
+  "signature": "35HKbeUS79MGKmwpvkCHo5ndJPZrdsFUsbHnK2LvCsddxhooiAM6qoVUrjsH6LyzVUTwXGk6rjryzxxWmkaCNpEi",
+  "signed_tx_base64_file": "signed_transaction_base64.txt",
+  "local_signature_verify_on_deserialized_tx": true,
+  "tx_verify_no_exception": true,
+  "deserialized_tx_verify_with_results_0": true
+}

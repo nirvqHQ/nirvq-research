@@ -1,0 +1,16 @@
+{
+  "version": "reg-track23-solana-001",
+  "view_hash": "2966cd2ee2803ca72cde5ec3efe038ffb0f45f44ac7e00c2075bfcf812510d1f811177d73121fd4abb8df14a3183fba9",
+  "fetched_at": "2026-12-08T02:46:22.351507+00:00",
+  "heartbeat_at": "2026-12-08T02:46:22.351507+00:00",
+  "epochs": [
+    1
+  ],
+  "revoked_custodians": [],
+  "revoked_families": [],
+  "stays": [],
+  "precautionary_tier": false,
+  "fork_policy": "main",
+  "constitution_version": "NIRVQ-CONST-v1.0",
+  "population": "default"
+}

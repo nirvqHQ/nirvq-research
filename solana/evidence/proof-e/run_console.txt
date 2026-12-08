@@ -1,0 +1,30 @@
+[2026-12-08T02:47:08Z] artefact manifest sha256 root = 85c75d290c6222e685d40a70a6b4bbbc16bf96cee409a593512a6bb5133809f4
+[2026-12-08T02:47:09Z] getHealth -> {'jsonrpc': '2.0', 'result': 'ok', 'id': 1}
+[2026-12-08T02:47:09Z] payer (throwaway) = AvmMebfrmyMZfPAdvQ1wJRJkbJkknxGRGBWPjSbSdH28
+[2026-12-08T02:47:10Z] airdrop attempt 1 error: <HTTPError 410: 'Gone'>
+[2026-12-08T02:47:16Z] airdrop attempt 2 error: RemoteDisconnected('Remote end closed connection without response')
+[2026-12-08T02:47:23Z] airdrop attempt 3 error: RemoteDisconnected('Remote end closed connection without response')
+[2026-12-08T02:47:28Z] balance = 0 lamports
+[2026-12-08T02:47:34Z] balance = 0 lamports
+[2026-12-08T02:47:39Z] balance = 0 lamports
+[2026-12-08T02:47:44Z] balance = 0 lamports
+[2026-12-08T02:47:49Z] getBalance error: RemoteDisconnected('Remote end closed connection without response')
+[2026-12-08T02:47:53Z] balance = 0 lamports
+[2026-12-08T02:47:58Z] balance = 0 lamports
+[2026-12-08T02:48:03Z] balance = 0 lamports
+[2026-12-08T02:48:08Z] balance = 0 lamports
+[2026-12-08T02:48:13Z] balance = 0 lamports
+[2026-12-08T02:48:18Z] balance = 0 lamports
+[2026-12-08T02:48:23Z] getBalance error: RemoteDisconnected('Remote end closed connection without response')
+[2026-12-08T02:48:28Z] balance = 0 lamports
+[2026-12-08T02:48:33Z] balance = 0 lamports
+[2026-12-08T02:48:38Z] balance = 0 lamports
+[2026-12-08T02:48:43Z] balance = 0 lamports
+[2026-12-08T02:48:48Z] balance = 0 lamports
+[2026-12-08T02:48:53Z] balance = 0 lamports
+[2026-12-08T02:48:58Z] balance = 0 lamports
+[2026-12-08T02:49:02Z] balance = 0 lamports
+[2026-12-08T02:49:07Z] balance = 0 lamports
+[2026-12-08T02:49:12Z] balance = 0 lamports
+[2026-12-08T02:49:18Z] balance = 0 lamports
+[2026-12-08T02:49:24Z] balance = 0 lamports
