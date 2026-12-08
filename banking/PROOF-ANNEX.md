@@ -785,4 +785,280 @@ Submitting to remote calendar https://a.pool.eternitywall.com
 Submitting to remote calendar https://ots.btc.catallaxy.com
 ```
 
-The final manifest (`evidence/proof-e/FINAL-EVIDENCE-MANIFEST.json`, SHA-256 `4cdce11830362da2ef4f8f5f1b0236411e96631b262f1402aeb5b1793d6d11c9`) was submitted to four OpenTimestamps calendars; its proof decodes to `PendingAttestation` branches — **calendar-attested / Bitcoin-PENDING**. No block height is claimed for it. The block-979115 precedent is a different, earlier manifest, verified by decoding above; this machine has no local Bitcoin node, so the precedent's height is established by the decoded attestation, not by a node-backed `ots verify`.
+The final manifest (`evidence/proof-e/FINAL-EVIDENCE-MANIFEST.json`, SHA-256 `4cdce11830362da2ef4f8f5f1b0236411e96631b262f1402aeb5b1793d6d11c9`) was submitted to four OpenTimestamps calendars; at submission its proof decoded to `PendingAttestation` branches — **calendar-attested / Bitcoin-PENDING**, and no block height was claimed for it then. Both stamps have since been upgraded and are now **CONFIRMED in Bitcoin block [979233](https://mempool.space/block/979233)** (2026-12-08 03:26:01 UTC) — see the upgrade record below. The block-979115 precedent is a different, earlier manifest, verified by decoding above; this machine has no local Bitcoin node, so the heights here are established by the decoded attestations and a public-explorer cross-check, not by a node-backed `ots verify`.
+
+
+**Upgrade and confirmation — both stamps** (`evidence/proof-e/upgrade-verify.log`):
+
+```text
+=== PROOF E UPGRADE AND VERIFICATION — 2026-12-08 (post-submission) ===
+
+Original submissions: interim manifest stamped 2026-12-08T02:47:23Z (see
+output.log); final manifest stamped 2026-12-08 ~02:51Z (see stamp-final.log).
+Original pending proofs:
+  BANKING-EVIDENCE-MANIFEST.json.ots — 532 B, SHA-256 15f63058358c560a4212684a45aa2cd819fea6dcd26de3e4882b86aabc2594c4, PendingAttestation branches only, no Bitcoin attestation.
+  FINAL-EVIDENCE-MANIFEST.json.ots   — 632 B, SHA-256 5b7dd5ffb3e5c9dabc18ad5540a9fe4f720e042c79db5890b65d386e33047baa, PendingAttestation branches only, no Bitcoin attestation.
+
+--- ots upgrade ---
+Both proofs were upgraded with the OpenTimestamps client once the
+calendars' aggregation transactions had accumulated six confirmations.
+In each proof the bob calendar branch now resolves to a Bitcoin block
+header attestation; the remaining calendar branches remain
+PendingAttestation in the upgraded proofs. One Bitcoin attestation is
+sufficient.
+
+--- sha256sum (after upgrade) ---
+6cbd2e7fc2b78fb121ee8e6e8a84d8fd53fdf4f916a4b4a24bfc072a4778dd66  BANKING-EVIDENCE-MANIFEST.json
+69e3a64a9ebeb4d93abccec39d5301daeb804097e481a3ccca3ed98ea202e2c2  BANKING-EVIDENCE-MANIFEST.json.ots (1,535 B)
+4cdce11830362da2ef4f8f5f1b0236411e96631b262f1402aeb5b1793d6d11c9  FINAL-EVIDENCE-MANIFEST.json
+fecbfff62cf0bad368b463e0c6fef2f658590cec950443f643ca15cedc80d8c9  FINAL-EVIDENCE-MANIFEST.json.ots (1,635 B)
+
+--- ots info BANKING-EVIDENCE-MANIFEST.json.ots (full decode, upgraded proof) ---
+File sha256 hash: 6cbd2e7fc2b78fb121ee8e6e8a84d8fd53fdf4f916a4b4a24bfc072a4778dd66
+Timestamp:
+append df2a880718c45185aa9cf2702ac8de42
+sha256
+ -> append 555ba52f1206ac25
+    sha256
+    append a610d3ce734881b681f2a21c35dcf5b2f56742c4696545522078cb06881f7dfc
+    sha256
+    prepend 96a3cde612d138ce52b9fc6a8148c20a180a699fe498d50b9e8baf0670e7d61d
+    sha256
+    append 09f5a5f60d04997f2f67568bd02f4fd0
+    sha256
+    append 8a7da6aff0d93967c83440fa69c2848474b4398070689f0fe06797fc5eb32faa
+    sha256
+    append 2858242e18ab450e6f75282c392de385ee1c78099b13eb4dd5eb09d86d905460
+    sha256
+    prepend 6b176fc0
+    append eae2efec7404894d
+    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')
+    sha256
+    prepend 6161677de23d297dc982037467503c62753bc68f9a62d29b1ecc904b633969e4
+    sha256
+    prepend 318892d0538268a9ccc04fe1cfe9654c27c98ce7c12cd29d6a4ed4c3c61ad8d2
+    sha256
+    append 51c651f14db3da5b410b9be3ee81715ab65dcd31336e8e6f5204c6f9d223a599
+    sha256
+    append 601bb3f46b1c033a232530b8ea5a0d6ae8a2eeb120be973997c2686c8948c4be
+    sha256
+    prepend 97343a3f2c8a6c41cc4c81b3857dfa25817eb6ee467e846a3f7ea4912d20f797
+    sha256
+    prepend d84f7515b8c4416cd0f5b3a6292b239c5e21d3797a0342bd0068f7ff1d9c861e
+    sha256
+    append 53139e46019586058bc5efdbfb436dab66e779f57642eb9e470766c97a1033e2
+    sha256
+    append a5717ed1d54dc9f48b19a6b338ac03197306bce55b0343a1001c4f01b82410a6
+    sha256
+    prepend d7d0db00d328171a58cf83bd98b9f36ea219b003149e67ce2ad2615fe8bf50d5
+    sha256
+    prepend 400da9b76e17fffbee12f0ebfa85a57fc796d0b1c3431ea81f8052646c3821af
+    sha256
+    append 0aab869566ddcb9412729211ebf6071d934f106e5f0c53a2ab54960898783d02
+    sha256
+    prepend 0100000001e4833cd8661b1ad47ead6584253948487f5fd6fbbb2ff06c61101628cb42fa130000000000feffffff02aa3c0000000000001600144b445b08c41f9a8e4ee4a45162525591540f562e0000000000000000226a20
+    append 1ff10e00
+    # Transaction id 9764a1f2612272c86ad273644449e83d40748ce4061001df6a33c4fa268f51c3
+    sha256
+    sha256
+    prepend 2305a9650ac26cc0d46e3aa1df590699d6a3454aa0320ca8c89288c52fc38bd8
+    sha256
+    sha256
+    prepend f8ebe5f5efd65b1ff93d25b996c2f6c1560fb242b6e6d14659bc96d62a9af9be
+    sha256
+    sha256
+    append f1815cf50c789ef61cb358bdca22bc448b380b4a0dcd9adbb43e866a26d5c46a
+    sha256
+    sha256
+    prepend 5c25f3a70f3393f3a16dd865b32124609cb5d6b13fcd1dbcd686f37ddf4ea476
+    sha256
+    sha256
+    append e0cb529d5550fcb534b77daeae79c7cc58df90a644918467ada07d784f9785db
+    sha256
+    sha256
+    append 2246dac7e87d8814e9892485199299abb814b9a8cda89330dfda8e238059d043
+    sha256
+    sha256
+    prepend d476f40738a0db501ea8c4eb6248f4d39fd094177dc2d5afad6f9d070f9e856b
+    sha256
+    sha256
+    prepend 0a3cf7d5ec310de9908438aaf2c5f7c9cf1885d1be422537d7d476202520287b
+    sha256
+    sha256
+    append 970c55e90cd4c961166b82a63625ce2350166b2d93a05b1b0fc882ce2b293b79
+    sha256
+    sha256
+    append 933c6b7970999674e49aa974d0d095bd2c5828f3d8c7570571baeb4c5bc27f9b
+    sha256
+    sha256
+    append 399542369518559d7f5f2fc343ebf74537cac1b67704660d53fb9a47049d5f6b
+    sha256
+    sha256
+    append a7f9e499a051a767e4a1ce479652dabca851d9ae10374dd9e5ebdd84d1ca599f
+    sha256
+    sha256
+    append 2585b780e6d8ef1a45e049121ec8a634b8863729d189cc3ce4725c6064ef7576
+    sha256
+    sha256
+    append 6c4709632ebd7718718d24e4217822ba58ab9a469423b0e2d85b25ba639378d6
+    sha256
+    sha256
+    verify BitcoinBlockHeaderAttestation(979233)
+    # Bitcoin block merkle root 7d5af457eb9a457b2997adfbde25c8bf637106f8def8a9479b6805198db5a4c2
+ -> append b9248d71ead45321
+    sha256
+    append 0f67dbce332018cfd223ccf5ef687c96fa091eb189096e9d826bfa5e6adcaa00
+    sha256
+    append 3a8f23dd912116fa577d5b655f1d91ad
+    sha256
+    append cde73580de0a7c0ccd9c0cf078e7f7d1a0a9a4c10b92e477b8fb63b56f753ca7
+    sha256
+    append 59363d99883472d826e6d725cae9545e6992463fc277edc4b43342ab710cf8b0
+    sha256
+    prepend 6b176fc0
+    append e88407c39d1fa81d
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+
+
+--- ots info FINAL-EVIDENCE-MANIFEST.json.ots (full decode, upgraded proof) ---
+File sha256 hash: 4cdce11830362da2ef4f8f5f1b0236411e96631b262f1402aeb5b1793d6d11c9
+Timestamp:
+append 05a0dd042a856cf6298dc4df793763c7
+sha256
+ -> append 2a29a47d4830befe
+    sha256
+    append 325af711e1ac939ef745191539e9ec93
+    sha256
+    prepend 98915de3d52715098a6727ccdadb4c14fec1ed993c8f40a6c65d93b5bc88f1cb
+    sha256
+    append 20976213aae89022520d9f0a14e0cc9b008bda43b755ae0c43e778988161c82c
+    sha256
+    append 1a2c043b67c21662d42b8183df473e2715a7ec5949dbb08fd238bd0a55d35400
+    sha256
+    prepend 6b1770a7
+    append 297f1ac1b9e81122
+    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')
+    sha256
+    prepend ca01c4a74c22ddb7126055eab103f6a8ee04dfe39e4bd1aaba33e5906afec8f8
+    sha256
+    append 0fe56e8d408c47cc7d7d6b6f8270c381b5c0306c0ba0f62da58f7aef714c7007
+    sha256
+    append fadd770b2368eb9d6a61e6ac8cff0c8c0aa5e558fb894cb4304aa93795313836
+    sha256
+    prepend 00fd710220717371399c5bc55cac2f30730ca3cd8b152ad83c4130b8125a5832
+    sha256
+    prepend 77fe4419c240462cc63ef66a05a598d2ceffc2ce5f03bda6e4da5d49e535a98c
+    sha256
+    append db17d4dcd05cc80a34629cf3a3857126ce2278f496a563e4ec4c65ce14f65294
+    sha256
+    append ac5a40dfcd928f14786fcb377e274d9186968785d2f19cbc82849151d231d949
+    sha256
+    append 9753c42a52399a48220b5f1c72ca01822fc6e8147503b3309e3ea8ca0592aa2d
+    sha256
+    append 357ee0dafd6665ca0aa62bb1efcbb660a29b4c1bc45b48559b4a421de21f44af
+    sha256
+    append 6247540444e6e35bd82f0d83f7985d8e77f37b57e8403890ebf0c866a5dee309
+    sha256
+    prepend 1713cff107be8e372e7590821e76a506cc0205c3b4423da2c466e99f283a7b76
+    sha256
+    prepend 0100000001e4833cd8661b1ad47ead6584253948487f5fd6fbbb2ff06c61101628cb42fa130000000000feffffff02aa3c0000000000001600144b445b08c41f9a8e4ee4a45162525591540f562e0000000000000000226a20
+    append 1ff10e00
+    # Transaction id 9764a1f2612272c86ad273644449e83d40748ce4061001df6a33c4fa268f51c3
+    sha256
+    sha256
+    prepend 2305a9650ac26cc0d46e3aa1df590699d6a3454aa0320ca8c89288c52fc38bd8
+    sha256
+    sha256
+    prepend f8ebe5f5efd65b1ff93d25b996c2f6c1560fb242b6e6d14659bc96d62a9af9be
+    sha256
+    sha256
+    append f1815cf50c789ef61cb358bdca22bc448b380b4a0dcd9adbb43e866a26d5c46a
+    sha256
+    sha256
+    prepend 5c25f3a70f3393f3a16dd865b32124609cb5d6b13fcd1dbcd686f37ddf4ea476
+    sha256
+    sha256
+    append e0cb529d5550fcb534b77daeae79c7cc58df90a644918467ada07d784f9785db
+    sha256
+    sha256
+    append 2246dac7e87d8814e9892485199299abb814b9a8cda89330dfda8e238059d043
+    sha256
+    sha256
+    prepend d476f40738a0db501ea8c4eb6248f4d39fd094177dc2d5afad6f9d070f9e856b
+    sha256
+    sha256
+    prepend 0a3cf7d5ec310de9908438aaf2c5f7c9cf1885d1be422537d7d476202520287b
+    sha256
+    sha256
+    append 970c55e90cd4c961166b82a63625ce2350166b2d93a05b1b0fc882ce2b293b79
+    sha256
+    sha256
+    append 933c6b7970999674e49aa974d0d095bd2c5828f3d8c7570571baeb4c5bc27f9b
+    sha256
+    sha256
+    append 399542369518559d7f5f2fc343ebf74537cac1b67704660d53fb9a47049d5f6b
+    sha256
+    sha256
+    append a7f9e499a051a767e4a1ce479652dabca851d9ae10374dd9e5ebdd84d1ca599f
+    sha256
+    sha256
+    append 2585b780e6d8ef1a45e049121ec8a634b8863729d189cc3ce4725c6064ef7576
+    sha256
+    sha256
+    append 6c4709632ebd7718718d24e4217822ba58ab9a469423b0e2d85b25ba639378d6
+    sha256
+    sha256
+    verify BitcoinBlockHeaderAttestation(979233)
+    # Bitcoin block merkle root 7d5af457eb9a457b2997adfbde25c8bf637106f8def8a9479b6805198db5a4c2
+ -> append c7ac33859fdb5432d9ff528a22407f61
+    sha256
+    append 3f473faa8df7a8dca20589e8cf9a1c1fa58cddb285f5444a5dc58e7c46164dd0
+    sha256
+    prepend 2dfed77ef5d226dbe4e2b9ee1dc32f559f73406a6b50608781c86003cf8d6b73
+    sha256
+    prepend 6b1770a6
+    append 2b7bd9c06f8e1bcd
+    verify PendingAttestation('https://btc.calendar.catallaxy.com')
+ -> append dfa800c6becd53812cfd7deec443be34
+    sha256
+    append d0217c08d5b10c132ead757acfaa66789ce8defa7b17da66d1a230e654ea3fa6
+    sha256
+    prepend 93288b29ec381c10f5eeca6c12d7c344c07e9415c7556cc4ec82dd3b6af62895
+    sha256
+    prepend 5ef65516338bf849093a0e0eb73bbc8219678c08bc81897b0e68e6593aff5a9a
+    sha256
+    prepend 6b1770a6
+    append a96e5dd1a79a8b42
+    verify PendingAttestation('https://finney.calendar.eternitywall.com')
+
+
+--- Independent cross-check against the Bitcoin blockchain (mempool.space API, fetched 2026-12-08) ---
+GET https://mempool.space/api/block-height/979233
+000000000000000000014a5bc36fd9c386764c52025042ebbf52b5b8f91568e5
+
+GET https://mempool.space/api/block/000000000000000000014a5bc36fd9c386764c52025042ebbf52b5b8f91568e5
+{"id":"000000000000000000014a5bc36fd9c386764c52025042ebbf52b5b8f91568e5","height":979233,"timestamp":1796700361,"tx_count":8619,"merkle_root":"7d5af457eb9a457b2997adfbde25c8bf637106f8def8a9479b6805198db5a4c2","previousblockhash":"000000000000000000009c2100143872cb7a98e39346c7caf04e27fa0c9a235be"}
+Block time 1796700361 = 2026-12-08 03:26:01 UTC.
+The block's merkle root equals the merkle root both upgraded proofs'
+BitcoinBlockHeaderAttestation(979233) paths compute (see ots info
+decodes above): 7d5af457eb9a457b2997adfbde25c8bf637106f8def8a9479b6805198db5a4c2.
+
+GET https://mempool.space/api/tx/9764a1f2612272c86ad273644449e83d40748ce4061001df6a33c4fa268f51c3
+confirmed: true, block_height: 979233, block_time: 1796700361 (the bob
+calendar aggregation transaction named in both proofs' attestation paths).
+
+GET https://mempool.space/api/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8
+confirmed: true, block_height: 979233, block_time: 1796700361 (the alice
+calendar aggregation transaction; the alice branches of the upgraded
+proofs remain PendingAttestation — the bob attestation is the one
+carried in the proofs).
+
+CONCLUSION: Proof E is CONFIRMED. Both evidence manifests — the interim
+BANKING-EVIDENCE-MANIFEST.json (SHA-256 6cbd2e7f…d66) and its successor
+FINAL-EVIDENCE-MANIFEST.json (SHA-256 4cdce118…d6d11c9) — carry a
+BitcoinBlockHeaderAttestation in Bitcoin block 979233
+(2026-12-08 03:26:01 UTC).
+Block: https://mempool.space/block/979233
+Bob aggregation tx:   https://mempool.space/tx/9764a1f2612272c86ad273644449e83d40748ce4061001df6a33c4fa268f51c3
+Alice aggregation tx: https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8
+```

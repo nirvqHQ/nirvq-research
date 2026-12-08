@@ -42,7 +42,7 @@ in this repository.
 | *Sealing Bitcoin's Long-Lived Secrets* — post-quantum archive protection for the Bitcoin ecosystem, without a protocol change | 70 | 31 artefacts; hashes printed in the Proof Annex (no single manifest file) | **Confirmed** — Bitcoin block [979218](https://mempool.space/block/979218) | [Folder](bitcoin/) · [PDF](https://nirvq.xyz/docs/NIRVQ-BITCOIN-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963103) |
 | *Sealing Ethereum's Long-Lived Secrets* — post-quantum archive protection for validator, staking and custody infrastructure, without a protocol change | 49 | 58 artefacts, SHA-256 manifest — all 58 entries verify OK | **Executed** — Sepolia testnet, block [12292921](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99) (testnet) | [Folder](ethereum/) · [PDF](https://nirvq.xyz/docs/NIRVQ-ETHEREUM-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963115) |
 | *Sealing Solana's Long-Lived Secrets* — post-quantum archive protection for validator, staking, protocol and custody infrastructure, without a protocol change | 56 | 85 artefacts, SHA-256 manifest — all 85 entries verify OK | **Executed** — Solana devnet, slot [530683591](https://explorer.solana.com/tx/4kwhHob5AshLfA54dvR7SkFqxh26FLaNrYhbxN5StGYshnbtAfhrq8m8aivRCGFrTr7YCSpMFc1qzhB4eNZ8Dps7?cluster=devnet) (devnet) | [Folder](solana/) · [PDF](https://nirvq.xyz/docs/NIRVQ-SOLANA-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963128) |
-| *Sealing the Bank Archive* — post-quantum protection for banking's long-lived records: key-ceremony archives, retained KYC and core-banking records | 40 | 64 artefacts, SHA-256 manifest — all 64 entries verify OK | Calendar-attested — Bitcoin confirmation pending; no block claimed | [Folder](banking/) · [PDF](https://nirvq.xyz/docs/NIRVQ-BANKING-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963149) |
+| *Sealing the Bank Archive* — post-quantum protection for banking's long-lived records: key-ceremony archives, retained KYC and core-banking records | 44 | 65 artefacts, SHA-256 manifest — all 65 entries verify OK | Confirmed — Bitcoin block [979233](https://mempool.space/block/979233) | [Folder](banking/) · [PDF](https://nirvq.xyz/docs/NIRVQ-BANKING-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963149) |
 | *Sealing the Record of AI* — post-quantum archive protection for the AI ecosystem's long-lived secrets: training-data archives, provenance and release-signing records | 46 | 65 artefacts, SHA-256 manifest — all 65 entries verify OK | Confirmed — Bitcoin block [979233](https://mempool.space/block/979233) | [Folder](ai/) · [PDF](https://nirvq.xyz/docs/NIRVQ-AI-PAPER.pdf) · [DOI](https://doi.org/10.5281/zenodo.24963176) |
 
 Each folder also carries its own README with the paper's proof verdicts,
@@ -70,12 +70,12 @@ sha256sum -c BUNDLE-SHA256-MANIFEST.txt
 # expect: all 58 entries OK
 ```
 
-**Banking** (64 entries):
+**Banking** (65 entries):
 
 ```sh
 cd banking/evidence
 sha256sum -c BUNDLE-SHA256-MANIFEST.txt
-# expect: all 64 entries OK
+# expect: all 65 entries OK
 ```
 
 **Solana** (85 entries):
@@ -210,10 +210,18 @@ ots info ANCHOR-MANIFEST.json.ots
   [`banking/evidence/proof-e/BANKING-EVIDENCE-MANIFEST.json`](banking/evidence/proof-e/BANKING-EVIDENCE-MANIFEST.json)
   and the final
   [`banking/evidence/proof-e/FINAL-EVIDENCE-MANIFEST.json`](banking/evidence/proof-e/FINAL-EVIDENCE-MANIFEST.json)
-  — with OpenTimestamps. Both proofs are **calendar-attested /
-  Bitcoin-pending**: they carry calendar `PendingAttestation`s and **no
-  Bitcoin block attestation — no block is claimed for either**. The
-  banking bundle ships the decoded verification output of the
+  — with OpenTimestamps. Both proofs have since been upgraded and
+  verified against **Bitcoin block [979233](https://mempool.space/block/979233)**
+  (2026-12-08 03:26:01 UTC), via the bob calendar's aggregation
+  transaction
+  [`9764a1f2612272c86ad273644449e83d40748ce4061001df6a33c4fa268f51c3`](https://mempool.space/tx/9764a1f2612272c86ad273644449e83d40748ce4061001df6a33c4fa268f51c3);
+  the alice calendar's aggregation transaction
+  [`62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8`](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8)
+  was confirmed in the same block, and the remaining calendar branches
+  remain `PendingAttestation` in the upgraded proofs. The upgrade and
+  verification log ships in the bundle at
+  [`banking/evidence/proof-e/upgrade-verify.log`](banking/evidence/proof-e/upgrade-verify.log).
+  The banking bundle also ships the decoded verification output of the
   block-979115 precedent check
   ([`banking/evidence/proof-e/precedent-979115-verify-output.log`](banking/evidence/proof-e/precedent-979115-verify-output.log)).
   The two `.ots` proofs are binary artefacts added by the separate

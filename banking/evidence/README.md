@@ -13,9 +13,10 @@ of *Sealing the Bank Archive* and reproduced in full in its Appendix A
 - `proof-d/` — measurement harness + three runs' raw data (Run 2 primary;
   Run 1 contended, preserved). Overhead confirmed at 10,495 B.
 - `proof-e/` — OpenTimestamps: interim manifest stamp, final evidence
-  manifest + stamp (both calendar-attested / Bitcoin-PENDING), and the
-  decoded block-979115 precedent verification output.
+  manifest + stamp (both upgraded and CONFIRMED in Bitcoin block
+  979233 — see `upgrade-verify.log`), and the decoded block-979115
+  precedent verification output.
 
 Verify: `cd evidence && sha256sum -c BUNDLE-SHA256-MANIFEST.txt`
-(64 files listed). All payloads are synthetic. Runtime lock
+(65 files listed). All payloads are synthetic. Runtime lock
 sidecars (`*.lock`, 0 bytes) are writer artefacts and are not listed.
