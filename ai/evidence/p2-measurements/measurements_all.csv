@@ -1,0 +1,11 @@
+configuration,payload_bytes,status,envelope_bytes,overhead_bytes,seal_n,seal_median_ms,seal_min_ms,seal_max_ms,seal_mean_ms,open_n,open_median_ms,open_min_ms,open_max_ms,open_mean_ms,rewrap_n,rewrap_median_ms,rewrap_min_ms,rewrap_max_ms,rewrap_mean_ms,error
+as-shipped,1024,complete,11519,10495,20,17.036,16.549,27.128,18.776,20,27.052,24.655,71.854,32.133,20,46.462,41.41,98.681,58.392,
+as-shipped,262144,complete,272639,10495,10,23.962,18.381,96.72,43.133,10,65.44,26.534,87.75,57.862,10,87.873,43.135,217.554,95.14,
+as-shipped,1048576,complete,1059071,10495,5,30.511,22.428,88.199,46.299,5,78.206,53.369,132.824,83.996,5,86.607,56.305,131.31,93.866,
+as-shipped,10485760,complete,10496255,10495,5,94.98,69.769,365.454,156.494,5,94.078,84.469,131.198,98.388,5,289.504,164.393,486.214,288.792,
+as-shipped,104857600,FAILED_SealError,,,,,,,,,,,,,,,,,,SealError: body exceeds core cap
+as-shipped,16777216,complete,16787711,10495,3,150.164,123.681,172.915,148.92,3,94.73,85.013,112.912,97.552,3,186.159,180.012,199.666,188.612,
+as-shipped,16777217,FAILED_SealError,,,,,,,,,,,,,,,,,,SealError: body exceeds core cap
+as-shipped,1073741824,FAILED_SealError,,,,,,,,,,,,,,,,,,SealError: body exceeds core cap
+cap-lifted-supplementary,104857600,complete,104868095,10495,3,1389.122,760.846,1691.266,1280.411,3,409.105,405.254,698.293,504.217,3,1255.367,898.008,1513.579,1222.318,
+cap-lifted-supplementary,1073741824,seal_open_complete_rewrap_done_verify_memory_failed,1073752319,10495,1,10599.055,10599.055,10599.055,10599.055,1,4224.353,4224.353,4224.353,4224.353,,,,,,

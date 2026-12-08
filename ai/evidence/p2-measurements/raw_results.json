@@ -1,0 +1,538 @@
+{
+  "sizes": {
+    "1024": {
+      "payload_bytes": 1024,
+      "status": "complete",
+      "payload_sha256": "b5115acc326fbc35d59745ff1e0894df3acab1c7b4ba112048e44fe09545c7a9",
+      "envelope_bytes_samples": [
+        11519,
+        11519,
+        11519
+      ],
+      "envelope_bytes": 11519,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 1024.90234375,
+      "seal": {
+        "n": 20,
+        "median_ms": 17.035755,
+        "min_ms": 16.54859,
+        "max_ms": 27.128279,
+        "mean_ms": 18.77608705,
+        "p25_ms": 16.810422000000003,
+        "p75_ms": 20.22222825,
+        "iqr_ms": 3.411806249999998,
+        "samples_ms": [
+          23.551942,
+          21.505066,
+          20.244387,
+          20.214842,
+          16.696462,
+          16.926496,
+          16.772355,
+          16.899676,
+          16.740808,
+          24.205571,
+          17.581337,
+          17.047838,
+          17.023672,
+          16.823111,
+          27.128279,
+          17.237452,
+          16.917062,
+          16.576762,
+          16.54859,
+          18.880033
+        ]
+      },
+      "seal_throughput_MiB_s_from_median": 0.057324286478644466,
+      "open": {
+        "n": 20,
+        "median_ms": 27.052045,
+        "min_ms": 24.654944,
+        "max_ms": 71.853849,
+        "mean_ms": 32.13285845,
+        "p25_ms": 25.06162825,
+        "p75_ms": 30.22383825,
+        "iqr_ms": 5.162210000000002,
+        "samples_ms": [
+          27.589069,
+          32.274327,
+          28.115638,
+          58.088959,
+          26.015652,
+          25.066861,
+          24.868364,
+          24.782976,
+          24.757027,
+          24.654944,
+          25.04593,
+          26.515021,
+          25.179039,
+          27.948328,
+          29.540342,
+          28.941635,
+          35.076936,
+          49.87249,
+          71.853849,
+          26.469782
+        ]
+      },
+      "open_throughput_MiB_s_from_median": 0.03609939655209061,
+      "rewrap": {
+        "n": 20,
+        "median_ms": 46.462142,
+        "min_ms": 41.410104,
+        "max_ms": 98.681047,
+        "mean_ms": 58.39177325000001,
+        "p25_ms": 42.152693750000005,
+        "p75_ms": 71.26717550000001,
+        "iqr_ms": 29.114481750000003,
+        "samples_ms": [
+          69.17747,
+          49.462877,
+          53.469389,
+          64.957007,
+          42.16181,
+          41.410104,
+          42.441438,
+          41.460629,
+          61.412348,
+          43.461407,
+          41.505346,
+          43.460826,
+          41.818616,
+          42.125345,
+          42.556862,
+          77.536292,
+          87.608461,
+          98.681047,
+          95.791578,
+          87.336613
+        ]
+      },
+      "rewrap_envelope_bytes_samples": [
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519,
+        11519
+      ],
+      "peak_rss_mb_at_size_end": 33.078125
+    },
+    "262144": {
+      "payload_bytes": 262144,
+      "status": "complete",
+      "payload_sha256": "46a2c94e648f93404c4a372183368584541279c5c78ee4b86fd8789d2f722597",
+      "envelope_bytes_samples": [
+        272639,
+        272639,
+        272639
+      ],
+      "envelope_bytes": 272639,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 4.0035247802734375,
+      "seal": {
+        "n": 10,
+        "median_ms": 23.9615505,
+        "min_ms": 18.381136,
+        "max_ms": 96.719779,
+        "mean_ms": 43.1327924,
+        "p25_ms": 19.92263975,
+        "p75_ms": 67.764381,
+        "iqr_ms": 47.84174125,
+        "samples_ms": [
+          26.359488,
+          53.168538,
+          19.658499,
+          18.381136,
+          83.12942,
+          19.002727,
+          96.719779,
+          72.629662,
+          20.715062,
+          21.563613
+        ]
+      },
+      "seal_throughput_MiB_s_from_median": 10.43338159606992,
+      "open": {
+        "n": 10,
+        "median_ms": 65.4400165,
+        "min_ms": 26.533979,
+        "max_ms": 87.749662,
+        "mean_ms": 57.8615124,
+        "p25_ms": 38.40025225,
+        "p75_ms": 73.2077095,
+        "iqr_ms": 34.807457250000006,
+        "samples_ms": [
+          64.562046,
+          79.759282,
+          28.919753,
+          66.317987,
+          41.600038,
+          87.749662,
+          72.342661,
+          26.533979,
+          73.496059,
+          37.333657
+        ]
+      },
+      "open_throughput_MiB_s_from_median": 3.820292435286901,
+      "rewrap": {
+        "n": 10,
+        "median_ms": 87.8725915,
+        "min_ms": 43.135468,
+        "max_ms": 217.553632,
+        "mean_ms": 95.13962330000001,
+        "p25_ms": 72.8145485,
+        "p75_ms": 104.29152225,
+        "iqr_ms": 31.47697375,
+        "samples_ms": [
+          106.500151,
+          97.665636,
+          217.553632,
+          75.09845,
+          120.058752,
+          84.676719,
+          91.068464,
+          72.053248,
+          43.585713,
+          43.135468
+        ]
+      },
+      "rewrap_envelope_bytes_samples": [
+        272639,
+        272639,
+        272639,
+        272639,
+        272639,
+        272639,
+        272639,
+        272639,
+        272639,
+        272639
+      ],
+      "peak_rss_mb_at_size_end": 35.0390625
+    },
+    "1048576": {
+      "payload_bytes": 1048576,
+      "status": "complete",
+      "payload_sha256": "40ff661a0e02061819e9ae24cc07564fb948fa633c65a72770ad7c080a5322e5",
+      "envelope_bytes_samples": [
+        1059071,
+        1059071,
+        1059071
+      ],
+      "envelope_bytes": 1059071,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 1.0008811950683594,
+      "seal": {
+        "n": 5,
+        "median_ms": 30.510726,
+        "min_ms": 22.427957,
+        "max_ms": 88.198695,
+        "mean_ms": 46.2985066,
+        "p25_ms": 24.516657,
+        "p75_ms": 65.838498,
+        "iqr_ms": 41.321841000000006,
+        "samples_ms": [
+          30.510726,
+          24.516657,
+          65.838498,
+          22.427957,
+          88.198695
+        ]
+      },
+      "seal_throughput_MiB_s_from_median": 32.77535906552994,
+      "open": {
+        "n": 5,
+        "median_ms": 78.205635,
+        "min_ms": 53.369449,
+        "max_ms": 132.824135,
+        "mean_ms": 83.9958508,
+        "p25_ms": 67.686998,
+        "p75_ms": 87.893037,
+        "iqr_ms": 20.206039000000004,
+        "samples_ms": [
+          67.686998,
+          132.824135,
+          78.205635,
+          87.893037,
+          53.369449
+        ]
+      },
+      "open_throughput_MiB_s_from_median": 12.786802383229803,
+      "rewrap": {
+        "n": 5,
+        "median_ms": 86.60671,
+        "min_ms": 56.304726,
+        "max_ms": 131.309676,
+        "mean_ms": 93.8655756,
+        "p25_ms": 77.345536,
+        "p75_ms": 117.76123,
+        "iqr_ms": 40.415694,
+        "samples_ms": [
+          56.304726,
+          131.309676,
+          77.345536,
+          86.60671,
+          117.76123
+        ]
+      },
+      "rewrap_envelope_bytes_samples": [
+        1059071,
+        1059071,
+        1059071,
+        1059071,
+        1059071
+      ],
+      "peak_rss_mb_at_size_end": 40.36328125
+    },
+    "10485760": {
+      "payload_bytes": 10485760,
+      "status": "complete",
+      "payload_sha256": "e76088b5fe996d5d0656242969f3d9408d6be09afc9822fbaa447e070e8f8d70",
+      "envelope_bytes_samples": [
+        10496255,
+        10496255
+      ],
+      "envelope_bytes": 10496255,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 0.10008811950683594,
+      "seal": {
+        "n": 5,
+        "median_ms": 94.980294,
+        "min_ms": 69.769387,
+        "max_ms": 365.453521,
+        "mean_ms": 156.494053,
+        "p25_ms": 94.973022,
+        "p75_ms": 157.294041,
+        "iqr_ms": 62.32101899999999,
+        "samples_ms": [
+          365.453521,
+          69.769387,
+          94.980294,
+          94.973022,
+          157.294041
+        ]
+      },
+      "seal_throughput_MiB_s_from_median": 105.28499732797205,
+      "open": {
+        "n": 5,
+        "median_ms": 94.078232,
+        "min_ms": 84.468707,
+        "max_ms": 131.197848,
+        "mean_ms": 98.38818239999999,
+        "p25_ms": 84.646042,
+        "p75_ms": 97.550083,
+        "iqr_ms": 12.904041000000007,
+        "samples_ms": [
+          131.197848,
+          84.646042,
+          84.468707,
+          97.550083,
+          94.078232
+        ]
+      },
+      "open_throughput_MiB_s_from_median": 106.2945145482751,
+      "rewrap": {
+        "n": 5,
+        "median_ms": 289.504286,
+        "min_ms": 164.392706,
+        "max_ms": 486.214454,
+        "mean_ms": 288.7922638,
+        "p25_ms": 196.93214,
+        "p75_ms": 306.917733,
+        "iqr_ms": 109.985593,
+        "samples_ms": [
+          289.504286,
+          486.214454,
+          164.392706,
+          196.93214,
+          306.917733
+        ]
+      },
+      "rewrap_envelope_bytes_samples": [
+        10496255,
+        10496255,
+        10496255,
+        10496255,
+        10496255
+      ],
+      "peak_rss_mb_at_size_end": 104.61328125
+    },
+    "104857600": {
+      "payload_bytes": 104857600,
+      "status": "FAILED_SealError",
+      "payload_sha256": "6b1141495375ff33f3bbd831f2851293e19d0a374fd2d411c371b2e3f50155a3",
+      "error": "SealError: body exceeds core cap",
+      "peak_rss_mb_at_failure": 288.5859375
+    },
+    "16777216": {
+      "payload_bytes": 16777216,
+      "status": "complete",
+      "payload_sha256": "224ac3b8e9d10de8eb0568ad70390f5c05eba003d8386ef9cc384ec2d7f85512",
+      "envelope_bytes_samples": [
+        16787711,
+        16787711
+      ],
+      "envelope_bytes": 16787711,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 0.06255507469177246,
+      "seal": {
+        "n": 3,
+        "median_ms": 150.16376,
+        "min_ms": 123.680988,
+        "max_ms": 172.915102,
+        "mean_ms": 148.91995,
+        "p25_ms": 136.922374,
+        "p75_ms": 161.53943099999998,
+        "iqr_ms": 24.61705699999999,
+        "samples_ms": [
+          172.915102,
+          123.680988,
+          150.16376
+        ]
+      },
+      "seal_throughput_MiB_s_from_median": 106.55034210651091,
+      "open": {
+        "n": 3,
+        "median_ms": 94.730078,
+        "min_ms": 85.012912,
+        "max_ms": 112.911675,
+        "mean_ms": 97.55155500000001,
+        "p25_ms": 89.87149500000001,
+        "p75_ms": 103.8208765,
+        "iqr_ms": 13.949381499999987,
+        "samples_ms": [
+          112.911675,
+          94.730078,
+          85.012912
+        ]
+      },
+      "open_throughput_MiB_s_from_median": 168.9009482289247,
+      "rewrap": {
+        "n": 3,
+        "median_ms": 186.158662,
+        "min_ms": 180.012084,
+        "max_ms": 199.665505,
+        "mean_ms": 188.61208366666665,
+        "p25_ms": 183.085373,
+        "p75_ms": 192.9120835,
+        "iqr_ms": 9.82671049999999,
+        "samples_ms": [
+          199.665505,
+          180.012084,
+          186.158662
+        ]
+      },
+      "rewrap_envelope_bytes_samples": [
+        16787711,
+        16787711,
+        16787711
+      ],
+      "peak_rss_mb_at_size_end": 146.90625
+    },
+    "16777217": {
+      "payload_bytes": 16777217,
+      "status": "FAILED_SealError",
+      "payload_sha256": "ba35a94c5745509b52906e20215f4e0821a9ce4a8611a76ac754ec03229787a2",
+      "error": "SealError: body exceeds core cap",
+      "peak_rss_mb_at_failure": 146.90625
+    },
+    "1073741824": {
+      "payload_bytes": 1073741824,
+      "status": "FAILED_SealError",
+      "error": "SealError: body exceeds core cap",
+      "refusal_latency_ms": 0.092298,
+      "payload_construction": "1 MiB os.urandom block repeated to 1 GiB (cap check precedes encryption, content irrelevant)"
+    }
+  },
+  "meta": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu": "x86_64",
+    "profile": "VAULT",
+    "timing": "time.perf_counter_ns around single operation",
+    "payload": "random.Random(20261208).randbytes(size) per size (deterministic content, size is what matters)",
+    "warmup": "2 seal + 2 open + 1 rewrap on 256 B, untimed, discarded",
+    "reps_table": {
+      "1024": {
+        "size_samples": 3,
+        "seal": 20,
+        "open": 20,
+        "rewrap": 20
+      },
+      "262144": {
+        "size_samples": 3,
+        "seal": 10,
+        "open": 10,
+        "rewrap": 10
+      },
+      "1048576": {
+        "size_samples": 3,
+        "seal": 5,
+        "open": 5,
+        "rewrap": 5
+      },
+      "10485760": {
+        "size_samples": 2,
+        "seal": 5,
+        "open": 5,
+        "rewrap": 5
+      },
+      "104857600": {
+        "size_samples": 2,
+        "seal": 3,
+        "open": 3,
+        "rewrap": 3
+      },
+      "16777216": {
+        "size_samples": 2,
+        "seal": 3,
+        "open": 3,
+        "rewrap": 3
+      },
+      "16777217": {
+        "size_samples": 1,
+        "seal": 1,
+        "open": 1,
+        "rewrap": 1
+      },
+      "1073741824": {
+        "size_samples": 1,
+        "seal": 1,
+        "open": 1,
+        "rewrap": 1
+      }
+    },
+    "sister_paper_overhead_reference_bytes": 10495,
+    "note": "Track 25 of the NIRVQ-AI paper; modelled on nirvq-bitcoin-paper/track33/benchmark.py",
+    "backend_label": "REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)",
+    "liboqs_version": "0.16.0",
+    "mlkem768": {
+      "ct_len": 1088,
+      "ek_len": 1184
+    },
+    "hqc192": {
+      "ct_len": 8978,
+      "ek_len": 4514,
+      "name": "HQC-192"
+    }
+  }
+}

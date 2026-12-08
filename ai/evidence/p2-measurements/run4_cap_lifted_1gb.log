@@ -1,0 +1,11 @@
+SUPPLEMENTARY: MAX_BODY_BYTES 16777216 -> 2147483648, MAX_ENVELOPE_BYTES 67108864 -> 4294967296 (in-process only)
+liboqs-python faulthandler is disabled
+backend_label=REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+liboqs_version=0.16.0
+warmup done
+=== size 1073741824 (size_samples 1, seal 1, open 1, rewrap 1) ===
+payload generated, peak RSS so far 2069 MiB
+envelope 1073752319 B, overhead 10495 B
+seal median 10599.055 ms, peak RSS 4119 MiB
+open median 4224.353 ms, peak RSS 4120 MiB
+exit=137

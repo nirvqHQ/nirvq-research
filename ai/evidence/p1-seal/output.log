@@ -1,0 +1,122 @@
+COMMAND: ~/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/python ~/workspace/nirvq-ai-paper/track24/track24_checkpoint_seal_proof.py
+CWD: /home/hatch/workspace/nirvq-prod-verify/nirvq-system-main
+checkpoint archive members: ['manifest.json', 'tensors/embed_tokens_weight.bin', 'tensors/layers_0_attn_q_proj_weight.bin', 'tensors/layers_0_attn_k_proj_weight.bin', 'tensors/layers_0_attn_v_proj_weight.bin', 'tensors/layers_0_attn_o_proj_weight.bin', 'tensors/layers_0_mlp_up_proj_weight.bin', 'tensors/layers_0_mlp_down_proj_weight.bin', 'tensors/layers_1_attn_q_proj_weight.bin', 'tensors/layers_1_mlp_up_proj_weight.bin', 'tensors/final_norm_weight.bin', 'tensors/lm_head_weight.bin']
+payload description: /home/hatch/workspace/nirvq-ai-paper/track24/payload_description.json
+[PASS] 0-synthetic-checkpoint-shape — 12 tar members (11 tensor containers + manifest), 163840 B in 50-200 KB band
+plaintext archive: /home/hatch/workspace/nirvq-ai-paper/track24/synthetic_checkpoint.tar (163840 B)
+plaintext sha256: 31354026394e7a8eb16396662f1f42a5f99fa355b9fa4bb3680f7f943a0958ae
+liboqs-python faulthandler is disabled
+backend: REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+key backend: F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)
+store: /home/hatch/workspace/nirvq-ai-paper/track24/store/track24.db
+passport log: /home/hatch/workspace/nirvq-ai-paper/track24/store/track24.log.jsonl
+[PASS] 1-service-constructed-real-kem-threshold — backend_label='REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)'
+[PASS] 2-create-threshold-epoch-1 — status=ACTIVE; detail=threshold DKG: vendor (7,4) + customer ((5,3)); anchor secret DKG-defined
+[PASS] 3-beacon-heartbeat-accepted-may-seal — heartbeat accepted=True, may_seal=(True, OK)
+sealed object metadata: {
+  "object_id": "22da5aeb81086506ae0996c1ce1a6bd6d0311065232789ba9e50febd73478c36",
+  "profile": "VAULT",
+  "epoch_id": 1,
+  "envelope_bytes": 174335,
+  "body_digest": "602a996a2b795130b7fc980328a98cb4e551f464f5126f4e21d9bf4cf9453a07ab11c45677640d6e0f6d7dc487f47a16",
+  "stub": "a222cbb0dbb5ad03fd6b7cdf4443620d421b6c1045decc649a6b52e46539acd2",
+  "label": "model-checkpoint-track24",
+  "chain": "ai",
+  "status": "LIVE",
+  "passport_version": "NIRVQ-PASSPORT-v0.1-LOCAL",
+  "passport_head": "47f72fa8527265527a3d77fb8a400bdbb4e2f7a5ea26fba6270a56a750f507b39893c6f49f3f029538018e83e7634b7d",
+  "anchoring": "UNANCHORED \u2014 LOCAL LOG only; threshold PQ signatures + external anchoring Absent (F2 not landed); beacon staleness gate Absent (F3)",
+  "backend": "REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)",
+  "key_backend": "F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)"
+}
+sealed envelope: /home/hatch/workspace/nirvq-ai-paper/track24/sealed_envelope.bin (174335 B)
+envelope sha256: d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4
+[PASS] 4-seal-checkpoint-vault-epoch-1 — object_id=22da5aeb81086506ae0996c1ce1a6bd6d0311065232789ba9e50febd73478c36, envelope_bytes=174335, body_digest=602a996a2b795130b7fc980328a98cb4…
+[PASS] 5-open-byte-identical — opened 163840 B, plaintext 163840 B, equal=True, opened sha256=31354026394e7a8eb16396662f1f42a5f99fa355b9fa4bb3680f7f943a0958ae
+verify_from_log verdict (in-process, F2 ThirdPartyVerifier):
+{
+  "object_id": "22da5aeb81086506ae0996c1ce1a6bd6d0311065232789ba9e50febd73478c36",
+  "verdict": "VERIFIED-LOCAL",
+  "labels": [
+    "UNANCHORED",
+    "LOCAL LOG"
+  ],
+  "steps": {
+    "V-1": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "PASS",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "SUCCESSOR-BINDING": "PASS",
+    "LIVE-EPOCH-NOT-BURNED": "PASS"
+  },
+  "failed_step": null,
+  "failure": null,
+  "note": "Phase 2 verification via F2 ThirdPartyVerifier (V-1\u2013V-15): log + public keys alone. Threshold PQ signatures are the F2 simulated 5-of-9 ML-DSA-65 multisignature; external anchoring Absent \u2014 the log is LOCAL (OP-07 OPEN). V-11 NOT-EVALUATED (no BLS evidence, F3). This is NOT a bare VERIFIED Passport verdict."
+}
+[PASS] 6-verify-from-log-verified-local — verdict=VERIFIED-LOCAL, labels=['UNANCHORED', 'LOCAL LOG'], evaluated steps=['LIVE-EPOCH-NOT-BURNED', 'SUCCESSOR-BINDING', 'V-1', 'V-10', 'V-12', 'V-13', 'V-14', 'V-15', 'V-2', 'V-3', 'V-4', 'V-5', 'V-6', 'V-7', 'V-8', 'V-9']
+bundle: {
+  "log": "/home/hatch/workspace/nirvq-ai-paper/track24/bundle/log.jsonl",
+  "keys": "/home/hatch/workspace/nirvq-ai-paper/track24/bundle/keys.json",
+  "registry": "/home/hatch/workspace/nirvq-ai-paper/track24/bundle/registry.json",
+  "envelopes": {
+    "22da5aeb81086506ae0996c1ce1a6bd6d0311065232789ba9e50febd73478c36": "/home/hatch/workspace/nirvq-ai-paper/track24/bundle/envelope-22da5aeb81086506.bin"
+  }
+}
+standalone verifier stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": null,
+  "labels": [
+    "UNANCHORED",
+    "V-6-NOT-EVALUATED-NO-KNOWN-GOOD-SET",
+    "V-8-V-9-REST-ON-CALLER-SUPPLIED-VIEW",
+    "OPERATOR-ASSERTED-TIMESTAMPS"
+  ],
+  "object_id": "22da5aeb81086506ae0996c1ce1a6bd6d0311065232789ba9e50febd73478c36",
+  "profile": "VAULT",
+  "reason": "all evaluated steps pass",
+  "steps": {
+    "V-1": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS"
+  },
+  "verdict": "VERIFIED"
+}
+
+standalone verifier stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+standalone verifier exit code: 0
+standalone verifier verdict field: 'VERIFIED'
+[PASS] 7-standalone-bundle-verify-verified — separate process, bundle files only: exit 0, verdict 'VERIFIED'
+
+8/8 steps PASS
+TRACK24 RESULT: ALL STEPS PASS
+EXIT_CODE: 0

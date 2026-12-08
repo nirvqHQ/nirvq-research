@@ -1,0 +1,194 @@
+{
+  "sizes": {
+    "104857600": {
+      "payload_bytes": 104857600,
+      "status": "complete",
+      "payload_sha256": "e9a65c5e227974167ecc43a4c13ac768a3c944c755c55c254577d3f80277ef6b",
+      "envelope_bytes_samples": [
+        104868095,
+        104868095
+      ],
+      "envelope_bytes": 104868095,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 0.010008811950683594,
+      "seal": {
+        "n": 3,
+        "median_ms": 1389.122409,
+        "min_ms": 760.84552,
+        "max_ms": 1691.26647,
+        "mean_ms": 1280.4114663333332,
+        "p25_ms": 1074.9839645,
+        "p75_ms": 1540.1944395,
+        "iqr_ms": 465.2104750000001,
+        "samples_ms": [
+          1691.26647,
+          1389.122409,
+          760.84552
+        ]
+      },
+      "seal_throughput_MiB_s_from_median": 71.98789635248048,
+      "open": {
+        "n": 3,
+        "median_ms": 409.105473,
+        "min_ms": 405.253943,
+        "max_ms": 698.293025,
+        "mean_ms": 504.2174803333333,
+        "p25_ms": 407.179708,
+        "p75_ms": 553.699249,
+        "iqr_ms": 146.519541,
+        "samples_ms": [
+          409.105473,
+          405.253943,
+          698.293025
+        ]
+      },
+      "open_throughput_MiB_s_from_median": 244.43574236905894,
+      "rewrap": {
+        "n": 3,
+        "median_ms": 1255.367359,
+        "min_ms": 898.007654,
+        "max_ms": 1513.579279,
+        "mean_ms": 1222.3180973333335,
+        "p25_ms": 1076.6875065,
+        "p75_ms": 1384.4733190000002,
+        "iqr_ms": 307.78581250000025,
+        "samples_ms": [
+          898.007654,
+          1513.579279,
+          1255.367359
+        ]
+      },
+      "rewrap_envelope_bytes_samples": [
+        104868095,
+        104868095,
+        104868095
+      ],
+      "peak_rss_mb_at_size_end": 732.69140625
+    },
+    "1073741824": {
+      "payload_bytes": 1073741824,
+      "status": "seal_open_complete_rewrap_done_verify_memory_failed",
+      "payload_sha256": "07eb3583c56f77e6741329313c4964a0245db213296fc8a08b71d1ff7d8ebf9c",
+      "envelope_bytes_samples": [
+        1073752319
+      ],
+      "envelope_bytes": 1073752319,
+      "overhead_bytes": 10495,
+      "overhead_pct_of_payload": 0.0009774230420589447,
+      "seal": {
+        "n": 1,
+        "median_ms": 10599.055486,
+        "min_ms": 10599.055486,
+        "max_ms": 10599.055486,
+        "mean_ms": 10599.055486,
+        "p25_ms": 10599.055486,
+        "p75_ms": 10599.055486,
+        "iqr_ms": 0.0,
+        "samples_ms": [
+          10599.055486
+        ]
+      },
+      "seal_throughput_MiB_s_from_median": 96.61238224033957,
+      "open": {
+        "n": 1,
+        "median_ms": 4224.353093,
+        "min_ms": 4224.353093,
+        "max_ms": 4224.353093,
+        "mean_ms": 4224.353093,
+        "p25_ms": 4224.353093,
+        "p75_ms": 4224.353093,
+        "iqr_ms": 0.0,
+        "samples_ms": [
+          4224.353093
+        ]
+      },
+      "open_throughput_MiB_s_from_median": 242.40397936830328,
+      "rewrap_probe_run5": {
+        "source_log": "run5_rewrap_1gb_probe.log (probe_rewrap_1gb.py, memory-lean caller)",
+        "seal_ms_single": 18538.0,
+        "rewrap_ms_single": 11283.6,
+        "rewrap_envelope_bytes": 1073752319,
+        "note": "rewrap() itself COMPLETED at 1 GiB in 11,283.6 ms (single run). The subsequent verify_successor() call raised OpenFailed (ERR-OPEN-FAILED) from parse_envelope; parse_envelope wraps any underlying exception (envelope.py:226), and run6/run7 diagnostics show the underlying cause is memory: _parse and open_envelope on the successor succeed when the predecessor envelope is dropped first (run6), while verify_successor holding both envelopes plus parsed copies plus plaintext was OOM-killed outright (exit 137) on retry (run7).",
+        "verify_successor": "FAILED at 1 GiB on this machine (memory): OpenFailed in run5, SIGKILL/OOM in run7"
+      },
+      "successor_open_run6": {
+        "source_log": "run6_parse_diag.log",
+        "note": "With predecessor dropped before parsing: _parse(successor) OK (body_ciphertext 1,073,741,840 B) and open_envelope(successor) OK (1,073,741,824 B plaintext). No wire-format defect at 1 GiB."
+      }
+    }
+  },
+  "meta": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu": "x86_64",
+    "profile": "VAULT",
+    "timing": "time.perf_counter_ns around single operation",
+    "payload": "random.Random(20261208).randbytes(size) per size (deterministic content, size is what matters)",
+    "warmup": "2 seal + 2 open + 1 rewrap on 256 B, untimed, discarded",
+    "reps_table": {
+      "1024": {
+        "size_samples": 3,
+        "seal": 20,
+        "open": 20,
+        "rewrap": 20
+      },
+      "262144": {
+        "size_samples": 3,
+        "seal": 10,
+        "open": 10,
+        "rewrap": 10
+      },
+      "1048576": {
+        "size_samples": 3,
+        "seal": 5,
+        "open": 5,
+        "rewrap": 5
+      },
+      "10485760": {
+        "size_samples": 2,
+        "seal": 5,
+        "open": 5,
+        "rewrap": 5
+      },
+      "104857600": {
+        "size_samples": 2,
+        "seal": 3,
+        "open": 3,
+        "rewrap": 3
+      },
+      "16777216": {
+        "size_samples": 2,
+        "seal": 3,
+        "open": 3,
+        "rewrap": 3
+      },
+      "16777217": {
+        "size_samples": 1,
+        "seal": 1,
+        "open": 1,
+        "rewrap": 1
+      },
+      "1073741824": {
+        "size_samples": 1,
+        "seal": 1,
+        "open": 1,
+        "rewrap": 1
+      }
+    },
+    "sister_paper_overhead_reference_bytes": 10495,
+    "note": "Track 25 of the NIRVQ-AI paper; modelled on nirvq-bitcoin-paper/track33/benchmark.py",
+    "backend_label": "REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)",
+    "liboqs_version": "0.16.0",
+    "mlkem768": {
+      "ct_len": 1088,
+      "ek_len": 1184
+    },
+    "hqc192": {
+      "ct_len": 8978,
+      "ek_len": 4514,
+      "name": "HQC-192"
+    }
+  },
+  "configuration": "SUPPLEMENTARY, NON-PRODUCTION: nirvq.envelope MAX_BODY_BYTES and MAX_ENVELOPE_BYTES raised in-process only (16 MiB -> 2 GiB, 64 MiB -> 4 GiB); tree on disk unmodified. Payloads >128 MiB are a repeated 1 MiB random block."
+}

@@ -1,0 +1,43 @@
+liboqs-python faulthandler is disabled
+backend_label=REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+liboqs_version=0.16.0
+warmup done
+=== size 1024 (size_samples 3, seal 20, open 20, rewrap 20) ===
+payload generated, peak RSS so far 33 MiB
+envelope 11519 B, overhead 10495 B
+seal median 17.036 ms, peak RSS 33 MiB
+open median 27.052 ms, peak RSS 33 MiB
+rewrap median 46.462 ms, peak RSS 33 MiB
+size 1024 complete
+=== size 262144 (size_samples 3, seal 10, open 10, rewrap 10) ===
+payload generated, peak RSS so far 34 MiB
+envelope 272639 B, overhead 10495 B
+seal median 23.962 ms, peak RSS 35 MiB
+open median 65.440 ms, peak RSS 35 MiB
+rewrap median 87.873 ms, peak RSS 35 MiB
+size 262144 complete
+=== size 1048576 (size_samples 3, seal 5, open 5, rewrap 5) ===
+payload generated, peak RSS so far 36 MiB
+envelope 1059071 B, overhead 10495 B
+seal median 30.511 ms, peak RSS 39 MiB
+open median 78.206 ms, peak RSS 39 MiB
+rewrap median 86.607 ms, peak RSS 40 MiB
+size 1048576 complete
+=== size 10485760 (size_samples 2, seal 5, open 5, rewrap 5) ===
+payload generated, peak RSS so far 55 MiB
+envelope 10496255 B, overhead 10495 B
+seal median 94.980 ms, peak RSS 84 MiB
+open median 94.078 ms, peak RSS 84 MiB
+rewrap median 289.504 ms, peak RSS 105 MiB
+size 10485760 complete
+=== size 104857600 (size_samples 2, seal 3, open 3, rewrap 3) ===
+payload generated, peak RSS so far 260 MiB
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nirvq-ai-paper/track25/benchmark.py", line 180, in <module>
+    main()
+  File "/home/hatch/workspace/nirvq-ai-paper/track25/benchmark.py", line 121, in main
+    env = seal(ks, PROFILE, body, 1); env_sizes.append(len(env)); del env
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/envelope.py", line 523, in seal
+    raise SealError("body exceeds core cap")
+nirvq.errors.SealError: body exceeds core cap

@@ -18,6 +18,7 @@ source repository is private; everything here is designed to be checked
 | *Sealing Bitcoin's Long-Lived Secrets* — post-quantum archive protection for Bitcoin operators' seed backups, signing keys and recovery material, without a protocol change | Published here | [`bitcoin/`](bitcoin/) |
 | *Sealing the Bank Archive* — post-quantum protection for banking's long-lived records: key-ceremony archives, retained KYC and core-banking records | Published here | [`banking/`](banking/) |
 | *Sealing Solana's Long-Lived Secrets* — post-quantum archive protection for validator, staking, protocol and custody infrastructure, without a protocol change | Published here | [`solana/`](solana/) |
+| *Sealing the Record of AI* — post-quantum archive protection for the AI ecosystem's long-lived secrets: training-data archives, provenance and release-signing records | Published here | [`ai/`](ai/) |
 
 ## Status — read this first
 
@@ -94,6 +95,20 @@ sha256sum -c BUNDLE-SHA256-MANIFEST.txt
 envelopes, the Proof-B and wired-store databases) and the paper's PDF
 are added by a separate upload step. Until they land, their manifest
 lines cannot yet verify.
+
+**AI paper:** its bundle ships a single manifest file, like the
+Ethereum, Banking and Solana bundles:
+
+```sh
+cd ai/evidence
+sha256sum -c SHA256-MANIFEST.txt
+# expect: all 64 entries OK
+```
+
+*Publication note:* the AI bundle's binary artefacts (the sealed and
+tampered envelopes, the synthetic checkpoint tar, the two `.ots`
+proofs) and the paper's PDF are added by a separate upload step. Until
+they land, their manifest lines cannot yet verify.
 
 ### (b) Timestamp anchoring
 
@@ -175,6 +190,24 @@ Mainnet anchoring was not performed. The long-horizon anchor remains
 Bitcoin/OpenTimestamps; the block-979115 precedent above belongs to an
 earlier, different manifest and does not transfer to this paper.
 
+**AI paper:** its anchoring demonstration (P-AI-5) stamped this paper's
+evidence manifest —
+[`ai/evidence/p5-anchor/ANCHOR-MANIFEST.json`](ai/evidence/p5-anchor/ANCHOR-MANIFEST.json)
+— with OpenTimestamps. The proof is **calendar-attested /
+Bitcoin-pending**: it carries calendar `PendingAttestation`s and **no
+Bitcoin block attestation — no block is claimed for it**. At
+publication, the alice calendar reports its aggregation transaction
+([`62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8`](https://mempool.space/tx/62bb86d8cc6c9a9ce0682a21c2777c49fefe933d6468be4d36430757f8bd94f8))
+as confirmed in Bitcoin block 979233, but the OpenTimestamps client
+requires six confirmations before it will upgrade a proof, so the
+shipped `.ots` remains in its pending form and the paper's P-AI-5
+statement is unchanged. The block-979115 precedent above belongs to an
+earlier, different manifest and does not transfer to this stamp; the AI
+bundle ships that precedent's artefacts separately
+(`ai/evidence/p5-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json` and its
+`.ots`). The two `.ots` proofs are binary artefacts added by the
+separate upload step.
+
 ### (c) What the labels mean
 
 - **Asserted — not independently checkable:** results cited from internal
@@ -209,6 +242,10 @@ solana/
   NIRVQ-SOLANA-PAPER.md       — the paper, 56 pages (PDF added by separate upload)
   PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (Proofs A–E)
   evidence/                   — the Proof A–E evidence bundle (85 hashed artefacts)
+ai/
+  NIRVQ-AI-PAPER.md           — the paper, 43 pages (PDF added by separate upload)
+  PROOF-ANNEX.md              — claim → script → artefacts → hashes → result (P-AI-1 – P-AI-5)
+  evidence/                   — the P-AI-1 – P-AI-5 evidence bundle (64 hashed artefacts)
 ```
 
 © 2026 NIRVQ

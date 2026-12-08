@@ -1,0 +1,17 @@
+{
+  "purpose": "NIRVQ production-type verification run \u2014 existence anchor",
+  "run_utc": "2026-12-07T04:12:39.425511+00:00",
+  "code": "nirvqHQ/nirvq-system main @ e9d4ab3 + 2 local API-drift patches (merkle.allow_empty, RegistryView signature fields)",
+  "demo": "demo_seed_archive.py 15/15 PASS (bitcoin+ethereum), solana_run.py 6/6 PASS (solana)",
+  "bitcoin_object_epoch2_digest": "dfe92ddece652ce1",
+  "files": {
+    "btc_eth_passport_log": {
+      "sha256": "f10b14567b2c0d215f144f856bf31d20e011d0734de5c977f2e1633e3d22c825",
+      "bytes": 181241
+    },
+    "solana_passport_log": {
+      "sha256": "dd874a9ddc6e29154bd9011353d6a2923ed7ceb488ed0d669c2889e5175af61a",
+      "bytes": 62718
+    }
+  }
+}

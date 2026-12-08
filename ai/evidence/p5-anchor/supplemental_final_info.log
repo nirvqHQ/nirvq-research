@@ -1,0 +1,43 @@
+=== SUPPLEMENT: final ots info on the shipped .ots (after verify/upgrade attempts) ===
+File sha256 hash: ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f
+Timestamp:
+append 2956bbb1ee2eed631b01e842864e2dab
+sha256
+ -> append 7b949f1cda67e5ea
+    sha256
+    append fa9bdda403d52d87ac72f32fedf5c5ba
+    sha256
+    append 7f95c866d04803a2a308923aae6bc31a97c83cdff78c11903f8bfdb2c619f058
+    sha256
+    prepend 7eea9b1ab242c60c5266f086bdbffb3da963824638c821a6732287b767e7cd33
+    sha256
+    prepend 6b177100
+    append b70a29b00f43581c
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+ -> append c7ea12f1ccf8160792bf4bf4c6fc9986
+    sha256
+    prepend 6781dd28ac5d86c0dd644b394dd2db8bdd956cbd6ff697056c46a36c739be618
+    sha256
+    prepend 6b1770ff
+    append 3cfdcaceb00505f9
+    verify PendingAttestation('https://btc.calendar.catallaxy.com')
+ -> append ebb8d489e30c8cbe2ed3cd8ee102f479
+    sha256
+    prepend a0133a336d09e865c1c8091aceb2b22ed26bf8dffedeb4f814a9842655b25024
+    sha256
+    append 3f42c93f31d3d6eb9211959259351b55d189725b6459d6fc7de02cbb2e41883d
+    sha256
+    prepend 7931b3529bd139965b8b6c8ff31134db54bfd7908d3c4863caa572de5359fcb5
+    sha256
+    prepend 6b177100
+    append 089b596f04097cac
+    verify PendingAttestation('https://finney.calendar.eternitywall.com')
+
+FINAL_INFO_EXIT_CODE: 0
+total 20
+-rw-rw---- 1 root nogroup 4856 Dec  8 02:52 ANCHOR-MANIFEST.json
+-rw-rw---- 1 root nogroup  564 Dec  8 02:52 ANCHOR-MANIFEST.json.ots
+-rw-rw---- 1 root nogroup 2374 Dec  8 02:52 programme_manifest.json
+-rw-rw---- 1 root nogroup 2000 Dec  8 02:52 synthetic_checkpoint_payload.json
+ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f  anchor/ANCHOR-MANIFEST.json
+40127bf3c05f1e0ba55d442abf8258d5c71edd0db60ef00c96b1de317e20825c  anchor/ANCHOR-MANIFEST.json.ots

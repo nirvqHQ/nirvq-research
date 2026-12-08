@@ -1,0 +1,4 @@
+liboqs-python faulthandler is disabled
+payload built: 1073741824 bytes (1 MiB random block repeated; content irrelevant - cap check precedes encryption)
+seal refused after 0.092 ms: SealError: body exceeds core cap
+recorded into raw_results.json

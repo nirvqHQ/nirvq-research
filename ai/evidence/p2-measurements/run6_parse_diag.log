@@ -1,0 +1,7 @@
+liboqs-python faulthandler is disabled
+sealed, peak RSS 4128 MiB
+_parse(pred) OK, body_ct 1073741840 B
+rewrapped, new len 1073752319, peak RSS 4128 MiB
+_parse(new) OK, body_ct 1073741840 B
+open_envelope(new) OK, 1073741824 B, peak RSS 4128 MiB
+exit=0

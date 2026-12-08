@@ -1,0 +1,96 @@
+{
+  "document_type": "SYNTHETIC AI MODEL CHECKPOINT MANIFEST \u2014 TRACK 26",
+  "model": {
+    "architecture": "decoder-only transformer (synthetic config)",
+    "dtype": "float32",
+    "hidden_size": 512,
+    "name": "synthetic-transformer-track26",
+    "num_layers": 2,
+    "vocab_size": 32000
+  },
+  "optimizer_state_sha256": "a1cb80e848dd05b3d3d97069b6842909f4af7a3ab4be4f6624d52083728daebd",
+  "purpose": "NIRVQ-AI paper, Track 26: migration (P-AI-3) and failure proofs (P-AI-4) over a sealed AI checkpoint payload.",
+  "rng_state_sha256": "2290ec0cfbe5eb8691707a31bbe49eae05e31ace76bb6a723c49897d85e30914",
+  "synthetic": true,
+  "tensors": [
+    {
+      "dtype": "float32",
+      "name": "model.embed_tokens.weight",
+      "sha256": "e712287b9bd7c38ad85c46e6196031e629cb160e21a6f222e1dceb9e5d63e412",
+      "shape": [
+        32000,
+        512
+      ]
+    },
+    {
+      "dtype": "float32",
+      "name": "model.layers.0.self_attn.q_proj.weight",
+      "sha256": "62a4a0da146907f69e979ceba9d5ff899b3704e1fc9dde32a28dad807ad9d1c3",
+      "shape": [
+        512,
+        512
+      ]
+    },
+    {
+      "dtype": "float32",
+      "name": "model.layers.0.self_attn.k_proj.weight",
+      "sha256": "8d8899cc7ed1e4ae33957c2cc91a135ed4c76fe3e8c125f279c411e3f40d72de",
+      "shape": [
+        512,
+        512
+      ]
+    },
+    {
+      "dtype": "float32",
+      "name": "model.layers.0.mlp.gate_proj.weight",
+      "sha256": "fcb2866482591e5eb4ea6263c6dfdb9b11fdf067e7dbb3fa2fb05adca0c8b191",
+      "shape": [
+        1376,
+        512
+      ]
+    },
+    {
+      "dtype": "float32",
+      "name": "model.layers.1.self_attn.q_proj.weight",
+      "sha256": "a94e51bba97c0646df05bf5dd97762df96d02a249f7bedeb6502542cb0e06be1",
+      "shape": [
+        512,
+        512
+      ]
+    },
+    {
+      "dtype": "float32",
+      "name": "model.layers.1.mlp.down_proj.weight",
+      "sha256": "12c9a3a67c00356556381214a8382196afc0048f1ca6d222a7839b27d7f5080d",
+      "shape": [
+        512,
+        1376
+      ]
+    },
+    {
+      "dtype": "float32",
+      "name": "model.norm.weight",
+      "sha256": "a280b885f287495abb01cbad23d355d2acd076c8109de58fa9e97a145b26b097",
+      "shape": [
+        512
+      ]
+    },
+    {
+      "dtype": "float32",
+      "name": "lm_head.weight",
+      "sha256": "228a35a947127e8646a45e0d195093acc8ad7387008ed1fee34e5b3c9fcf15f8",
+      "shape": [
+        32000,
+        512
+      ]
+    }
+  ],
+  "training": {
+    "epoch": 3,
+    "global_step": 42000,
+    "learning_rate": 0.0002,
+    "loss_last_window": 1.8731,
+    "optimizer": "AdamW (synthetic state digests only)"
+  },
+  "warning": "Fully synthetic checkpoint payload for the NIRVQ-AI paper proof tracks. Tensor entries are metadata plus name-derived digests only \u2014 no real weights, no real training data, no real keys."
+}

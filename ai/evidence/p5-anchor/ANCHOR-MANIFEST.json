@@ -1,0 +1,83 @@
+{
+  "purpose": "NIRVQ-AI paper Track 27 (Annex P-AI-5) - OpenTimestamps anchoring demo: existence anchor for this paper's demo evidence root, built over Track 24's completed seal artefacts",
+  "run_utc": "2026-12-08T02:52:42.007072+00:00",
+  "method": "Precedent: NIRVQ Bitcoin paper Track 30 - a JSON manifest naming the evidence files by SHA-256 is stamped with OpenTimestamps (ots stamp); calendars attest first, Bitcoin block attestation follows later via ots upgrade. Checkpoint block below is parsed from Track 24's Passport log and cross-checked in the builder (single-entry batch: merkle_root == entry_hash == passport_head).",
+  "precedent_anchor": "~/workspace/nirvq-bitcoin-paper/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json.ots - confirmed in Bitcoin block 979115 (re-verified separately in this track; see REPORT.md)",
+  "supersedes": "track27/superseded-v1/ANCHOR-MANIFEST.json (sha256 b958d21d4e7b2ade5be40c4dc54669132332c1cae36cdc2e633b980e698f3e6a, stamped 2026-12-08T02:51Z while Track 24 was still running; preserved, not deleted)",
+  "object_id": "22da5aeb81086506ae0996c1ce1a6bd6d0311065232789ba9e50febd73478c36",
+  "passport_checkpoint": {
+    "checkpoint_log_index": 1,
+    "batch_index": 0,
+    "entry_indices": [
+      0
+    ],
+    "entry_hashes_sha384": [
+      "47f72fa8527265527a3d77fb8a400bdbb4e2f7a5ea26fba6270a56a750f507b39893c6f49f3f029538018e83e7634b7d"
+    ],
+    "merkle_root_sha384": "47f72fa8527265527a3d77fb8a400bdbb4e2f7a5ea26fba6270a56a750f507b39893c6f49f3f029538018e83e7634b7d",
+    "merkle_root_note": "SHA-384 (48 B) NIRVQ Passport Merkle root; single-entry batch, so root == the SEAL entry_hash == passport_head 47f72fa8...e7634b7d (Track 24 output.log)",
+    "checkpoint_log_hash_sha384": "ba29f1bd81b06b33fe29b83fa1e3a2d0c89bd094a3ae3327d4f223d05e10c14fce6ced3c325349245a557c1880fc93ba",
+    "checkpoint_signed": true,
+    "checkpoint_valid_signers": 5,
+    "head_attestation_log_index": 2,
+    "head_attestation_head_index": 1,
+    "head_attestation_head_hash_sha384": "ba29f1bd81b06b33fe29b83fa1e3a2d0c89bd094a3ae3327d4f223d05e10c14fce6ced3c325349245a557c1880fc93ba",
+    "checkpoint_ts": "2026-12-08T02:51:26.472546+00:00"
+  },
+  "envelope_sha256": "d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4",
+  "evidence_root_sha256": "18c5ecb441041d64416407650193cc977ca86326bd03c64661ddcb9743807729",
+  "evidence_root_rule": "SHA256 over the concatenated raw 32-byte SHA-256 digests of every file in 'files', in the listed order",
+  "covers_exactly": "Only the files listed under 'files' below: Track 24's seal artefacts (passport logs, sealed envelopes, bundle keys/registry, synthetic checkpoint plaintext tar, payload description), Track 27's synthetic checkpoint payload, and Track 27's programme manifest. No paper draft and no other track's artefacts are covered.",
+  "files": {
+    "track24_passport_log_bundle": {
+      "path": "track24/bundle/log.jsonl",
+      "sha256": "799d36620edfeb3e46f4c44b4caf0b39f6bd19defbf227dffaf882cbabc0da65",
+      "bytes": 55005
+    },
+    "track24_passport_log_store": {
+      "path": "track24/store/track24.log.jsonl",
+      "sha256": "799d36620edfeb3e46f4c44b4caf0b39f6bd19defbf227dffaf882cbabc0da65",
+      "bytes": 55005
+    },
+    "track24_sealed_envelope": {
+      "path": "track24/sealed_envelope.bin",
+      "sha256": "d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4",
+      "bytes": 174335
+    },
+    "track24_bundle_envelope": {
+      "path": "track24/bundle/envelope-22da5aeb81086506.bin",
+      "sha256": "d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4",
+      "bytes": 174335
+    },
+    "track24_bundle_keys": {
+      "path": "track24/bundle/keys.json",
+      "sha256": "642b34a9bf666c6b62a38939140ae537528d7e1f0ba3b3aaeb35602f78f8bfef",
+      "bytes": 47163
+    },
+    "track24_bundle_registry": {
+      "path": "track24/bundle/registry.json",
+      "sha256": "97d8a0f41dd8ccb14e1cf1463c09d0279b6cd03e7274834e8c723c3e04032bf3",
+      "bytes": 470
+    },
+    "track24_synthetic_checkpoint_plaintext": {
+      "path": "track24/synthetic_checkpoint.tar",
+      "sha256": "31354026394e7a8eb16396662f1f42a5f99fa355b9fa4bb3680f7f943a0958ae",
+      "bytes": 163840
+    },
+    "track24_payload_description": {
+      "path": "track24/payload_description.json",
+      "sha256": "04560cf73cc29339e30a7c48ec43afb39e8c5730fd39d5d137a812e4429bdfc3",
+      "bytes": 2455
+    },
+    "track27_synthetic_checkpoint_payload": {
+      "path": "track27/anchor/synthetic_checkpoint_payload.json",
+      "sha256": "07e3284e4f5b5d714a15ddb0ef9e5f750f5bdc5c0d48956e609276896ddcab5c",
+      "bytes": 2000
+    },
+    "track27_programme_manifest": {
+      "path": "track27/anchor/programme_manifest.json",
+      "sha256": "716ee33d42e561a11f2df366c9bc2a7f0a013f5269061e861cc8870fa169588b",
+      "bytes": 2374
+    }
+  }
+}

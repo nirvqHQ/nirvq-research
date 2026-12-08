@@ -1,0 +1,20 @@
+liboqs-python faulthandler is disabled
+backend_label=REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+liboqs_version=0.16.0
+warmup done
+=== size 16777216 (size_samples 2, seal 3, open 3, rewrap 3) ===
+payload generated, peak RSS so far 66 MiB
+envelope 16787711 B, overhead 10495 B
+seal median 150.164 ms, peak RSS 115 MiB
+open median 94.730 ms, peak RSS 115 MiB
+rewrap median 186.159 ms, peak RSS 147 MiB
+size 16777216 complete
+=== size 16777217 (size_samples 1, seal 1, open 1, rewrap 1) ===
+payload generated, peak RSS so far 147 MiB
+!!! SealError at size 16777217: body exceeds core cap
+=== size 104857600 (size_samples 2, seal 3, open 3, rewrap 3) ===
+payload generated, peak RSS so far 289 MiB
+!!! SealError at size 104857600: body exceeds core cap
+=== size 1073741824 (size_samples 1, seal 1, open 1, rewrap 1) ===
+!!! OverflowError at size 1073741824: Python int too large to convert to C int
+WROTE raw_results.json

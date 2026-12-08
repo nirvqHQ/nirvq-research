@@ -1,0 +1,206 @@
+payload sha256: 77e3f8d375bd8ce3ca0c382702ecaba7425ae794516bde70e0096bf8b2edc75f (2803 B)
+liboqs-python faulthandler is disabled
+backend: REAL-KEM liboqs 0.16.0 (ML-KEM-768 + HQC-3/HQC-192)
+key backend: F1-threshold (EpochKeyService: Pedersen DKG dual sharings, customer-gate tokens; SIMULATED CUSTODIANS)
+epoch1 status=ACTIVE; epoch2 status=ACTIVE
+heartbeat accepted=True may_seal=(True,OK)
+sealed object_id=32d15fc32b9c66eb12f06fb59529231c3b075a5549332f6e09b4d2dc16eeb177 envelope 13298 B sha256=804ca6beee6061b6af6b4f58e2b5c39a91fc6d6070190ed5bcbda386dfc81b9b
+CONTROL open_object before attacks: ok=True equal=True
+[CONTROL] PASS-FAILED-AS-REQUIRED :: positive-control-open-before-attacks :: ok=True
+F1 control customer [0,1,2] (t=3): ok=True value_type=int
+[F1] PASS-FAILED-AS-REQUIRED :: control-quorum-customer-3-of-5 :: ok=True
+F1 customer [0,1] (2 < t=3): ok=False error=InsufficientShares: 2 share(s) presented, threshold is 3
+[F1] PASS-FAILED-AS-REQUIRED :: customer-2-of-5-below-threshold-3-InsufficientShares :: InsufficientShares: 2 share(s) presented, threshold is 3
+F1 customer [0] (1 < t=3): ok=False error=InsufficientShares: 1 share(s) presented, threshold is 3
+[F1] PASS-FAILED-AS-REQUIRED :: customer-1-of-5-below-threshold-3-InsufficientShares :: InsufficientShares: 1 share(s) presented, threshold is 3
+F1 vendor [0,1,2] (3 < t=4, valid token): ok=False error=InsufficientShares: 3 share(s) presented, threshold is 4
+[F1] PASS-FAILED-AS-REQUIRED :: vendor-3-of-7-below-threshold-4-InsufficientShares :: InsufficientShares: 3 share(s) presented, threshold is 4
+F2 tampered header-offset-10: pos=10 orig=0x56 new=0xa9 sha256=bed934e2362fe76d714b173f55badf2fd5e6ec38d2899c0280796134af4f2084
+F2 open tampered header-offset-10: ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F2] PASS-FAILED-AS-REQUIRED :: tamper-header-offset-10-ERR-OPEN-FAILED :: OpenFailed: ERR-OPEN-FAILED
+F2 tampered middle: pos=6649 orig=0x5f new=0xa0 sha256=68b1e2dc8a75b49384bb18e9d1ed6fbdf5054a627a92a4df5e1a424df2131518
+F2 open tampered middle: ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F2] PASS-FAILED-AS-REQUIRED :: tamper-middle-ERR-OPEN-FAILED :: OpenFailed: ERR-OPEN-FAILED
+F2 tampered last-byte: pos=13297 orig=0xfe new=0x01 sha256=d34437bb644ac2ecd88b3b7e607d295afb9febe2fd415074059eed6a7ce81e53
+F2 open tampered last-byte: ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F2] PASS-FAILED-AS-REQUIRED :: tamper-last-byte-ERR-OPEN-FAILED :: OpenFailed: ERR-OPEN-FAILED
+F2 control open_object after tampers: ok=True equal=True
+[F2] PASS-FAILED-AS-REQUIRED :: control-untampered-opens :: ok=True
+bundle: {"log": "/home/hatch/workspace/nirvq-ai-paper/track26/part2/bundle/log.jsonl", "keys": "/home/hatch/workspace/nirvq-ai-paper/track26/part2/bundle/keys.json", "registry": "/home/hatch/workspace/nirvq-ai-paper/track26/part2/bundle/registry.json", "envelopes": {"32d15fc32b9c66eb12f06fb59529231c3b075a5549332f6e09b4d2dc16eeb177": "/home/hatch/workspace/nirvq-ai-paper/track26/part2/bundle/envelope-32d15fc32b9c66eb.bin"}}
+F4 [control] verifier exit=0
+F4 [control] stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": null,
+  "labels": [
+    "UNANCHORED",
+    "V-6-NOT-EVALUATED-NO-KNOWN-GOOD-SET",
+    "V-8-V-9-REST-ON-CALLER-SUPPLIED-VIEW",
+    "OPERATOR-ASSERTED-TIMESTAMPS"
+  ],
+  "object_id": "32d15fc32b9c66eb12f06fb59529231c3b075a5549332f6e09b4d2dc16eeb177",
+  "profile": "VAULT",
+  "reason": "all evaluated steps pass",
+  "steps": {
+    "V-1": "PASS",
+    "V-10": "PASS",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "PASS",
+    "V-13": "PASS",
+    "V-14": "PASS",
+    "V-15": "PASS",
+    "V-2": "PASS",
+    "V-3": "PASS",
+    "V-4": "PASS",
+    "V-5": "PASS",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "PASS",
+    "V-8": "PASS",
+    "V-9": "PASS"
+  },
+  "verdict": "VERIFIED"
+}
+
+F4 [control] stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+F4 [control] verdict='VERIFIED' failed_step=None reason='all evaluated steps pass'
+[F4] PASS-FAILED-AS-REQUIRED :: control-bundle-verifies :: exit=0 verdict='VERIFIED'
+F4a tampered seal-entry header_hash: b7b55a188f8b8fa68672c5e18e28e0211ccd43d14458e932620601cd02d8303eb62f8f4da76bb3693f3b631976095995 -> 07b55a188f8b8fa68672c5e18e28e0211ccd43d14458e932620601cd02d8303eb62f8f4da76bb3693f3b631976095995
+F4 [tampered-log-entry] verifier exit=2
+F4 [tampered-log-entry] stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": "V-1",
+  "labels": [
+    "UNANCHORED"
+  ],
+  "object_id": "",
+  "profile": "",
+  "reason": "log integrity failed: log_hash mismatch at index 0",
+  "steps": {
+    "V-1": "FAIL",
+    "V-10": "NOT-EVALUATED",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "NOT-EVALUATED",
+    "V-13": "NOT-EVALUATED",
+    "V-14": "NOT-EVALUATED",
+    "V-15": "NOT-EVALUATED",
+    "V-2": "NOT-EVALUATED",
+    "V-3": "NOT-EVALUATED",
+    "V-4": "NOT-EVALUATED",
+    "V-5": "NOT-EVALUATED",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "NOT-EVALUATED",
+    "V-8": "NOT-EVALUATED",
+    "V-9": "NOT-EVALUATED"
+  },
+  "verdict": "FAILED"
+}
+
+F4 [tampered-log-entry] stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+F4 [tampered-log-entry] verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 0'
+[F4] PASS-FAILED-AS-REQUIRED :: tampered-passport-log-entry-rejected :: exit=2 verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 0'
+F4b checkpoint line index=1 of 3 lines
+F4b tampered merkle_root: da6975f493e59b0ba1434313b1f06dcf168334e44260bb7ec0ca4e921cdfced9d79f4584b42b8e6ccf2a9a3b65db77e2 -> 0a6975f493e59b0ba1434313b1f06dcf168334e44260bb7ec0ca4e921cdfced9d79f4584b42b8e6ccf2a9a3b65db77e2
+F4 [tampered-checkpoint] verifier exit=2
+F4 [tampered-checkpoint] stdout:
+{
+  "anchor": null,
+  "evidence_grade": "LOCAL-LOG-SIMULATED-CUSTODIANS",
+  "failed_step": "V-1",
+  "labels": [
+    "UNANCHORED"
+  ],
+  "object_id": "",
+  "profile": "",
+  "reason": "log integrity failed: log_hash mismatch at index 1",
+  "steps": {
+    "V-1": "FAIL",
+    "V-10": "NOT-EVALUATED",
+    "V-11": "NOT-EVALUATED",
+    "V-12": "NOT-EVALUATED",
+    "V-13": "NOT-EVALUATED",
+    "V-14": "NOT-EVALUATED",
+    "V-15": "NOT-EVALUATED",
+    "V-2": "NOT-EVALUATED",
+    "V-3": "NOT-EVALUATED",
+    "V-4": "NOT-EVALUATED",
+    "V-5": "NOT-EVALUATED",
+    "V-6": "NOT-EVALUATED",
+    "V-7": "NOT-EVALUATED",
+    "V-8": "NOT-EVALUATED",
+    "V-9": "NOT-EVALUATED"
+  },
+  "verdict": "FAILED"
+}
+
+F4 [tampered-checkpoint] stderr:
+warning: verifying with unauthenticated custodian/witness keys (no --pins supplied); VERIFIED rests on caller-supplied keys (F-P13)
+warning: registry is unsigned (no signature_hex); V-2/V-5/V-7/V-8/V-9/V-15 rest on caller-supplied, unauthenticated values (F-P13)
+warning: no anchors supplied (--anchors); the verdict rests on the operator's log alone (UNANCHORED, plan 07 §2.4)
+liboqs-python faulthandler is disabled
+
+F4 [tampered-checkpoint] verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 1'
+[F4] PASS-FAILED-AS-REQUIRED :: tampered-checkpoint-merkle-root-rejected :: exit=2 verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 1'
+F3 pre-burn control reconstruct epoch-1: ok=True
+[F3] PASS-FAILED-AS-REQUIRED :: pre-burn-control-reconstruction-works :: ok=True
+F3 rewrap to epoch 2: epoch_id=2
+F3 burn_epoch(1) audit: declared=BURNED vendor={'epoch': 1, 'old_epoch_open_failures': 1, 'old_epoch_population': 1, 'new_epoch_open_successes': 1, 'new_epoch_population': 1, 'burned': True, 'backup_restores_refused': 1, 'unaccounted_shares': 0, 'declared': 'BURNED'}
+F3 epoch1 db status after burn: {'epoch_id': 1, 'anchor_commitment': '625ca1f468550479bc1ee6173347cc7bdd2724a68d1153fe548ebb635b9ee75e7991181cf2b371693a1d917461b72f24', 'status': 'BURNED', 'created_at': '2026-12-08T02:52:22+00:00'}
+[F3] PASS-FAILED-AS-REQUIRED :: burn-epoch-1-declared-BURNED :: declared=BURNED
+F3 post-burn open_envelope_bytes(predecessor): ok=False error=OpenFailed: ERR-OPEN-FAILED
+[F3] PASS-FAILED-AS-REQUIRED :: post-burn-open-predecessor-ERR-OPEN-FAILED :: OpenFailed: ERR-OPEN-FAILED
+F3 post-burn reconstruct_epoch_secret (service level): ok=False error=SealError: epoch 1 is BURNED; reconstruction refused
+[F3-PR14] PASS-FAILED-AS-REQUIRED :: post-burn-service-reconstruction-refused-BURNED :: SealError: epoch 1 is BURNED; reconstruction refused
+F3 post-burn epoch_keys.reconstruct (F1 level): ok=False error=EpochLifecycleError: epoch 1 is BURNED; reconstruction refused
+[F3-PR14] PASS-FAILED-AS-REQUIRED :: post-burn-F1-reconstruction-refused-EpochLifecycleError :: EpochLifecycleError: epoch 1 is BURNED; reconstruction refused
+F3 F1 record: state=BURNED shares_zeroed=True backup_keks_zeroed=True
+[F3-PR14] PASS-FAILED-AS-REQUIRED :: F1-record-BURNED-shares-and-KEKs-zeroed :: state=BURNED shares_zeroed=True keks_zeroed=True
+F3 post-burn backup_epoch: ok=False error=EpochLifecycleError: epoch 1 is BURNED; backup_epoch refused
+[F3-PR14] PASS-FAILED-AS-REQUIRED :: post-burn-backup-refused :: EpochLifecycleError: epoch 1 is BURNED; backup_epoch refused
+F3 post-burn refresh: ok=False error=EpochLifecycleError: epoch 1 is BURNED; refresh refused
+[F3-PR14] PASS-FAILED-AS-REQUIRED :: post-burn-refresh-refused :: EpochLifecycleError: epoch 1 is BURNED; refresh refused
+F3 post-burn restore_epoch: result=quarantined
+[F3-PR14] PASS-FAILED-AS-REQUIRED :: post-burn-restore-quarantined :: result='quarantined'
+F3 successor open_object (epoch 2): ok=True equal=True
+[F3] PASS-FAILED-AS-REQUIRED :: successor-epoch-2-still-opens :: ok=True
+F3 epoch-2 reconstruction still works: ok=True
+[F3] PASS-FAILED-AS-REQUIRED :: epoch-2-reconstruction-unaffected :: ok=True
+
+=== TRACK26 PART2 SUMMARY ===
+CONTROL :: positive-control-open-before-attacks :: PASS :: ok=True
+F1 :: control-quorum-customer-3-of-5 :: PASS :: ok=True
+F1 :: customer-2-of-5-below-threshold-3-InsufficientShares :: PASS :: InsufficientShares: 2 share(s) presented, threshold is 3
+F1 :: customer-1-of-5-below-threshold-3-InsufficientShares :: PASS :: InsufficientShares: 1 share(s) presented, threshold is 3
+F1 :: vendor-3-of-7-below-threshold-4-InsufficientShares :: PASS :: InsufficientShares: 3 share(s) presented, threshold is 4
+F2 :: tamper-header-offset-10-ERR-OPEN-FAILED :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F2 :: tamper-middle-ERR-OPEN-FAILED :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F2 :: tamper-last-byte-ERR-OPEN-FAILED :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F2 :: control-untampered-opens :: PASS :: ok=True
+F4 :: control-bundle-verifies :: PASS :: exit=0 verdict='VERIFIED'
+F4 :: tampered-passport-log-entry-rejected :: PASS :: exit=2 verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 0'
+F4 :: tampered-checkpoint-merkle-root-rejected :: PASS :: exit=2 verdict='FAILED' failed_step='V-1' reason='log integrity failed: log_hash mismatch at index 1'
+F3 :: pre-burn-control-reconstruction-works :: PASS :: ok=True
+F3 :: burn-epoch-1-declared-BURNED :: PASS :: declared=BURNED
+F3 :: post-burn-open-predecessor-ERR-OPEN-FAILED :: PASS :: OpenFailed: ERR-OPEN-FAILED
+F3 :: successor-epoch-2-still-opens :: PASS :: ok=True
+F3 :: epoch-2-reconstruction-unaffected :: PASS :: ok=True
+F3-PR14 :: post-burn-service-reconstruction-refused-BURNED :: PASS :: SealError: epoch 1 is BURNED; reconstruction refused
+F3-PR14 :: post-burn-F1-reconstruction-refused-EpochLifecycleError :: PASS :: EpochLifecycleError: epoch 1 is BURNED; reconstruction refused
+F3-PR14 :: F1-record-BURNED-shares-and-KEKs-zeroed :: PASS :: state=BURNED shares_zeroed=True keks_zeroed=True
+F3-PR14 :: post-burn-backup-refused :: PASS :: EpochLifecycleError: epoch 1 is BURNED; backup_epoch refused
+F3-PR14 :: post-burn-refresh-refused :: PASS :: EpochLifecycleError: epoch 1 is BURNED; refresh refused
+F3-PR14 :: post-burn-restore-quarantined :: PASS :: result='quarantined'
+TRACK26-P2 RESULT: ALL FAILURE CASES BEHAVED AS REQUIRED
+EXIT_CODE: 0

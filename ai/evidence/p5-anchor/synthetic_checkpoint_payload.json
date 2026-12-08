@@ -1,0 +1,32 @@
+{
+  "kind": "synthetic_checkpoint_payload",
+  "paper": "NIRVQ-AI",
+  "annex": "P-AI-5",
+  "proof_track": 27,
+  "synthetic": true,
+  "real_model_or_weights": false,
+  "description": "Fully synthetic AI checkpoint payload generated deterministically by track27_build_anchor_manifest.py for the OpenTimestamps anchoring demo. It contains no real model, no real weights and no real training data; its tensor_digest_chain is a SHA-256 hash chain from a fixed public seed string.",
+  "seed_string": "NIRVQ-AI-TRACK27-SYNTHETIC-CHECKPOINT-SEED-v1",
+  "seed_sha256": "5007999274663b15f02c74ee3107973539acffeb782e30d86ccb655d7b455b46",
+  "checkpoint_step": 1000,
+  "tensor_block_count": 16,
+  "tensor_digest_chain_sha256": [
+    "4c659a77bd4b292587475611c03f7685f65c00d6479ac16c524fe0633241d606",
+    "5b87a0ae77c8a1e92b4404b4c5c325a846462d1a704a17bb56c41a41cbd2f462",
+    "eaac83b45156254371645408867edd906457ba267e8af232f0225e172f1f965e",
+    "0e37f642ceb479bca5b771b87b207338792b5635ca0060d9350d438dc54a30c9",
+    "7f1934bd135d14fb7ca4cb2d535d4205ecce6824c4e3a07b727882105c2d9cb1",
+    "055f1d3d8e68029a02f5996d7ef5da0921adadbc89edb7242910e25fa87a2811",
+    "2215de726eb4e8fa40bbb840bf38afe69308eb766dc92a726b541fdc403ec152",
+    "4cd91abcf253f1858c723af18cc3a9e9dcb1cfb29f3e50314afde9ac48d684e0",
+    "5e4a378f3b639eb14f79af51427932d4f0f588968bb77f7b46e3f59803f8ffb9",
+    "f50e2fee0bab7ca9133af79a67e795473af1e9683d5efc1fdd7ef3ee463f5758",
+    "24f53bb9ef2fe57b5e10476e6636a4057ebb877c6af3caf79dbd5ad3ac5d73c8",
+    "4620de7e36398f16d4f698d98710fe7aef00a162fc9f99cc3056b7223b1b1389",
+    "2057916413de2166c9f23ade9aa7d91ebee7a17bbf101712ebaaff63de64feb0",
+    "5b22f83886cc8f006a0a2ac391e844c657f31bf2bc394f821b535793e7b4b345",
+    "906fb204fbae2d6a867486604e47e4c9e669798adbc697269d40f02f007cb5bf",
+    "c2b2fa221d561b488e093bc2d63a6dfb20fad1e4a0ec8d228518d7596585bd28"
+  ],
+  "chain_rule": "chain[0]=SHA256(seed_bytes || 0x0000); chain[i]=SHA256(chain[i-1]_bytes || i as 2-byte big-endian), i=1..15"
+}

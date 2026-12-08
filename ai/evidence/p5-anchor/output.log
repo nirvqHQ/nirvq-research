@@ -1,0 +1,348 @@
+=== STEP 0: track24 state (final build) ===
+/home/hatch/workspace/nirvq-ai-paper/track24/:
+total 372
+drwxrws--- 1 root nogroup    258 Dec  8 02:52 .
+drwxrws--- 1 root nogroup    408 Dec  8 02:48 ..
+-rw-rw---- 1 root nogroup  12193 Dec  8 02:52 REPORT.md
+drwxrws--- 1 root nogroup    148 Dec  8 02:51 bundle
+-rw-rw---- 1 root nogroup   6453 Dec  8 02:51 output.log
+-rw-rw---- 1 root nogroup   2455 Dec  8 02:51 payload_description.json
+-rw-rw---- 1 root nogroup 174335 Dec  8 02:51 sealed_envelope.bin
+drwxrws--- 1 root nogroup    162 Dec  8 02:51 store
+-rw-rw---- 1 root nogroup 163840 Dec  8 02:51 synthetic_checkpoint.tar
+-rw-rw---- 1 root nogroup  15825 Dec  8 02:51 track24_checkpoint_seal_proof.py
+
+/home/hatch/workspace/nirvq-ai-paper/track24/bundle:
+total 280
+drwxrws--- 1 root nogroup    148 Dec  8 02:51 .
+drwxrws--- 1 root nogroup    258 Dec  8 02:52 ..
+-rw------- 1 root nogroup 174335 Dec  8 02:51 envelope-22da5aeb81086506.bin
+-rw------- 1 root nogroup  47163 Dec  8 02:51 keys.json
+-rw------- 1 root nogroup  55005 Dec  8 02:51 log.jsonl
+-rw-r----- 1 root nogroup      0 Dec  8 02:51 log.jsonl.lock
+-rw------- 1 root nogroup    470 Dec  8 02:51 registry.json
+
+/home/hatch/workspace/nirvq-ai-paper/track24/store:
+total 280
+drwxrws--- 1 root nogroup    162 Dec  8 02:51 .
+drwxrws--- 1 root nogroup    258 Dec  8 02:52 ..
+-rw------- 1 root nogroup 225280 Dec  8 02:51 track24.db
+-rw------- 1 root nogroup      2 Dec  8 02:51 track24.db.commit
+-rw------- 1 root nogroup      0 Dec  8 02:51 track24.db.lock
+-rw------- 1 root nogroup  55005 Dec  8 02:51 track24.log.jsonl
+-rw-r----- 1 root nogroup      0 Dec  8 02:51 track24.log.jsonl.lock
+TRACK24 RESULT: ALL STEPS PASS
+EXIT_CODE: 0
+
+=== STEP 1: build anchor manifest (final v2, covers track24 seal artefacts) ===
+COMMAND: /home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/python track27_build_anchor_manifest.py
+synthetic_checkpoint_payload: sha256=07e3284e4f5b5d714a15ddb0ef9e5f750f5bdc5c0d48956e609276896ddcab5c bytes=2000
+track24 checkpoint: index=1 signed=True valid_signers=5
+  merkle_root_sha384=47f72fa8527265527a3d77fb8a400bdbb4e2f7a5ea26fba6270a56a750f507b39893c6f49f3f029538018e83e7634b7d
+  [PASS] merkle_root == sole entry_hash == passport_head (single-entry batch)
+  [PASS] head_attestation index=2 binds checkpoint log_hash=ba29f1bd81b06b33fe29b83fa1e3a2d0c89bd094a3ae3327d4f223d05e10c14fce6ced3c325349245a557c1880fc93ba
+  track24_passport_log_bundle: sha256=799d36620edfeb3e46f4c44b4caf0b39f6bd19defbf227dffaf882cbabc0da65 bytes=55005
+  track24_passport_log_store: sha256=799d36620edfeb3e46f4c44b4caf0b39f6bd19defbf227dffaf882cbabc0da65 bytes=55005
+  track24_sealed_envelope: sha256=d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4 bytes=174335
+  track24_bundle_envelope: sha256=d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4 bytes=174335
+  track24_bundle_keys: sha256=642b34a9bf666c6b62a38939140ae537528d7e1f0ba3b3aaeb35602f78f8bfef bytes=47163
+  track24_bundle_registry: sha256=97d8a0f41dd8ccb14e1cf1463c09d0279b6cd03e7274834e8c723c3e04032bf3 bytes=470
+  track24_synthetic_checkpoint_plaintext: sha256=31354026394e7a8eb16396662f1f42a5f99fa355b9fa4bb3680f7f943a0958ae bytes=163840
+  track24_payload_description: sha256=04560cf73cc29339e30a7c48ec43afb39e8c5730fd39d5d137a812e4429bdfc3 bytes=2455
+[PASS] envelope SHA-256 matches Track 24 output.log value; bundle log == store log; plaintext SHA-256 matches payload_description.json
+programme_manifest: sha256=716ee33d42e561a11f2df366c9bc2a7f0a013f5269061e861cc8870fa169588b bytes=2374
+evidence_root_sha256=18c5ecb441041d64416407650193cc977ca86326bd03c64661ddcb9743807729
+[PASS] evidence_root_sha256 recomputed == manifest value
+manifest written: /home/hatch/workspace/nirvq-ai-paper/track27/anchor/ANCHOR-MANIFEST.json (4856 B)
+manifest sha256 (THE HASH OPENTIMESTAMPS COMMITS): ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f
+TRACK27 MANIFEST: PASS
+BUILD_EXIT_CODE: 0
+
+=== STEP 2: tool versions ===
+which ots (system PATH): absent on PATH
+ots used: /home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/ots
+v0.8.0
+opentimestamps        0.5.0
+opentimestamps-client 0.8.0
+python-bitcoinlib     0.12.2
+Python 3.12.3
+
+=== STEP 3: ots stamp ANCHOR-MANIFEST.json ===
+2026-12-08T02:52:44Z
+COMMAND: ots stamp anchor/ANCHOR-MANIFEST.json
+Submitting to remote calendar https://a.pool.opentimestamps.org
+Submitting to remote calendar https://b.pool.opentimestamps.org
+Submitting to remote calendar https://a.pool.eternitywall.com
+Submitting to remote calendar https://ots.btc.catallaxy.com
+STAMP_EXIT_CODE: 0
+total 20
+-rw-rw---- 1 root nogroup 4856 Dec  8 02:52 ANCHOR-MANIFEST.json
+-rw-rw---- 1 root nogroup  564 Dec  8 02:52 ANCHOR-MANIFEST.json.ots
+-rw-rw---- 1 root nogroup 2374 Dec  8 02:52 programme_manifest.json
+-rw-rw---- 1 root nogroup 2000 Dec  8 02:52 synthetic_checkpoint_payload.json
+
+=== STEP 4: ots info ANCHOR-MANIFEST.json.ots (this paper, new) ===
+File sha256 hash: ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f
+Timestamp:
+append 2956bbb1ee2eed631b01e842864e2dab
+sha256
+ -> append 7b949f1cda67e5ea
+    sha256
+    append fa9bdda403d52d87ac72f32fedf5c5ba
+    sha256
+    append 7f95c866d04803a2a308923aae6bc31a97c83cdff78c11903f8bfdb2c619f058
+    sha256
+    prepend 7eea9b1ab242c60c5266f086bdbffb3da963824638c821a6732287b767e7cd33
+    sha256
+    prepend 6b177100
+    append b70a29b00f43581c
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+ -> append c7ea12f1ccf8160792bf4bf4c6fc9986
+    sha256
+    prepend 6781dd28ac5d86c0dd644b394dd2db8bdd956cbd6ff697056c46a36c739be618
+    sha256
+    prepend 6b1770ff
+    append 3cfdcaceb00505f9
+    verify PendingAttestation('https://btc.calendar.catallaxy.com')
+ -> append ebb8d489e30c8cbe2ed3cd8ee102f479
+    sha256
+    prepend a0133a336d09e865c1c8091aceb2b22ed26bf8dffedeb4f814a9842655b25024
+    sha256
+    append 3f42c93f31d3d6eb9211959259351b55d189725b6459d6fc7de02cbb2e41883d
+    sha256
+    prepend 7931b3529bd139965b8b6c8ff31134db54bfd7908d3c4863caa572de5359fcb5
+    sha256
+    prepend 6b177100
+    append 089b596f04097cac
+    verify PendingAttestation('https://finney.calendar.eternitywall.com')
+
+INFO_EXIT_CODE: 0
+
+=== STEP 5: ots verify (expected: pending / no Bitcoin attestation yet) ===
+COMMAND: ots verify -f anchor/ANCHOR-MANIFEST.json anchor/ANCHOR-MANIFEST.json.ots
+Calendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/bin/ots", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/ots.py", line 34, in main
+    args.cmd_func(args)
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 527, in verify_command
+    if not verify_timestamp(detached_timestamp.timestamp, args):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 424, in verify_timestamp
+    upgrade_timestamp(timestamp, args)
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 332, in upgrade_timestamp
+    upgraded_stamp = get_timestamp_within(calendar, commitment, args.timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 254, in get_timestamp_within
+    raise exp
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/otsclient/cmds.py", line 241, in get_timestamp_async
+    results.put((calendar.get_timestamp(commitment, timeout=timeout), None))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/.venv/lib/python3.12/site-packages/opentimestamps/calendar.py", line 109, in get_timestamp
+    with _opener.open(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1392, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1348, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 1457, in getresponse
+    response.begin()
+  File "/usr/lib/python3.12/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+VERIFY_EXIT_CODE: 1
+
+=== STEP 6: ots upgrade attempt (expected: nothing to upgrade yet) ===
+Calendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
+Calendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain
+Calendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain
+Failed! Timestamp not complete
+UPGRADE_EXIT_CODE: 1
+40127bf3c05f1e0ba55d442abf8258d5c71edd0db60ef00c96b1de317e20825c  anchor/ANCHOR-MANIFEST.json.ots
+40127bf3c05f1e0ba55d442abf8258d5c71edd0db60ef00c96b1de317e20825c  /tmp/t27_before_upgrade.ots
+
+=== STEP 7: PRECEDENT - ots info ===
+COMMAND: ots info /home/hatch/workspace/nirvq-bitcoin-paper/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json.ots
+File sha256 hash: 0ebeb56c4edd38cb153e18bdd879da7cd0a7f15e9a1265269448251124853585
+Timestamp:
+append d6feea443fa907d47bc9d20667560fcf
+sha256
+ -> append 201905a493cf958e4904a5da611e3fdb
+    sha256
+    prepend 271936ae724e971c91687e6862080e55cf22b317a23ea9fe05df64e4eb886f02
+    sha256
+    append ca42ec73253ae3bbc197e0267f8f1cb018411469fe9404c417d60264629b3b7c
+    sha256
+    append 18d3eb339d550328be607446281ba4630a1713f38c4770a55525785fa4027722
+    sha256
+    prepend eb2a12e532ffb86bb0bb0e5fcf1df7b415c1034ece972a1e756f0e5aea2e996d
+    sha256
+    prepend 6b16330a
+    append 0009916b368aada4
+    verify PendingAttestation('https://finney.calendar.eternitywall.com')
+ -> append aa5926a414b4731c8e3aedae460edb1c
+    sha256
+    prepend f798c20dd26b851797f32a1ebbfd6196d969db2aab6f72959af6563738c50081
+    sha256
+    append 65f73b92cfc8bd7d5fdae11872b94089e580fd541aeab2128acd779bb31f2d84
+    sha256
+    prepend 794bc210c9393cffdae60097871b4ef7c9e9d363eef36a84b419d8e601ed83d9
+    sha256
+    prepend 6b16330a
+    append a4e110402958f52c
+    verify PendingAttestation('https://btc.calendar.catallaxy.com')
+ -> append c9fe41b819ad02ef
+    sha256
+    append d886ccfa0297fd1e8dcc51f179f0942c355b5a255a4dc877654e6f8a815d87b3
+    sha256
+    append 4693369452344182580ce63ed756caf9
+    sha256
+    prepend 2b428fcf87ca901851bf1df4ca9acc08508a657eea7ccaeeec5d3fcbbc6da15d
+    sha256
+    append 82e3dd5d119de2855060d05e29af059265fd04a2edc29c09bcd749361bd479a7
+    sha256
+    append b893848566904985e0bbde35bb11eb01f7932cf7fc9a8de2ba0ddce986b94c56
+    sha256
+    prepend 6b16330b
+    append 37cef8b5e6b059e0
+    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')
+    sha256
+    prepend 774342cb46601a7c46aaa95d90e79f115700f4428cef24ef5bf2de0031893af9
+    sha256
+    append 4c8d5191482269d12d78b665e5fafaee72d178cb6cdfd4761c914dfae84268ee
+    sha256
+    prepend f5e93420dc0afdb11d6870abdee54206d64abf067a43600273b48f6680d3725d
+    sha256
+    append 43e9cde413157d076358a07d715d35e44899599e3b2504cba4fb8fbd1bd8e3df
+    sha256
+    prepend 61aa4c1d6b8845c10c798e6c14b9721eccc574e9f4477082b1fd28567d15ca28
+    sha256
+    append d979f71e6194cddfa462787be6c9b6161fb89c33dc548c0c5942676ea6e7b1de
+    sha256
+    prepend 8ed010cf0428dc7b94a626d6a6a7924ff0f558a758c45ee9a08f82f1399b7d3c
+    sha256
+    append 8c4d624429fc8b155b38e6bb44b0977f265c53d69168dab94551d77b2c7a05a0
+    sha256
+    prepend 423b68bdab580af895a2e84777a409736daac740fc9071164a2a7865776c29f4
+    sha256
+    append 268ff143989d40f97398a8d1b4e4d2d34ed3a8e705431811345f46f57d394ef5
+    sha256
+    prepend d135d0d7b7d18fcc08ecae5035ee1f233715e83c732942189bd33a24ad1322a7
+    sha256
+    prepend 6a887ddca8de4b613c7c2c3105caab548349fe16b99a2eb183efb338fdfe25c8
+    sha256
+    append b54dd4b1c18f53a71b106f41674595640f7d6549e5bec735e3c5a50d2e9a425a
+    sha256
+    prepend 0100000001638012191547ee83c92c4437a4e5342dfcb702535b8d1313108e09951e88a7a20000000000feffffff02b53d000000000000160014693d83d0b68ed29e7f86d4d2fc619aca069e13600000000000000000226a20
+    append aaf00e00
+    # Transaction id 836a1d7ce8373e80a533f22902110f0e1a106e7f15687cfe47b5f7af0ce47df5
+    sha256
+    sha256
+    prepend 2cf82ce9048d501693cf4590b3b24c4deb830acaef4d0e54049cb04c371f6c1b
+    sha256
+    sha256
+    prepend 7d13694221fb80bbd131553575bc7d992f3c54092713b57ac283061fadcab8e8
+    sha256
+    sha256
+    prepend bf928d110fc6dabf28131c27a15721284e7ff0b2209ee0adf9d90e87964e995d
+    sha256
+    sha256
+    append d2feb51e59ff80cacc7b53773e8ea292faef6ebfbbbe534945e7937a44c80316
+    sha256
+    sha256
+    prepend 7a1ae35c58917fc33e3a5d98247fb34daca9ec3d59b8bc2e179ec679e463e840
+    sha256
+    sha256
+    append 5084db53074eb813d7976d16107e1994bad1d1373ab50fa8214f38f1d2423af1
+    sha256
+    sha256
+    prepend adef95e9b6cc0b7cb36ff27ebb42bed8e79d61e1c87caf788922cd8c11a7d7bf
+    sha256
+    sha256
+    prepend c830f1eddc3c595073aef4ebdb81aa4184824b28c3faf2ac17be89948ca57156
+    sha256
+    sha256
+    append 91b31683359ebab90477b7c85f1d60804cb1f1895c84753c59132d5b43673a46
+    sha256
+    sha256
+    append 3e7ee5e93fffbd53ec5de44ca70146223b014c6f5142dec46f023978f93f5589
+    sha256
+    sha256
+    prepend e9faf80b3c9772237a89de8c7a020c45f3b69e36ca81036cee581cb800031dbe
+    sha256
+    sha256
+    verify BitcoinBlockHeaderAttestation(979115)
+    # Bitcoin block merkle root ae82b2693663868fd8efc1a9522c56a6db1a4dfe451a1ea4d111f6eb8a54909d
+ -> append f22e7fb9e86282c1
+    sha256
+    append dc55fddf1d177a0ba570a472a9e5a68eefdf08f2e478a5609dfecda5d00f649f
+    sha256
+    prepend d1652109bdc28e44161bb697347cd078714412f946d63a3aebc98b2f06fb2fb0
+    sha256
+    append 75788be4cd7c7dc13f07661cc5487559
+    sha256
+    prepend ee39be2dc1e46a7ad366d781fe0b94758733021b10b82805aab45f5195c4e109
+    sha256
+    append 712d7f4c1e79781f827a2102689d96856dd2e3c6ca702d2fbbca7f214e9ed917
+    sha256
+    append 3d852ef8d01dcf18b4e14cef2cc3d0aa1681cade324bffe3a961ebc85d5471d2
+    sha256
+    prepend 6b16330b
+    append a7b062d1673d597d
+    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')
+
+PREC_INFO_EXIT_CODE: 0
+
+=== STEP 8: PRECEDENT - ots verify (attempt; needs a local Bitcoin node) ===
+COMMAND: ots verify -f /home/hatch/workspace/nirvq-bitcoin-paper/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json /home/hatch/workspace/nirvq-bitcoin-paper/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json.ots
+Could not connect to Bitcoin node: Cookie file unusable ([Errno 2] No such file or directory: '/home/hatch/.bitcoin/.cookie') and rpcpassword not specified in the configuration file: '/home/hatch/.bitcoin/bitcoin.conf'
+PREC_VERIFY_EXIT_CODE: 1
+
+=== STEP 9: hashes ===
+ad3fbf11d44cb5230707823bf282878a1055d8ff039d9c30dd69d23a28ac8f0f  anchor/ANCHOR-MANIFEST.json
+40127bf3c05f1e0ba55d442abf8258d5c71edd0db60ef00c96b1de317e20825c  anchor/ANCHOR-MANIFEST.json.ots
+07e3284e4f5b5d714a15ddb0ef9e5f750f5bdc5c0d48956e609276896ddcab5c  anchor/synthetic_checkpoint_payload.json
+716ee33d42e561a11f2df366c9bc2a7f0a013f5269061e861cc8870fa169588b  anchor/programme_manifest.json
+f3f17a2ff588b878079dcf933d19bb54a0da411cbb3e119e3cf5603289cffa55  track27_build_anchor_manifest.py
+b958d21d4e7b2ade5be40c4dc54669132332c1cae36cdc2e633b980e698f3e6a  superseded-v1/ANCHOR-MANIFEST.json
+054fad0daeef56396f2b486a28653c7a9480f620d296fed55b48c9aee4dad53c  superseded-v1/ANCHOR-MANIFEST.json.ots
+0ebeb56c4edd38cb153e18bdd879da7cd0a7f15e9a1265269448251124853585  /home/hatch/workspace/nirvq-bitcoin-paper/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json
+5020b43b3f255913032d14f0ec6b3b01241294763926cc2d6cb3171427affb38  /home/hatch/workspace/nirvq-bitcoin-paper/evidence/p30-anchor/PRECEDENT-979115-ANCHOR-MANIFEST.json.ots
+
+=== STEP 10: track24 untouched check ===
+d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4  /home/hatch/workspace/nirvq-ai-paper/track24/sealed_envelope.bin
+799d36620edfeb3e46f4c44b4caf0b39f6bd19defbf227dffaf882cbabc0da65  /home/hatch/workspace/nirvq-ai-paper/track24/bundle/log.jsonl
+642b34a9bf666c6b62a38939140ae537528d7e1f0ba3b3aaeb35602f78f8bfef  /home/hatch/workspace/nirvq-ai-paper/track24/bundle/keys.json
+97d8a0f41dd8ccb14e1cf1463c09d0279b6cd03e7274834e8c723c3e04032bf3  /home/hatch/workspace/nirvq-ai-paper/track24/bundle/registry.json
+31354026394e7a8eb16396662f1f42a5f99fa355b9fa4bb3680f7f943a0958ae  /home/hatch/workspace/nirvq-ai-paper/track24/synthetic_checkpoint.tar
+expected envelope d7e799165d92a11ba7801837545668b1fdfb8dd5650670608384faa5f12f90a4 / plaintext 31354026394e7a8eb16396662f1f42a5f99fa355b9fa4bb3680f7f943a0958ae (Track 24 output.log)
+
+=== STEP 11: final inventory ===
+/home/hatch/workspace/nirvq-ai-paper/track27/anchor/ANCHOR-MANIFEST.json
+/home/hatch/workspace/nirvq-ai-paper/track27/anchor/ANCHOR-MANIFEST.json.ots
+/home/hatch/workspace/nirvq-ai-paper/track27/anchor/programme_manifest.json
+/home/hatch/workspace/nirvq-ai-paper/track27/anchor/synthetic_checkpoint_payload.json
+/home/hatch/workspace/nirvq-ai-paper/track27/output.log
+/home/hatch/workspace/nirvq-ai-paper/track27/superseded-v1/ANCHOR-MANIFEST-v1-restamp.json.ots
+/home/hatch/workspace/nirvq-ai-paper/track27/superseded-v1/ANCHOR-MANIFEST.json
+/home/hatch/workspace/nirvq-ai-paper/track27/superseded-v1/ANCHOR-MANIFEST.json.ots
+/home/hatch/workspace/nirvq-ai-paper/track27/superseded-v1/output-failed-v2-attempt.log
+/home/hatch/workspace/nirvq-ai-paper/track27/superseded-v1/output-v1.log
+/home/hatch/workspace/nirvq-ai-paper/track27/superseded-v1/programme_manifest.json
+/home/hatch/workspace/nirvq-ai-paper/track27/track27_build_anchor_manifest.py

@@ -1,0 +1,19 @@
+liboqs-python faulthandler is disabled
+payload built, peak RSS 1055 MiB
+sealed in 18538.0 ms, envelope 1073752319 B, peak RSS 4128 MiB
+payload dropped, peak RSS 4128 MiB
+rewrapped in 11283.6 ms, peak RSS 4129 MiB
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nirvq-ai-paper/track25/probe_rewrap_1gb.py", line 69, in <module>
+    assert verify_successor(ks, pred, new, 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/rewrap.py", line 334, in verify_successor
+    body = open_envelope(key_service, new_env_bytes,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/envelope.py", line 793, in open_envelope
+    env = parse_envelope(data)  # parse failure -> immediate OpenFailed
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nirvq-prod-verify/nirvq-system-main/src/nirvq/envelope.py", line 226, in parse_envelope
+    raise OpenFailed(f"parse error: {type(e).__name__}") from None
+nirvq.errors.OpenFailed: ERR-OPEN-FAILED
+exit=1

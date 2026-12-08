@@ -1,0 +1,72 @@
+{
+  "artefact": "synthetic model-checkpoint archive (uncompressed tar)",
+  "manifest_bytes": 5182,
+  "manifest_file": "manifest.json",
+  "manifest_sha256": "f085b7b23599e3482ae031f3c28029a7f2aa7305328fd39833464de276307071",
+  "members": [
+    {
+      "bytes": 5182,
+      "file": "manifest.json",
+      "sha256": "f085b7b23599e3482ae031f3c28029a7f2aa7305328fd39833464de276307071"
+    },
+    {
+      "bytes": 65695,
+      "file": "tensors/embed_tokens_weight.bin",
+      "sha256": "3d1ea78f560aaceccd41f6d8fbd4bb4661f16df05ee9358867851174f1cc613d"
+    },
+    {
+      "bytes": 4260,
+      "file": "tensors/layers_0_attn_q_proj_weight.bin",
+      "sha256": "e18e1b9ed0c70c4d9fa230cfcb83dc049eb09c99eb943502fbce2c1f995e79c5"
+    },
+    {
+      "bytes": 4260,
+      "file": "tensors/layers_0_attn_k_proj_weight.bin",
+      "sha256": "a541b3a46258c75ea635c39ce9ef9e370edcba6f71eaa310d2b3af449022dacc"
+    },
+    {
+      "bytes": 4260,
+      "file": "tensors/layers_0_attn_v_proj_weight.bin",
+      "sha256": "4eb458a7061f0f04264e0aa6315fe664ad3641218ffb6e80e42717f0b60a2a96"
+    },
+    {
+      "bytes": 4260,
+      "file": "tensors/layers_0_attn_o_proj_weight.bin",
+      "sha256": "4fb0c43edf5f43669bfb7092c312c848a04ba68b374a82f8ed474d348bd05584"
+    },
+    {
+      "bytes": 8356,
+      "file": "tensors/layers_0_mlp_up_proj_weight.bin",
+      "sha256": "bf6f388dce1fc8caff90b6f3c062bfe294e03bd801704e28185d5445acdbb726"
+    },
+    {
+      "bytes": 8358,
+      "file": "tensors/layers_0_mlp_down_proj_weight.bin",
+      "sha256": "3bf2bcbaf12348a4c2da4a881b1d73edd5e29c4fae6d46507ecaa1f026746083"
+    },
+    {
+      "bytes": 4260,
+      "file": "tensors/layers_1_attn_q_proj_weight.bin",
+      "sha256": "590352382b5152c8aa2342a6d83f73fc4732c6c13e4a11176c5b8c2b53fd9486"
+    },
+    {
+      "bytes": 8356,
+      "file": "tensors/layers_1_mlp_up_proj_weight.bin",
+      "sha256": "53984fb3800d900c8b2d7a5d80657d138ea05d4ce2bd277db10f03656ff08566"
+    },
+    {
+      "bytes": 277,
+      "file": "tensors/final_norm_weight.bin",
+      "sha256": "6a1b148d6c794042e311f8110b4511ebb9d9e170322e3235b4acab29ea8b2523"
+    },
+    {
+      "bytes": 32921,
+      "file": "tensors/lm_head_weight.bin",
+      "sha256": "2f7a36d3b4f222caeb13d5184cb9ea3abacfa89a9e8c302b5d36de31194fe40e"
+    }
+  ],
+  "prng_seed": 20261208,
+  "synthetic": true,
+  "total_plaintext_bytes": 163840,
+  "total_plaintext_sha256": "31354026394e7a8eb16396662f1f42a5f99fa355b9fa4bb3680f7f943a0958ae"
+}

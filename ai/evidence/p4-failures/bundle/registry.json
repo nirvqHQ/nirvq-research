@@ -1,0 +1,16 @@
+{
+  "constitution_version": "NIRVQ-CONST-v4.1",
+  "epochs": [
+    1
+  ],
+  "fetched_at": "2026-12-08T02:52:31.912008+00:00",
+  "fork_policy": "main",
+  "heartbeat_at": "2026-12-08T02:52:09+00:00",
+  "population": "default",
+  "precautionary_tier": false,
+  "revoked_custodians": [],
+  "revoked_families": [],
+  "stays": [],
+  "version": "f7-phase2-view",
+  "view_hash": "da9823aedaf451e11caaf0efe58304410852be1137420817eff40a65b5921d39ebef3cb1ff9b1f965b77a2284ccade9d"
+}
